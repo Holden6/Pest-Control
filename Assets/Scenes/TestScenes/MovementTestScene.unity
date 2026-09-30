@@ -612,6 +612,37 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &47881601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47881602}
+  m_Layer: 0
+  m_Name: Ceiling Check
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &47881602
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47881601}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1844102886}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &116125056
 GameObject:
   m_ObjectHideFlags: 0
@@ -7823,6 +7854,7 @@ Transform:
   - {fileID: 1774647412}
   - {fileID: 919701336}
   - {fileID: 909195455}
+  - {fileID: 47881602}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &1844102887
@@ -7844,7 +7876,7 @@ CharacterController:
   m_Enabled: 1
   serializedVersion: 3
   m_Height: 2
-  m_Radius: 0.5
+  m_Radius: 0.4
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -7867,14 +7899,20 @@ MonoBehaviour:
   characterController: {fileID: 1844102887}
   walkSpeed: 8
   runSpeed: 12
-  jumpHeight: 2.1
-  gravity: -9.81
+  airMoveSpeed: 4
+  groundAcceleration: 20
+  airAcceleration: 5
+  jumpHeight: 4.1
+  gravity: -50
   groundCheck: {fileID: 909195455}
-  groundDistance: 0.4
+  ceilingCheck: {fileID: 47881602}
+  groundDistance: 0.2
   groundMask:
     serializedVersion: 2
     m_Bits: 64
   velocity: {x: 0, y: 0, z: 0}
+  isGrounded: 0
+  isOnCeiling: 0
 --- !u!114 &1844102889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7888,7 +7926,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   lookInputAction: {fileID: 7466350826801260919, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
-  mouseSensitivity: 20
+  mouseSensitivity: 0.2
   minXRotation: -65
   maxXRotation: 85
   cameraAnchor: {fileID: 116125057}

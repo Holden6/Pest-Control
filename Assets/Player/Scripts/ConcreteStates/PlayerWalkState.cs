@@ -22,27 +22,44 @@ public class PlayerWalkState : PlayerState
     public override void Update()
     {
         base.Update();
+
+        // Apply Movement
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+        player.UpdateMovementVelocity(moveInputDirection, player.groundAcceleration);
+
+        // Apply Velocity & Grounding Force
+        player.ForceToGround();
+        player.ApplyVelocity();
+
+        // Handle State Change
+        CheckStateChange();
+    }
+
+    private void CheckStateChange()
+    {
+        // Switch to the Fall State if player is not grounded
         if (!player.isGrounded)
         {
             playerStateMachine.ChangeState(player.FallState);
+            return;
         }
+
+        // Switch to the Jump State if player tries to jump
         if (player.jumpInputAction.action.triggered)
         {
             playerStateMachine.ChangeState(player.JumpState);
             return;
         }
+
+        // Switch to the Idle State if player stops trying to move
+        Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
         if (moveInputDirection.magnitude < 0.1f)
         {
             playerStateMachine.ChangeState(player.IdleState);
             return;
         }
-
-        moveInputDirection = moveInputDirection.normalized;
-        Vector3 moveDirection = (player.transform.right * moveInputDirection.x + player.transform.forward * moveInputDirection.y).normalized;
-        player.velocity = moveDirection * player.walkSpeed;
-        player.characterController.Move(player.velocity * Time.deltaTime);
     }
+
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)
     {
         base.AnimationTriggerEvent(triggerType);

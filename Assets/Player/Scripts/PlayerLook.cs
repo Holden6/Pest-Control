@@ -19,8 +19,8 @@ public class PlayerLook : MonoBehaviour
     void Update()
     {
         Vector2 mouseInput = lookInputAction.action.ReadValue<Vector2>();
-        float mouseX = mouseInput.x * mouseSensitivity * Time.deltaTime;
-        float mouseY = mouseInput.y * mouseSensitivity * Time.deltaTime;
+        float mouseX = mouseInput.x * mouseSensitivity;
+        float mouseY = mouseInput.y * mouseSensitivity;
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, minXRotation, maxXRotation);

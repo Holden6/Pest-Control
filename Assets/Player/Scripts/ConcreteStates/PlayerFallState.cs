@@ -13,7 +13,7 @@ public class PlayerFallState : PlayerState
         base.Enter();
         player.velocity = player.characterController.velocity;
     }
-
+ 
     public override void Exit()
     {
         base.Exit();
@@ -23,20 +23,28 @@ public class PlayerFallState : PlayerState
     {
         base.Update();
 
+        // Handle In-Air Movement
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
         if (moveInputDirection.magnitude > 0.1f)
         {
-            moveInputDirection = moveInputDirection.normalized;
-            Vector3 moveDirection = (player.transform.right * moveInputDirection.x + player.transform.forward * moveInputDirection.y).normalized;
-            player.velocity.x = (moveDirection * player.walkSpeed).x;
-            player.velocity.z = (moveDirection * player.walkSpeed).z;
+            player.UpdateMovementVelocity(moveInputDirection, player.airAcceleration);
         }
 
-        player.velocity.y += player.gravity * Time.deltaTime;
-        player.characterController.Move(player.velocity * Time.deltaTime);
+        // Apply Velocity & Gravity
+        player.UpdateVelocityGravity();
+        player.ApplyVelocity();
+
+        // Handle State Change
+        CheckStateChange();
+    }
+
+    private void CheckStateChange()
+    {
+        // Switch to the Idle State if player is grounded
         if (player.isGrounded)
         {
             playerStateMachine.ChangeState(player.IdleState);
+            return;
         }
     }
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)

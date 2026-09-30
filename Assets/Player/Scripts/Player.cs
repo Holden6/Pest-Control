@@ -9,13 +9,17 @@ public class Player : MonoBehaviour
     public CharacterController characterController;
     
     [Header("Movement")]
-    public float walkSpeed = 3f;
-    public float runSpeed = 6f;
+    public float walkSpeed = 8f;
+    public float runSpeed = 12f;
+    public float airMoveSpeed = 3f;
+    public float groundAcceleration = 0.1f;
+    public float airAcceleration = 0.05f;
     public float jumpHeight = 2.1f;
     public float gravity = -9.81f;
 
     [Header("Ground")]
     public Transform groundCheck;
+    public Transform ceilingCheck;
 
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
@@ -41,6 +45,8 @@ public class Player : MonoBehaviour
     #endregion
 
     public bool isGrounded;
+    public bool isOnCeiling;
+    private float targetSpeed;
 
     private void Awake()
     {
@@ -55,12 +61,14 @@ public class Player : MonoBehaviour
 
     void Start()
     {
+        targetSpeed = walkSpeed;
         StateMachine.Initialize(IdleState);
     }
 
     void Update()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
     }
 
@@ -73,5 +81,38 @@ public class Player : MonoBehaviour
     {
         StateMachine.CurrentState.AnimationTriggerEvent(triggerType);
     }
+
+    #region Common State Methods
+    public void UpdateVelocityGravity()
+    {
+        velocity.y += gravity * Time.deltaTime;
+    }
+    public void ForceToGround()
+    {
+        velocity.y = -10f;
+    }
+    public void ApplyVelocity()
+    {
+        characterController.Move(velocity * Time.deltaTime);
+    }
+    public void UpdateMovementVelocity(Vector2 moveInputDirection, float acceleration)
+    {
+        if (moveInputDirection.magnitude < 0.1f)
+        {
+            moveInputDirection = Vector2.zero;
+        }
+        else
+        {
+            moveInputDirection = moveInputDirection.normalized;
+        }
+
+        Vector3 moveDirection = (transform.right * moveInputDirection.x + transform.forward * moveInputDirection.y).normalized;
+        Vector3 targetVelocity = new Vector3();
+        targetVelocity.y = velocity.y;
+        targetVelocity.x = (moveDirection * targetSpeed).x;
+        targetVelocity.z = (moveDirection * targetSpeed).z;
+        velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
+    }
+    #endregion
 
 }

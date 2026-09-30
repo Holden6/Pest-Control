@@ -10,7 +10,6 @@ public class PlayerIdleState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        player.velocity = Vector3.zero;
     }
 
     public override void Exit()
@@ -21,16 +20,34 @@ public class PlayerIdleState : PlayerState
     public override void Update()
     {
         base.Update();
-        Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+
+
+        player.UpdateMovementVelocity(Vector3.zero, player.groundAcceleration);
+        // Apply Velocity & Grounding Force
+        player.ForceToGround();
+        player.ApplyVelocity();
+
+        // Handle State Change
+        CheckStateChange();
+    }
+    private void CheckStateChange()
+    {
+        // Switch to the Fall State if player is not grounded
         if (!player.isGrounded)
         {
             playerStateMachine.ChangeState(player.FallState);
+            return;
         }
+
+        // Switch to the Walk State if player trying to move
+        Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
         if (moveInputDirection.magnitude > 0.1f)
         {
             playerStateMachine.ChangeState(player.WalkState);
             return;
         }
+
+        // Switch to the Jump State if player tries to jump
         if (player.jumpInputAction.action.triggered)
         {
             playerStateMachine.ChangeState(player.JumpState);

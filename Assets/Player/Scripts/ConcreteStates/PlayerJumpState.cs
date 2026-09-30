@@ -21,25 +21,39 @@ public class PlayerJumpState : PlayerState
     public override void Update()
     {
         base.Update();
+
+        // Handle In-Air Movement
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
         if (moveInputDirection.magnitude > 0.1f)
         {
-            moveInputDirection = moveInputDirection.normalized;
-            Vector3 moveDirection = (player.transform.right * moveInputDirection.x + player.transform.forward * moveInputDirection.y).normalized;
-            player.velocity.x = (moveDirection * player.walkSpeed).x;
-            player.velocity.z = (moveDirection * player.walkSpeed).z;
+            player.UpdateMovementVelocity(moveInputDirection, player.airAcceleration);
         }
 
+        // Apply Velocity & Gravity
+        player.UpdateVelocityGravity();
+        player.ApplyVelocity();
 
-        player.velocity.y += player.gravity * Time.deltaTime;
-        player.characterController.Move(player.velocity * Time.deltaTime);
+        // Handle State Change
+        CheckStateChange();
+    }
 
+    private void CheckStateChange()
+    {
+        // Switch to the Fall State if player is moving downwards
         if (player.velocity.y < 0)
         {
             playerStateMachine.ChangeState(player.FallState);
             return;
         }
+        if (player.isOnCeiling)
+        {
+            player.velocity.y = 0;
+            player.ApplyVelocity();
+            playerStateMachine.ChangeState(player.FallState);
+            return;
+        }
     }
+
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)
     {
         base.AnimationTriggerEvent(triggerType);
