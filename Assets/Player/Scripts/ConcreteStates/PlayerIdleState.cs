@@ -24,6 +24,12 @@ public class PlayerIdleState : PlayerState
         if (moveInputDirection.magnitude > 0.1f)
         {
             playerStateMachine.ChangeState(player.WalkState);
+            return;
+        }
+        if (player.jumpInputAction.action.triggered)
+        {
+            playerStateMachine.ChangeState(player.JumpState);
+            return;
         }
     }
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)

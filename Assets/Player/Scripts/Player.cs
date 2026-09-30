@@ -5,12 +5,20 @@ public class Player : MonoBehaviour
 {
     [Header("Components")]
     public InputActionReference moveInputAction;
+    public InputActionReference jumpInputAction;
     public CharacterController characterController;
     
     [Header("Movement")]
     public float walkSpeed = 3f;
     public float runSpeed = 6f;
     public float jumpHeight = 2.1f;
+    public float gravity = -9.81f;
+
+    [Header("Ground")]
+    public Transform groundCheck;
+
+    public float groundDistance = 0.4f;
+    public LayerMask groundMask;
 
     public enum AnimationTriggerType
     {
@@ -30,6 +38,8 @@ public class Player : MonoBehaviour
 
     #endregion
 
+    bool isGrounded;
+
     private void Awake()
     {
         StateMachine = new PlayerStateMachine();
@@ -48,6 +58,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
     }
 

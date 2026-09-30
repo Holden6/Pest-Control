@@ -23,9 +23,15 @@ public class PlayerWalkState : PlayerState
     {
         base.Update();
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+        if (player.jumpInputAction.action.triggered)
+        {
+            playerStateMachine.ChangeState(player.JumpState);
+            return;
+        }
         if (moveInputDirection.magnitude < 0.1f)
         {
             playerStateMachine.ChangeState(player.IdleState);
+            return;
         }
 
         moveInputDirection = moveInputDirection.normalized;
