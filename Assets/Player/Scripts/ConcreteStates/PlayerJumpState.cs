@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class PlayerJumpState : PlayerState
 {
-    private Vector3 velocity;
-
     public PlayerJumpState(Player player, PlayerStateMachine playerStateMachine) : base(player, playerStateMachine)
     {
 
@@ -12,9 +10,7 @@ public class PlayerJumpState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        velocity = player.characterController.velocity;
-        velocity.y = Mathf.Sqrt(player.jumpHeight * -2f * player.gravity);
-        player.characterController.Move(velocity * Time.deltaTime);
+        player.velocity.y = Mathf.Sqrt(player.jumpHeight * -2f * player.gravity);
     }
 
     public override void Exit()
@@ -30,14 +26,15 @@ public class PlayerJumpState : PlayerState
         {
             moveInputDirection = moveInputDirection.normalized;
             Vector3 moveDirection = (player.transform.right * moveInputDirection.x + player.transform.forward * moveInputDirection.y).normalized;
-            player.characterController.Move(moveDirection * player.walkSpeed * Time.deltaTime);
+            player.velocity.x = (moveDirection * player.walkSpeed).x;
+            player.velocity.z = (moveDirection * player.walkSpeed).z;
         }
-        
 
-        velocity.y += player.gravity * Time.deltaTime;
-        player.characterController.Move(velocity * Time.deltaTime);
 
-        if (velocity.y < 0)
+        player.velocity.y += player.gravity * Time.deltaTime;
+        player.characterController.Move(player.velocity * Time.deltaTime);
+
+        if (player.velocity.y < 0)
         {
             playerStateMachine.ChangeState(player.FallState);
             return;

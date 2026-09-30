@@ -10,6 +10,7 @@ public class PlayerIdleState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        player.velocity = Vector3.zero;
     }
 
     public override void Exit()
@@ -21,6 +22,10 @@ public class PlayerIdleState : PlayerState
     {
         base.Update();
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+        if (!player.isGrounded)
+        {
+            playerStateMachine.ChangeState(player.FallState);
+        }
         if (moveInputDirection.magnitude > 0.1f)
         {
             playerStateMachine.ChangeState(player.WalkState);

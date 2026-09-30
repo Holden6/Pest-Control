@@ -20,6 +20,8 @@ public class Player : MonoBehaviour
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
 
+    public Vector3 velocity;
+
     public enum AnimationTriggerType
     {
         Idle,
@@ -38,7 +40,7 @@ public class Player : MonoBehaviour
 
     #endregion
 
-    bool isGrounded;
+    public bool isGrounded;
 
     private void Awake()
     {

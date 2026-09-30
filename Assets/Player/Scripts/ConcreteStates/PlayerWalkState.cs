@@ -23,6 +23,10 @@ public class PlayerWalkState : PlayerState
     {
         base.Update();
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+        if (!player.isGrounded)
+        {
+            playerStateMachine.ChangeState(player.FallState);
+        }
         if (player.jumpInputAction.action.triggered)
         {
             playerStateMachine.ChangeState(player.JumpState);
@@ -36,7 +40,8 @@ public class PlayerWalkState : PlayerState
 
         moveInputDirection = moveInputDirection.normalized;
         Vector3 moveDirection = (player.transform.right * moveInputDirection.x + player.transform.forward * moveInputDirection.y).normalized;
-        player.characterController.Move(moveDirection * player.walkSpeed * Time.deltaTime);
+        player.velocity = moveDirection * player.walkSpeed;
+        player.characterController.Move(player.velocity * Time.deltaTime);
     }
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)
     {

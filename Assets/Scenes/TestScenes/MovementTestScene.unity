@@ -7874,6 +7874,7 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 64
+  velocity: {x: 0, y: 0, z: 0}
 --- !u!114 &1844102889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7887,7 +7888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLook
   lookInputAction: {fileID: 7466350826801260919, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
-  mouseSensitivity: 100
+  mouseSensitivity: 20
   minXRotation: -65
   maxXRotation: 85
   cameraAnchor: {fileID: 116125057}
