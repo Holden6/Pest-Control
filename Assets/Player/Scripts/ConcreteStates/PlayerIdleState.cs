@@ -1,0 +1,33 @@
+using UnityEngine;
+
+public class PlayerIdleState : PlayerState
+{
+    public PlayerIdleState(Player player, PlayerStateMachine stateMachine) : base(player, stateMachine)
+    {
+
+    }
+
+    public override void Enter()
+    {
+        base.Enter();
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+    }
+
+    public override void Update()
+    {
+        base.Update();
+        Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
+        if (moveInputDirection.magnitude > 0.1f)
+        {
+            playerStateMachine.ChangeState(player.WalkState);
+        }
+    }
+    public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)
+    {
+        base.AnimationTriggerEvent(triggerType);
+    }
+}
