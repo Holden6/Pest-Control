@@ -7896,6 +7896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveInputAction: {fileID: -8575082261079950356, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   jumpInputAction: {fileID: 1007775928597424418, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 1844102887}
   walkSpeed: 8
   runSpeed: 12
