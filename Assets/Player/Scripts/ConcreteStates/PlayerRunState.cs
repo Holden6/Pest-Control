@@ -10,6 +10,7 @@ public class PlayerRunState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        player.SetTargetSpeed(player.runSpeed);
     }
 
     public override void Exit()
@@ -46,6 +47,13 @@ public class PlayerRunState : PlayerState
         if (player.jumpInputAction.action.triggered)
         {
             playerStateMachine.ChangeState(player.JumpState);
+            return;
+        }
+
+        // Switch to the Walk State if player stops trying to run
+        if (!player.runInputAction.action.IsPressed())
+        {
+            playerStateMachine.ChangeState(player.WalkState);
             return;
         }
 

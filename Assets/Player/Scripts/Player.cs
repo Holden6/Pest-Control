@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
     [Header("Components")]
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
+    public InputActionReference runInputAction;
     public CharacterController characterController;
     
     [Header("Movement")]
@@ -112,6 +113,11 @@ public class Player : MonoBehaviour
         targetVelocity.x = (moveDirection * targetSpeed).x;
         targetVelocity.z = (moveDirection * targetSpeed).z;
         velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
+    }
+
+    public void SetTargetSpeed(float newSpeed)
+    {
+        targetSpeed = newSpeed;
     }
     #endregion
 
