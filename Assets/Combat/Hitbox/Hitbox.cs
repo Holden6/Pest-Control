@@ -30,7 +30,8 @@ public class Hitbox : MonoBehaviour
             Hurtbox hurtbox = overlappingColliders[i].GetComponent<Hurtbox>();
             if (hurtbox)
             {
-                hurtbox.health.Damage(damage);
+                Vector3 knockbackDirection = transform.forward;
+                hurtbox.Damage(damage, knockbackDirection);
             }
         }
         
