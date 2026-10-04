@@ -3,7 +3,7 @@
     "name": "PlayerControls",
     "maps": [
         {
-            "name": "Move",
+            "name": "Reg",
             "id": "2d4aeafc-6205-4f81-846e-e015086007e5",
             "actions": [
                 {
@@ -40,6 +40,16 @@
                     "name": "Run",
                     "type": "Button",
                     "id": "77281672-af3b-4395-abad-9cd906113c9b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Attack",
+                    "type": "Button",
+                    "id": "eef631a7-340c-4435-bf05-cf22f4229118",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -144,6 +154,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a00072e-f8e6-4910-9180-9a4096279dcc",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
