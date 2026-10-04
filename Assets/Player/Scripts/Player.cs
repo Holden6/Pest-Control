@@ -1,0 +1,124 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [Header("Components")]
+    public InputActionReference moveInputAction;
+    public InputActionReference jumpInputAction;
+    public InputActionReference runInputAction;
+    public CharacterController characterController;
+    
+    [Header("Movement")]
+    public float walkSpeed = 8f;
+    public float runSpeed = 12f;
+    public float airMoveSpeed = 3f;
+    public float groundAcceleration = 0.1f;
+    public float airAcceleration = 0.05f;
+    public float jumpHeight = 2.1f;
+    public float gravity = -9.81f;
+
+    [Header("Ground")]
+    public Transform groundCheck;
+    public Transform ceilingCheck;
+
+    public float groundDistance = 0.4f;
+    public LayerMask groundMask;
+
+    public Vector3 velocity;
+
+    public enum AnimationTriggerType
+    {
+        Idle,
+        Walk,
+        Run,
+        Jump,
+    }
+
+    #region State Machine 
+    public PlayerStateMachine StateMachine { get; set; }
+    public PlayerIdleState IdleState { get; set; }
+    public PlayerWalkState WalkState { get; set; }
+    public PlayerRunState RunState { get; set; }
+    public PlayerJumpState JumpState { get; set; }
+    public PlayerFallState FallState { get; set; }
+
+    #endregion
+
+    public bool isGrounded;
+    public bool isOnCeiling;
+    private float targetSpeed;
+
+    private void Awake()
+    {
+        StateMachine = new PlayerStateMachine();
+
+        IdleState = new PlayerIdleState(this, StateMachine);
+        WalkState = new PlayerWalkState(this, StateMachine);
+        RunState = new PlayerRunState(this, StateMachine);
+        JumpState = new PlayerJumpState(this, StateMachine);
+        FallState = new PlayerFallState(this, StateMachine);
+    }
+
+    void Start()
+    {
+        targetSpeed = walkSpeed;
+        StateMachine.Initialize(IdleState);
+    }
+
+    void Update()
+    {
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
+        StateMachine.CurrentState.Update();
+    }
+
+    private void FixedUpdate()
+    {
+        StateMachine.CurrentState.PhysicsUpdate();
+    }
+
+    private void AnimationTriggerEvent(AnimationTriggerType triggerType)
+    {
+        StateMachine.CurrentState.AnimationTriggerEvent(triggerType);
+    }
+
+    #region Common State Methods
+    public void UpdateVelocityGravity()
+    {
+        velocity.y += gravity * Time.deltaTime;
+    }
+    public void ForceToGround()
+    {
+        velocity.y = -10f;
+    }
+    public void ApplyVelocity()
+    {
+        characterController.Move(velocity * Time.deltaTime);
+    }
+    public void UpdateMovementVelocity(Vector2 moveInputDirection, float acceleration)
+    {
+        if (moveInputDirection.magnitude < 0.1f)
+        {
+            moveInputDirection = Vector2.zero;
+        }
+        else
+        {
+            moveInputDirection = moveInputDirection.normalized;
+        }
+
+        Vector3 moveDirection = (transform.right * moveInputDirection.x + transform.forward * moveInputDirection.y).normalized;
+        Vector3 targetVelocity = new Vector3();
+        targetVelocity.y = velocity.y;
+        targetVelocity.x = (moveDirection * targetSpeed).x;
+        targetVelocity.z = (moveDirection * targetSpeed).z;
+        velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
+    }
+
+    public void SetTargetSpeed(float newSpeed)
+    {
+        targetSpeed = newSpeed;
+    }
+    #endregion
+
+}
