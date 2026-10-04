@@ -1,14 +1,37 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Hitbox : MonoBehaviour
 {
+
+    List<Collider> overlappingColliders = new List<Collider>();
     public float damage = 20f;
-    public void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        Hurtbox hurtbox = other.GetComponent<Hurtbox>();
-        if (hurtbox)
+        if (!overlappingColliders.Contains(other))
         {
-            hurtbox.health.Damage(damage);
+            overlappingColliders.Add(other);
         }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (overlappingColliders.Contains(other))
+        {
+            overlappingColliders.Remove(other);
+        }
+    }
+
+    public void HitOverlapping()
+    {
+        for (int i = 0; i < overlappingColliders.Count; i++)
+        {
+            Hurtbox hurtbox = overlappingColliders[i].GetComponent<Hurtbox>();
+            if (hurtbox)
+            {
+                hurtbox.health.Damage(damage);
+            }
+        }
+        
     }
 }

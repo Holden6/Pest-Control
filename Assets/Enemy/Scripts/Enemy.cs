@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public Hurtbox hurtbox;
+    public CharacterController characterController;
+    public Animator animator;
     public Health health;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,11 +20,11 @@ public class Enemy : MonoBehaviour
 
     private void onDamageTaken()
     {
-
+        animator.SetTrigger("Damaged");
     }
 
     private void onDeath()
     {
-
+        Destroy(gameObject);
     }
 }

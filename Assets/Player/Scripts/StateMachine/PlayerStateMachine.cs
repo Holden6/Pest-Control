@@ -13,7 +13,7 @@ public class PlayerStateMachine
     {
         CurrentState.Exit();
         CurrentState = newState;
-        MonoBehaviour.print($"Changed state to {CurrentState.GetType().Name}");
+        //MonoBehaviour.print($"Changed state to {CurrentState.GetType().Name}");
         CurrentState.Enter();
     }
 }
