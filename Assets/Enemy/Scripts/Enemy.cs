@@ -20,7 +20,7 @@ public class Enemy : MonoBehaviour
 
     private void onDamageTaken()
     {
-        animator.SetTrigger("Damaged");
+        animator.Play("EnemyDamaged", -1, 0.0f);
     }
 
     private void onDeath()

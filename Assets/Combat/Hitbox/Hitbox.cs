@@ -24,6 +24,7 @@ public class Hitbox : MonoBehaviour
 
     public void HitOverlapping()
     {
+        RemoveNull();
         for (int i = 0; i < overlappingColliders.Count; i++)
         {
             Hurtbox hurtbox = overlappingColliders[i].GetComponent<Hurtbox>();
@@ -33,5 +34,24 @@ public class Hitbox : MonoBehaviour
             }
         }
         
+    }
+
+    private void RemoveNull()
+    {
+        bool hasNull = false;
+        for (int i = 0; i < overlappingColliders.Count; i++)
+        {
+            if (!overlappingColliders[i])
+            {
+                hasNull = true;
+                overlappingColliders.RemoveAt(i);
+                break;
+            }
+        }
+
+        if (hasNull)
+        {
+            RemoveNull();
+        }
     }
 }
