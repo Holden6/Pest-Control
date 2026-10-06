@@ -329,9 +329,11 @@ MonoBehaviour:
   moveInputAction: {fileID: -8575082261079950356, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   jumpInputAction: {fileID: 1007775928597424418, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 6
   runSpeed: 10
+  sneakSpeed: 3
   airMoveSpeed: 4
   groundAcceleration: 20
   airAcceleration: 5
