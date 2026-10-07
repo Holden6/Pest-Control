@@ -1,8 +1,11 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
     public CharacterController characterController;
+    public NavMeshAgent navAgent;
+    public EnemyNavigation enemyNavigation;
     public Animator animator;
     public ParticleSystem particles;
     public Health health;
@@ -19,6 +22,14 @@ public class Enemy : MonoBehaviour
     private Vector3 velocity = Vector3.zero;
     private bool isDead = false;
 
+    public enum AnimationTriggerType
+    {
+        Idle,
+        Walk,
+        Run,
+        Sneak,
+        Jump,
+    }
     void Start()
     {
         health.healthEmptied.AddListener(onDeath);
@@ -34,15 +45,24 @@ public class Enemy : MonoBehaviour
         {
             velocity.y += gravity * Time.deltaTime;
         }
-        else if (isGrounded && velocity.y < 0)
+        else if (isGrounded && velocity.y <= 0)
         {
             velocity.y = -5f;
             Vector3 targetVelocity = new Vector3(0, -5, 0);
             velocity = Vector3.Lerp(velocity, targetVelocity, Time.deltaTime * groundDrag);
             print(velocity);
         }
-
-        characterController.Move(velocity * Time.deltaTime);
+        enemyNavigation.UpdateTarget();
+        Vector3 navVelocity = enemyNavigation.GetVelocity();
+        Vector3 combinedVelocity;
+        if (isGrounded)
+            combinedVelocity = velocity + navVelocity;
+        else
+            combinedVelocity = velocity;
+        //characterController.Move(enemyNavigation.GetVelocity() * Time.deltaTime);
+        navAgent.Move(combinedVelocity * Time.deltaTime);
+        print("Velocity: " + combinedVelocity + ", Grounded: " + isGrounded);
+        //navAgent.velocity = characterController.velocity;
     }
 
     private void onDamageTaken()

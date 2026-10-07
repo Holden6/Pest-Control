@@ -28,7 +28,6 @@ public class Health : MonoBehaviour
         {
             healthReduced.Invoke();
         }
-        print("Health = " + currentHealth);
     }
 
     public void Heal(float amount)
