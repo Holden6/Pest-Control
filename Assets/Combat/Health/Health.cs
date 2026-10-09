@@ -10,6 +10,8 @@ public class Health : MonoBehaviour
     public float maxHealth = 100;
     public float startingHealth = 100;
     private float currentHealth;
+    public float CurrentHealth => currentHealth;
+    public float HealthPercent => currentHealth/maxHealth;
 
     void Start()
     {
