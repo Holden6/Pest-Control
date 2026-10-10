@@ -2680,8 +2680,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -98, y: 0}
-  m_SizeDelta: {x: -204, y: -8}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -8, y: -8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &779833484
 MonoBehaviour:
@@ -6427,8 +6427,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d986005549b74c9a9af6edb41c7e7de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  health: {fileID: 0}
-  fill: {fileID: 0}
+  health: {fileID: 7605478580532113523}
+  fill: {fileID: 779833483}
 --- !u!1001 &1357311420
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10061,6 +10061,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+--- !u!114 &7605478580532113523 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3557611956108951702, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+  m_PrefabInstance: {fileID: 7605478580532113522}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed99ed99093eff45ab2c5f02f96295f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

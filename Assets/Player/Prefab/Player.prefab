@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 7213515215303703055}
   - component: {fileID: 242095945468423463}
   - component: {fileID: 8644725878671601040}
+  - component: {fileID: 3557611956108951702}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -404,6 +405,32 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &3557611956108951702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed99ed99093eff45ab2c5f02f96295f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  healthEmptied:
+    m_PersistentCalls:
+      m_Calls: []
+  healthReduced:
+    m_PersistentCalls:
+      m_Calls: []
+  healthIncreased:
+    m_PersistentCalls:
+      m_Calls: []
+  healthFilled:
+    m_PersistentCalls:
+      m_Calls: []
+  maxHealth: 100
+  startingHealth: 100
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
