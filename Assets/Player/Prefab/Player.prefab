@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 7213515215303703055}
   - component: {fileID: 242095945468423463}
   - component: {fileID: 8644725878671601040}
+  - component: {fileID: 7923364657039373259}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -404,6 +405,23 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7923364657039373259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17fa34db62beef44ba16dcc2e0172cb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFirecrackerCombat
+  firecrackerInputAction: {fileID: -4256252031652804560, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  firecrackerPrefab: {fileID: 2116406710129194513, guid: b50e2ff72643c0f41836e4c20a5f91ab, type: 3}
+  offset: {x: 0, y: 1.5, z: 0}
+  forwardForce: 8
+  upwardForce: 2
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
