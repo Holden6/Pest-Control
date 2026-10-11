@@ -14,5 +14,6 @@ public class EnemyStateMachine
         CurrentState.Exit();
         CurrentState = newState;
         CurrentState.Enter();
+        MonoBehaviour.print(newState);
     }
 }
