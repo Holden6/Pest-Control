@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public static Player instance;
     [Header("Components")]
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
@@ -55,6 +56,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
         StateMachine = new PlayerStateMachine();
 
         IdleState = new PlayerIdleState(this, StateMachine);

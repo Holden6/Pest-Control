@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 public class Hurtbox : MonoBehaviour
 {
-    public UnityEvent<Vector3> knockedback;
+    public UnityEvent<Vector3> hitFromDirection;
     public Health health;
 
     public void Damage(float amount)
@@ -13,6 +13,6 @@ public class Hurtbox : MonoBehaviour
     public void Damage(float amount, Vector3 knockbackDirection)
     {
         health.Damage(amount);
-        knockedback.Invoke(knockbackDirection);
+        hitFromDirection.Invoke(knockbackDirection);
     }
 }
