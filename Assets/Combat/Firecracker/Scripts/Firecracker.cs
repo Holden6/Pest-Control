@@ -28,7 +28,7 @@ public class Firecracker : MonoBehaviour
             Detonate();
             if (hasDetonated)
             {
-                Debug.Log("Firecracker detonated - destroying object");
+                //Debug.Log("Firecracker detonated - destroying object");
                 Destroy(gameObject);
             }
         }
@@ -36,7 +36,7 @@ public class Firecracker : MonoBehaviour
 
     public void Detonate()
     {
-        Debug.Log("Fuse expired - Detonating Firecracker object");
+        //Debug.Log("Fuse expired - Detonating Firecracker object");
 
         if (explosionPrefab != null)
         {
