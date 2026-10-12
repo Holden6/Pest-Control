@@ -3,6 +3,7 @@ using UnityEngine;
 public class Explosion : MonoBehaviour
 {
     public Hitbox hitbox;
+    public float explosionDuration = 1.0f;
     private bool damaged = false;
 
     void Start()
@@ -17,7 +18,7 @@ public class Explosion : MonoBehaviour
         {
             hitbox.HitOverlapping();
             damaged = true;
-            Destroy(gameObject, 2.0f);
+            Destroy(gameObject, explosionDuration);
         }
         
     }
