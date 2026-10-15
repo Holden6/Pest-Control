@@ -4,7 +4,6 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
-    public GameObject avatar; 
     [Header("Vision Settings")]
     public Transform viewTransform;
     public float viewDistance = 50f;
