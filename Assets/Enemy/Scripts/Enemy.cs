@@ -66,7 +66,6 @@ public class Enemy : MonoBehaviour
     {
         StateMachine.ChangeState(KnockbackState);
         KnockbackState.ApplyKnockBack(hitDirection);
-
     }
 
     public void OnLanded()
@@ -89,6 +88,8 @@ public class Enemy : MonoBehaviour
     
     private void RaycastToPlayer()
     {
+        if (StateMachine.CurrentState == KnockbackState) return;
+
         Vector3 directionToPlayer = (Player.instance.transform.position - viewTransform.position).normalized;
         if (Vector3.Angle(transform.forward, directionToPlayer) > 80f) return;
 
