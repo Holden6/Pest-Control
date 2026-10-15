@@ -1,9 +1,17 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
     public GameObject avatar; 
+    [Header("Vision Settings")]
+    public Transform viewTransform;
+    public float viewDistance = 50f;
+    public float smellDistance = 10f;
+    
+    [Space(10)]
+    public GameObject avatar;
     public GameObject healthUI;
     public Hurtbox hurtbox;
     public Health health;
@@ -46,6 +54,8 @@ public class Enemy : MonoBehaviour
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
+
+        RaycastToPlayer();
     }
 
     private void FixedUpdate()
@@ -76,5 +86,35 @@ public class Enemy : MonoBehaviour
         avatar.SetActive(false);
         healthUI.SetActive(false);
         Destroy(gameObject, 1f);
+    }
+    
+    private void RaycastToPlayer()
+    {
+        Vector3 directionToPlayer = (Player.instance.transform.position - viewTransform.position).normalized;
+        if (Vector3.Angle(transform.forward, directionToPlayer) > 80f) return;
+
+        print("Angle to player is ok");
+        
+        RaycastHit hit;
+        Physics.Raycast(viewTransform.position, directionToPlayer, out hit, viewDistance);
+        
+        if (StateMachine.CurrentState != ChaseState && hit.transform.root.gameObject == Player.instance.gameObject)
+        {
+            StateMachine.ChangeState(ChaseState);
+        }
+        else if (StateMachine.CurrentState == ChaseState && hit.transform.root.gameObject != Player.instance.gameObject)
+        {
+            StateMachine.ChangeState(IdleState);
+        }
+    }
+
+    private void OnSensePlayer(Transform player)
+    {
+        StateMachine.ChangeState(ChaseState);
+    }
+
+    private void OnLosePlayer(Transform player)
+    {
+        StateMachine.ChangeState(IdleState);
     }
 }
