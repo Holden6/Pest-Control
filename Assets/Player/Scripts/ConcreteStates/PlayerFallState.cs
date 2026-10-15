@@ -46,6 +46,13 @@ public class PlayerFallState : PlayerState
             playerStateMachine.ChangeState(player.IdleState);
             return;
         }
+
+        // Switch to the Glide State if player tries to glide
+        if (player.glideUnlocked && player.glideInputAction.action.inProgress)
+        {
+            playerStateMachine.ChangeState(player.GlideState);
+            return;
+        }
     }
     public override void AnimationTriggerEvent(Player.AnimationTriggerType triggerType)
     {

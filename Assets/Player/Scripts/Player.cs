@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     public InputActionReference jumpInputAction;
     public InputActionReference runInputAction;
     public InputActionReference sneakInputAction;
+    public InputActionReference glideInputAction;
     public CharacterController characterController;
     
     [Header("Movement")]
@@ -21,6 +22,10 @@ public class Player : MonoBehaviour
     public float airAcceleration = 0.05f;
     public float jumpHeight = 2.1f;
     public float gravity = -9.81f;
+    public float glideModifier = 0.1f;
+
+    [Header("Unlocked Abilities")]
+    public bool glideUnlocked = false;
 
     [Header("Ground")]
     public Transform groundCheck;
@@ -38,6 +43,7 @@ public class Player : MonoBehaviour
         Run,
         Sneak,
         Jump,
+        Glide,
     }
 
     #region State Machine 
@@ -48,6 +54,7 @@ public class Player : MonoBehaviour
     public PlayerSneakState SneakState { get; set; }
     public PlayerJumpState JumpState { get; set; }
     public PlayerFallState FallState { get; set; }
+    public PlayerGlideState GlideState { get; set; }
 
     #endregion
 
@@ -67,6 +74,7 @@ public class Player : MonoBehaviour
         SneakState = new PlayerSneakState(this, StateMachine);
         JumpState = new PlayerJumpState(this, StateMachine);
         FallState = new PlayerFallState(this, StateMachine);
+        GlideState = new PlayerGlideState(this, StateMachine);
     }
 
     void Start()
@@ -96,6 +104,11 @@ public class Player : MonoBehaviour
     public void UpdateVelocityGravity()
     {
         velocity.y += gravity * Time.deltaTime;
+    }
+    
+    public void UpdateVelocityGliding()
+    {
+        velocity.y += gravity * glideModifier * Time.deltaTime;
     }
     public void ForceToGround()
     {
