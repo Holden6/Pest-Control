@@ -3,8 +3,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerMeleeCombat : MonoBehaviour
 {
+    public Animator animator;
     public InputActionReference attackInputAction;
     public Hitbox hitbox;
+    bool mirrored;
 
     void Update()
     {
@@ -17,5 +19,8 @@ public class PlayerMeleeCombat : MonoBehaviour
     void Attack()
     {
         hitbox.HitOverlapping();
+        animator.SetBool("MirrorHit", mirrored);
+        animator.SetTrigger("Hit");
+        mirrored = !mirrored;
     }
 }

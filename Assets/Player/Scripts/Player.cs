@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     public static Player instance;
     [Header("Components")]
+    public Animator animator;
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
     public InputActionReference runInputAction;
@@ -53,6 +54,7 @@ public class Player : MonoBehaviour
     public bool isGrounded;
     public bool isOnCeiling;
     private float targetSpeed;
+    private Vector2 smoothedInputDirection;
 
     private void Awake()
     {
@@ -105,6 +107,8 @@ public class Player : MonoBehaviour
     }
     public void UpdateMovementVelocity(Vector2 moveInputDirection, float acceleration)
     {
+        smoothedInputDirection = Vector2.Lerp(smoothedInputDirection, moveInputDirection, acceleration * Time.deltaTime);
+
         if (moveInputDirection.magnitude < 0.1f)
         {
             moveInputDirection = Vector2.zero;
@@ -120,6 +124,12 @@ public class Player : MonoBehaviour
         targetVelocity.x = (moveDirection * targetSpeed).x;
         targetVelocity.z = (moveDirection * targetSpeed).z;
         velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
+
+        // Animate Avatar
+        Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
+        animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
+        animator.SetFloat("X", smoothedInputDirection.x);
+        animator.SetFloat("Y", smoothedInputDirection.y);
     }
 
     public void SetTargetSpeed(float newSpeed)

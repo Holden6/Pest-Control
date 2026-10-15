@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
-    public GameObject avatar;
+    public GameObject avatar; 
     public GameObject healthUI;
     public Hurtbox hurtbox;
     public Health health;
