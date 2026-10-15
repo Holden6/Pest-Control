@@ -258,6 +258,7 @@ GameObject:
   - component: {fileID: 242095945468423463}
   - component: {fileID: 8644725878671601040}
   - component: {fileID: 3557611956108951702}
+  - component: {fileID: 7361952241585294130}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -333,6 +334,7 @@ MonoBehaviour:
   jumpInputAction: {fileID: 1007775928597424418, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 6
   runSpeed: 10
@@ -342,6 +344,8 @@ MonoBehaviour:
   airAcceleration: 5
   jumpHeight: 2.1
   gravity: -30
+  glideModifier: 0.1
+  glideUnlocked: 1
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -434,6 +438,24 @@ MonoBehaviour:
       m_Calls: []
   maxHealth: 100
   startingHealth: 100
+--- !u!114 &7361952241585294130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17fa34db62beef44ba16dcc2e0172cb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFirecrackerCombat
+  firecrackerInputAction: {fileID: -4256252031652804560, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  firecrackerPrefab: {fileID: 2116406710129194513, guid: b50e2ff72643c0f41836e4c20a5f91ab, type: 3}
+  cooldownTotal: 1
+  offset: {x: 0, y: 2, z: 0}
+  forwardForce: 10
+  upwardForce: 2
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
