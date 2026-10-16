@@ -6,6 +6,14 @@ public class Hitbox : MonoBehaviour
 
     List<Collider> overlappingColliders = new List<Collider>();
     public float damage = 20f;
+
+    private Hurtbox thisHurtbox = null;
+
+    private void Start()
+    {
+        thisHurtbox = transform.parent.GetComponentInChildren<Hurtbox>();
+    }
+    
     private void OnTriggerEnter(Collider other)
     {
         if (!overlappingColliders.Contains(other))
