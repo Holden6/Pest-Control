@@ -260,6 +260,7 @@ GameObject:
   - component: {fileID: 3557611956108951702}
   - component: {fileID: 7361952241585294130}
   - component: {fileID: 572200067323710180}
+  - component: {fileID: 5651782966607070136}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -351,7 +352,7 @@ MonoBehaviour:
   fallVelocity: 0
   glideUnlocked: 1
   bounceToggle: 0
-  bounceEnabled: 0
+  bounceEnabled: 1
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -486,6 +487,20 @@ MonoBehaviour:
   minSpeed: 10
   maxSpeed: 35
   maxChargeTime: 1
+--- !u!114 &5651782966607070136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb63663890b06c2499ec574eb80c2c7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBlockCombat
+  blockInputAction: {fileID: -8244769323466009238, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  isDamageable: 1
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
