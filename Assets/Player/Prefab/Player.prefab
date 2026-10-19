@@ -259,6 +259,7 @@ GameObject:
   - component: {fileID: 8644725878671601040}
   - component: {fileID: 3557611956108951702}
   - component: {fileID: 7361952241585294130}
+  - component: {fileID: 572200067323710180}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -386,7 +387,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMeleeCombat
   animator: {fileID: 8799995009684916462}
   attackInputAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  meleeToggleInputAction: {fileID: -1781276545256350892, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   hitbox: {fileID: 6861915332303806457}
+  meleeActive: 0
 --- !u!143 &8644725878671601040
 CharacterController:
   m_ObjectHideFlags: 0
@@ -452,10 +455,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFirecrackerCombat
   firecrackerInputAction: {fileID: -4256252031652804560, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   firecrackerPrefab: {fileID: 2116406710129194513, guid: b50e2ff72643c0f41836e4c20a5f91ab, type: 3}
+  playerReference: {fileID: 1180141568139763750}
   cooldownTotal: 1
-  offset: {x: 0, y: 2, z: 0}
-  forwardForce: 10
-  upwardForce: 2
+  offset: {x: 0, y: 1.5, z: 0}
+  forwardForce: 5
+  upwardForce: 5
+--- !u!114 &572200067323710180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f609d459d21a044c988911d1e648c4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRangedCombat
+  attackInputAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  rangedToggleInputAction: {fileID: 691833742482636280, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  pelletPrefab: {fileID: 6150472896802662535, guid: 9c39bad326417704c9d71a193115dc42, type: 3}
+  firePoint: {fileID: 5209323958731879185}
+  offset: {x: 0, y: 1.5, z: 0}
+  cooldownTotal: 0.2
+  rangedActive: 0
+  minSpeed: 10
+  maxSpeed: 35
+  maxChargeTime: 1
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
