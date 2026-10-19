@@ -40,9 +40,20 @@ public class PlayerFallState : PlayerState
 
     private void CheckStateChange()
     {
-        // Switch to the Idle State if player is grounded
+        // Switch to the Bounce State if player is grounded and bounce enabled
+        if (player.isGrounded && player.bounceToggle && player.bounceEnabled)
+        {
+            player.fallVelocity = player.velocity.y;
+            player.bounceEnabled = false;
+            player.bounceToggle = false;
+            playerStateMachine.ChangeState(player.BounceState);
+            return;
+        }
+
+        // Switch to the Idle State if player is grounded and bounce disabled
         if (player.isGrounded)
         {
+            player.bounceEnabled = true;
             playerStateMachine.ChangeState(player.IdleState);
             return;
         }

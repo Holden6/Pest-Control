@@ -336,6 +336,7 @@ MonoBehaviour:
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  bounceToggleInputAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 6
   runSpeed: 10
@@ -346,7 +347,11 @@ MonoBehaviour:
   jumpHeight: 2.1
   gravity: -30
   glideModifier: 0.1
+  bounceModifier: 0.35
+  fallVelocity: 0
   glideUnlocked: 1
+  bounceToggle: 0
+  bounceEnabled: 0
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -455,7 +460,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFirecrackerCombat
   firecrackerInputAction: {fileID: -4256252031652804560, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   firecrackerPrefab: {fileID: 2116406710129194513, guid: b50e2ff72643c0f41836e4c20a5f91ab, type: 3}
-  playerReference: {fileID: 1180141568139763750}
   cooldownTotal: 1
   offset: {x: 0, y: 1.5, z: 0}
   forwardForce: 5
