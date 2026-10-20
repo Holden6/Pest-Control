@@ -1,26 +1,25 @@
 using UnityEngine;
 
-public class FoodSpawner : MonoBehaviour
+public class Spawner : MonoBehaviour
 {
-    public Transform foodSpotParent;
-    public GameObject foodItem;
-    public int numFood = 5;
+    public Transform spotParent;
+    public GameObject item;
+    public int numItemsToSpawn = 5;
     void Start()
     {
         SpawnFood();
     }
 
-    // Spawn "numFood" "foodItem"'s on random food spots (Children of "foodSpotParent")
+    // Spawn "numItemsToSpawn" "item"'s on random spots (Children of "spotParent")
     private void SpawnFood()
     {
-        int numSpots = foodSpotParent.childCount;
+        int numSpots = spotParent.childCount;
         int[] ranIndexArray = GetRandomIndexArray(numSpots);
-        int actualNumFood = (numFood < numSpots)? numFood : numSpots;
+        int actualNumItems = (numItemsToSpawn < numSpots)? numItemsToSpawn : numSpots;
 
-        for (int i = 0; i < actualNumFood; i++)
+        for (int i = 0; i < actualNumItems; i++)
         {
-            GameObject newFoodItem = Instantiate(foodItem, transform);
-            newFoodItem.transform.position = foodSpotParent.GetChild(ranIndexArray[i]).transform.position;
+            Instantiate(item, spotParent.GetChild(ranIndexArray[i]).transform.position, item.transform.rotation);
         }
     }
 
