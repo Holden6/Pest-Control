@@ -9,9 +9,9 @@ public class PlayerFirecrackerCombat : MonoBehaviour
 
     [Header("Variable Settings")]
     public float cooldownTotal = 1.0f;
-    public Vector3 offset = new Vector3(0f, 2f, 0f);
-    public float forwardForce = 2f;
-    public float upwardForce = 0.2f;
+    public Vector3 offset = new Vector3(0f, 1f, 0f);
+    public float forwardForce = 8f;
+    public float upwardForce = 5f;
 
     private float cooldownCurrent = 1.0f;
     private bool onCooldown = false;
@@ -45,12 +45,12 @@ public class PlayerFirecrackerCombat : MonoBehaviour
     void ThrowFirecracker()
     {
         GameObject firecracker = Instantiate(firecrackerPrefab, this.transform.position + offset, this.transform.rotation);
-
         Rigidbody rb = firecracker.GetComponent<Rigidbody>();
+        Vector3 playerVelocity = this.GetComponent<Player>().velocity - new Vector3(0, this.GetComponent<Player>().velocity.y, 0);
 
         if(rb != null)
         {
-            Vector3 forceToApply = this.transform.forward * forwardForce + this.transform.up * upwardForce;
+            Vector3 forceToApply = this.transform.forward * forwardForce + this.transform.up * upwardForce + playerVelocity;
             rb.AddForce(forceToApply, ForceMode.Impulse);
         }
     }

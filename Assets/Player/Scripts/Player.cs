@@ -11,6 +11,7 @@ public class Player : MonoBehaviour
     public InputActionReference runInputAction;
     public InputActionReference sneakInputAction;
     public InputActionReference glideInputAction;
+    public InputActionReference bounceToggleInputAction;
     public CharacterController characterController;
     
     [Header("Movement")]
@@ -23,9 +24,13 @@ public class Player : MonoBehaviour
     public float jumpHeight = 2.1f;
     public float gravity = -9.81f;
     public float glideModifier = 0.1f;
+    public float bounceModifier = 0.1f;
+    public float fallVelocity = 0f;
 
     [Header("Unlocked Abilities")]
     public bool glideUnlocked = false;
+    public bool bounceToggle = false;
+    public bool bounceEnabled = true;
 
     [Header("Ground")]
     public Transform groundCheck;
@@ -44,6 +49,7 @@ public class Player : MonoBehaviour
         Sneak,
         Jump,
         Glide,
+        Bounce,
     }
 
     #region State Machine 
@@ -55,6 +61,7 @@ public class Player : MonoBehaviour
     public PlayerJumpState JumpState { get; set; }
     public PlayerFallState FallState { get; set; }
     public PlayerGlideState GlideState { get; set; }
+    public PlayerBounceState BounceState { get; set; }
 
     #endregion
 
@@ -75,6 +82,7 @@ public class Player : MonoBehaviour
         JumpState = new PlayerJumpState(this, StateMachine);
         FallState = new PlayerFallState(this, StateMachine);
         GlideState = new PlayerGlideState(this, StateMachine);
+        BounceState = new PlayerBounceState(this, StateMachine);
     }
 
     void Start()
@@ -148,6 +156,14 @@ public class Player : MonoBehaviour
     public void SetTargetSpeed(float newSpeed)
     {
         targetSpeed = newSpeed;
+    }
+
+    public void CheckBounceToggle()
+    {
+        if(bounceToggleInputAction.action.triggered)
+        {
+            bounceToggle = !bounceToggle;
+        }
     }
     #endregion
 

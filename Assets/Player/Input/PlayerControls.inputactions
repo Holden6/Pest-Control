@@ -7,16 +7,6 @@
             "id": "2d4aeafc-6205-4f81-846e-e015086007e5",
             "actions": [
                 {
-                    "name": "Jump",
-                    "type": "Button",
-                    "id": "32196b90-3c90-4217-9150-12afb5f6d37a",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Move",
                     "type": "PassThrough",
                     "id": "b8dcd6b4-8243-4382-baf4-47ea70e7cdc1",
@@ -47,6 +37,46 @@
                     "priority": 0
                 },
                 {
+                    "name": "Sneak",
+                    "type": "Button",
+                    "id": "1d9bbdbe-aafb-421d-82e3-8be3f5e252a5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Jump",
+                    "type": "Button",
+                    "id": "32196b90-3c90-4217-9150-12afb5f6d37a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Glide",
+                    "type": "Button",
+                    "id": "d3cfb922-99f2-4660-9555-311ea61595da",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Bounce Toggle",
+                    "type": "Button",
+                    "id": "dd4ad64c-e746-4c57-8983-d4694a2f1813",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Attack",
                     "type": "Button",
                     "id": "eef631a7-340c-4435-bf05-cf22f4229118",
@@ -57,9 +87,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Sneak",
+                    "name": "Block",
                     "type": "Button",
-                    "id": "1d9bbdbe-aafb-421d-82e3-8be3f5e252a5",
+                    "id": "2924daaf-6ee1-4701-8ae4-4900125235e5",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -77,9 +107,49 @@
                     "priority": 0
                 },
                 {
-                    "name": "Glide",
+                    "name": "Melee Toggle",
                     "type": "Button",
-                    "id": "d3cfb922-99f2-4660-9555-311ea61595da",
+                    "id": "ef6fe09e-c898-4695-907e-5a66da98e374",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Ranged Toggle",
+                    "type": "Button",
+                    "id": "4a2ad153-d8c2-4a5f-b5f8-0c3766082d78",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "d76dee6e-d5e3-4f7a-959c-7630e3e2dae9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Inventory",
+                    "type": "Button",
+                    "id": "9acf9fc8-65fd-46c3-94f0-7deb83e082f6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "52687740-b5ef-4a87-bb14-3e88dd583afc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -212,7 +282,7 @@
                 {
                     "name": "",
                     "id": "b7f8aeef-8e37-40d5-bfbb-d383b6bae7c5",
-                    "path": "<Keyboard>/g",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -228,6 +298,83 @@
                     "processors": "",
                     "groups": "",
                     "action": "Glide",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5199a183-11a7-4463-bc37-e21a3ab6bd47",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Melee Toggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "37dcc93a-50a2-49ab-8737-b2fdd9f3b8e3",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "49ba7f67-234a-47c8-a4ba-000e3b2d03a4",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Block",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "17f74c08-6672-46a6-9449-01ecf91052fb",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Inventory",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "27e35725-18d6-4ec8-bd56-ed034da6aa9e",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "aa0bff60-b88b-4ae6-b0d2-9159afed8392",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Ranged Toggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1ad63ac4-b43f-4cdf-8b73-42f68361a4c6",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Bounce Toggle",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

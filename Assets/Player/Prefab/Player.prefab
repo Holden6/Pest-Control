@@ -259,6 +259,8 @@ GameObject:
   - component: {fileID: 8644725878671601040}
   - component: {fileID: 3557611956108951702}
   - component: {fileID: 7361952241585294130}
+  - component: {fileID: 572200067323710180}
+  - component: {fileID: 5651782966607070136}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -335,6 +337,7 @@ MonoBehaviour:
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  bounceToggleInputAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 6
   runSpeed: 10
@@ -345,7 +348,11 @@ MonoBehaviour:
   jumpHeight: 2.1
   gravity: -30
   glideModifier: 0.1
+  bounceModifier: 0.35
+  fallVelocity: 0
   glideUnlocked: 1
+  bounceToggle: 0
+  bounceEnabled: 1
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -386,7 +393,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMeleeCombat
   animator: {fileID: 8799995009684916462}
   attackInputAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  meleeToggleInputAction: {fileID: -1781276545256350892, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   hitbox: {fileID: 6861915332303806457}
+  meleeActive: 0
 --- !u!143 &8644725878671601040
 CharacterController:
   m_ObjectHideFlags: 0
@@ -453,9 +462,45 @@ MonoBehaviour:
   firecrackerInputAction: {fileID: -4256252031652804560, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   firecrackerPrefab: {fileID: 2116406710129194513, guid: b50e2ff72643c0f41836e4c20a5f91ab, type: 3}
   cooldownTotal: 1
-  offset: {x: 0, y: 2, z: 0}
-  forwardForce: 10
-  upwardForce: 2
+  offset: {x: 0, y: 1.5, z: 0}
+  forwardForce: 5
+  upwardForce: 5
+--- !u!114 &572200067323710180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f609d459d21a044c988911d1e648c4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRangedCombat
+  attackInputAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  rangedToggleInputAction: {fileID: 691833742482636280, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  pelletPrefab: {fileID: 6150472896802662535, guid: 9c39bad326417704c9d71a193115dc42, type: 3}
+  firePoint: {fileID: 5209323958731879185}
+  offset: {x: 0, y: 1.5, z: 0}
+  cooldownTotal: 0.2
+  rangedActive: 0
+  minSpeed: 10
+  maxSpeed: 35
+  maxChargeTime: 1
+--- !u!114 &5651782966607070136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb63663890b06c2499ec574eb80c2c7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBlockCombat
+  blockInputAction: {fileID: -8244769323466009238, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  isDamageable: 1
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0

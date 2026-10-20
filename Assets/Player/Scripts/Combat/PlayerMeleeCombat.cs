@@ -5,12 +5,23 @@ public class PlayerMeleeCombat : MonoBehaviour
 {
     public Animator animator;
     public InputActionReference attackInputAction;
+    public InputActionReference meleeToggleInputAction;
     public Hitbox hitbox;
+    public bool meleeActive = false;
     bool mirrored;
 
     void Update()
     {
-        if (attackInputAction.action.triggered)
+        if(meleeToggleInputAction.action.triggered)
+        {
+            if (this.GetComponent<PlayerRangedCombat>().rangedActive)
+            {
+                this.GetComponent<PlayerRangedCombat>().rangedActive = false;
+            }
+            meleeActive = !meleeActive;
+        }
+
+        if (attackInputAction.action.triggered && meleeActive)
         {
             Attack();
         }
