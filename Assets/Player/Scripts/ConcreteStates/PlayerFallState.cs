@@ -34,6 +34,9 @@ public class PlayerFallState : PlayerState
         player.UpdateVelocityGravity();
         player.ApplyVelocity();
 
+        //Check for bounce toggle input
+        player.CheckBounceToggle();
+
         // Handle State Change
         CheckStateChange();
     }
@@ -54,6 +57,7 @@ public class PlayerFallState : PlayerState
         if (player.isGrounded)
         {
             player.bounceEnabled = true;
+            player.bounceToggle = false;
             playerStateMachine.ChangeState(player.IdleState);
             return;
         }

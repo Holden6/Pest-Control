@@ -93,8 +93,6 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        CheckBounceToggle();
-
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
