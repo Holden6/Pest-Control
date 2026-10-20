@@ -76,7 +76,7 @@ public class PlayerRangedCombat : MonoBehaviour
     void Fire(float speed)
     {
         //Need to change so trajectory depends on camera orientation, but works for now
-        Rigidbody pellet = Instantiate(pelletPrefab, firePoint.position + offset, firePoint.rotation);
+        Rigidbody pellet = Instantiate(pelletPrefab, transform.position + offset, firePoint.rotation);
         pellet.linearVelocity = firePoint.forward * speed;
     }
 }

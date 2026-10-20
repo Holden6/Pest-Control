@@ -480,7 +480,7 @@ MonoBehaviour:
   attackInputAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   rangedToggleInputAction: {fileID: 691833742482636280, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   pelletPrefab: {fileID: 6150472896802662535, guid: 9c39bad326417704c9d71a193115dc42, type: 3}
-  firePoint: {fileID: 5209323958731879185}
+  firePoint: {fileID: 656388351424189168}
   offset: {x: 0, y: 1.5, z: 0}
   cooldownTotal: 0.2
   rangedActive: 0
