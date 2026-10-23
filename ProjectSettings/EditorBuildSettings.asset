@@ -9,9 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Start_Menu_UI.unity
     guid: 29c18ce496ead4eafa0049df21cad751
   - enabled: 1
+    path: Assets/Scenes/RoomScenes/LivingRoom.unity
+    guid: a6f80c45f39dcb343881fa344c4308ee
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TestScenes/MovementTestScene.unity
     guid: 243a730b10b4a6246a67a9a548a39ac9
   m_configObjects:
