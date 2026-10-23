@@ -17,6 +17,7 @@ public class EnemyKnockback : EnemyState
         enemy.navAgent.enabled = false;
         enemy.rb.useGravity = false;
         enemy.rb.isKinematic = false;
+        enemy.rbCollider.enabled = true;
         elapsedTime = 0.0f;
     }
 
@@ -26,6 +27,7 @@ public class EnemyKnockback : EnemyState
         enemy.navAgent.enabled = true;
         enemy.rb.useGravity = false;
         enemy.rb.isKinematic = true;
+        enemy.rbCollider.enabled = false;
     }
 
     public override void Update()

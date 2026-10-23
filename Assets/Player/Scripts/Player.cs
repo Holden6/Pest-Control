@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     public static Player instance;
     [Header("Components")]
+    public Transform pivot;
     public Animator animator;
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
@@ -69,6 +70,7 @@ public class Player : MonoBehaviour
     public bool isOnCeiling;
     private float targetSpeed;
     private Vector2 smoothedInputDirection;
+    private Vector3 smoothedMoveDirection;
 
     private void Awake()
     {
@@ -96,6 +98,9 @@ public class Player : MonoBehaviour
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
+
+        Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
+        animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
     }
 
     private void FixedUpdate()
@@ -147,10 +152,16 @@ public class Player : MonoBehaviour
         velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
 
         // Animate Avatar
-        Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
-        animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
-        animator.SetFloat("X", smoothedInputDirection.x);
-        animator.SetFloat("Y", smoothedInputDirection.y);
+        
+        if (moveInputDirection.magnitude > 0.1f)
+        {
+            smoothedMoveDirection = Vector3.Lerp(smoothedMoveDirection, moveDirection, acceleration * Time.deltaTime);
+            
+            pivot.LookAt(pivot.position + smoothedMoveDirection, Vector3.up);
+        }
+        
+        //animator.SetFloat("X", smoothedInputDirection.x);
+        //animator.SetFloat("Y", smoothedInputDirection.y);
     }
 
     public void SetTargetSpeed(float newSpeed)

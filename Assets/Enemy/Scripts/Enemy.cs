@@ -8,11 +8,21 @@ public class Enemy : MonoBehaviour
     public Transform viewTransform;
     public float viewDistance = 50f;
     public float smellDistance = 10f;
-    
+
     [Space(10)]
+    [Header("Attack Settings")]
+    public float attackCooldown = 1f;
+    public float attackDamage = 20f;
+    public float attackDistance = 1.5f;
+    public float timeSinceAttack = 0f;
+    [Space(10)]
+
+    public Animator animator;
+    public Collider rbCollider;
     public GameObject avatar;
     public GameObject healthUI;
     public Hurtbox hurtbox;
+    public Hitbox hitbox;
     public Health health;
     public NavMeshAgent navAgent;
     public Rigidbody rb;
@@ -29,6 +39,8 @@ public class Enemy : MonoBehaviour
     public EnemyIdle IdleState { get; set; }
     public EnemyChase ChaseState { get; set; }
     public EnemyKnockback KnockbackState { get; set; }
+    public EnemyAttack AttackState { get; set; }
+    public EnemyDead DeadState { get; set; }
     #endregion
 
     private void Awake()
@@ -38,6 +50,8 @@ public class Enemy : MonoBehaviour
         IdleState = new EnemyIdle(this, StateMachine);
         ChaseState = new EnemyChase(this, StateMachine);
         KnockbackState = new EnemyKnockback(this, StateMachine);
+        AttackState = new EnemyAttack(this, StateMachine);
+        DeadState = new EnemyDead(this, StateMachine);
 
         hurtbox.hitFromDirection.AddListener(OnHitFromDirection);
         health.healthReduced.AddListener(OnHealthReduced);
@@ -51,10 +65,17 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
+        if (StateMachine.CurrentState != DeadState)
+        {
+            avatar.transform.localRotation = Quaternion.identity;
+            avatar.transform.localPosition = Vector3.zero;
+        }
+        
+        float speedMag = Mathf.Clamp01(navAgent.velocity.magnitude / navAgent.speed);
+        animator.SetFloat("Speed", speedMag);
+        timeSinceAttack += Time.deltaTime;
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
-
-        RaycastToPlayer();
     }
 
     private void FixedUpdate()
@@ -64,13 +85,19 @@ public class Enemy : MonoBehaviour
 
     private void OnHitFromDirection(Vector3 hitDirection)
     {
-        StateMachine.ChangeState(KnockbackState);
-        KnockbackState.ApplyKnockBack(hitDirection);
+        if (StateMachine.CurrentState != DeadState)
+        {
+            StateMachine.ChangeState(KnockbackState);
+            KnockbackState.ApplyKnockBack(hitDirection);
+        }
     }
 
     public void OnLanded()
     {
-        StateMachine.ChangeState(ChaseState);
+        if (StateMachine.CurrentState != DeadState)
+        {
+            StateMachine.ChangeState(ChaseState);
+        }
     }
 
     private void OnHealthReduced()
@@ -80,41 +107,8 @@ public class Enemy : MonoBehaviour
 
     private void OnHealthEmptied()
     {
-        particles.Play();
-        avatar.SetActive(false);
-        healthUI.SetActive(false);
-        Destroy(gameObject, 1f);
+        StateMachine.ChangeState(DeadState);
     }
-    
-    private void RaycastToPlayer()
-    {
-        if (StateMachine.CurrentState == KnockbackState) return;
+   
 
-        Vector3 directionToPlayer = (Player.instance.transform.position - viewTransform.position).normalized;
-        if (Vector3.Angle(transform.forward, directionToPlayer) > 80f) return;
-
-        print("Angle to player is ok");
-        
-        RaycastHit hit;
-        Physics.Raycast(viewTransform.position, directionToPlayer, out hit, viewDistance);
-        
-        if (StateMachine.CurrentState != ChaseState && hit.transform.root.gameObject == Player.instance.gameObject)
-        {
-            StateMachine.ChangeState(ChaseState);
-        }
-        else if (StateMachine.CurrentState == ChaseState && hit.transform.root.gameObject != Player.instance.gameObject)
-        {
-            StateMachine.ChangeState(IdleState);
-        }
-    }
-
-    private void OnSensePlayer(Transform player)
-    {
-        StateMachine.ChangeState(ChaseState);
-    }
-
-    private void OnLosePlayer(Transform player)
-    {
-        StateMachine.ChangeState(IdleState);
-    }
 }

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Hitbox : MonoBehaviour
+public class Hitbox : CombatBox
 {
 
     List<Collider> overlappingColliders = new List<Collider>();
@@ -28,11 +28,12 @@ public class Hitbox : MonoBehaviour
         for (int i = 0; i < overlappingColliders.Count; i++)
         {
             Hurtbox hurtbox = overlappingColliders[i].GetComponent<Hurtbox>();
-            if (hurtbox)
-            {
-                Vector3 knockbackDirection = transform.forward;
-                hurtbox.Damage(damage, knockbackDirection);
-            }
+            if (hurtbox == null) continue;
+            if (hurtbox.belongingType == belongingType) continue;
+            
+            Vector3 knockbackDirection = transform.forward;
+            hurtbox.Damage(damage, knockbackDirection);
+            
         }
         
     }

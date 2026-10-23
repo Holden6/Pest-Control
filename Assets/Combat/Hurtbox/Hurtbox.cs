@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Hurtbox : MonoBehaviour
+public class Hurtbox : CombatBox
 {
     public UnityEvent<Vector3> hitFromDirection;
     public Health health;
