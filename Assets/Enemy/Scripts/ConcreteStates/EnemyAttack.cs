@@ -34,7 +34,7 @@ public class EnemyAttack : EnemyState
         {
             timeSinceAttempt += Time.deltaTime;
         }
-        if (swinging && timeSinceAttempt > 0.2f)
+        if (swinging && timeSinceAttempt > 0.5f)
         {
             enemy.hitbox.HitOverlapping();
             swinging = false;

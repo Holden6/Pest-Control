@@ -12,6 +12,7 @@ public class EnemyChase : EnemyState
     public override void Enter()
     {
         base.Enter();
+        enemy.navAgent.speed = enemy.chaseSpeed;
     }
 
     public override void Exit()

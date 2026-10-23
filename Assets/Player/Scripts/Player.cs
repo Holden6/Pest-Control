@@ -41,6 +41,7 @@ public class Player : MonoBehaviour
     public LayerMask groundMask;
 
     public Vector3 velocity;
+    public Hurtbox hurtbox;
 
     public enum AnimationTriggerType
     {
@@ -85,6 +86,8 @@ public class Player : MonoBehaviour
         FallState = new PlayerFallState(this, StateMachine);
         GlideState = new PlayerGlideState(this, StateMachine);
         BounceState = new PlayerBounceState(this, StateMachine);
+
+        hurtbox.hitFromDirection.AddListener(OnHitFromDirection);
     }
 
     void Start()
@@ -96,6 +99,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        animator.SetBool("Falling", !isGrounded);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
 
@@ -175,6 +179,11 @@ public class Player : MonoBehaviour
         {
             bounceToggle = !bounceToggle;
         }
+    }
+
+    private void OnHitFromDirection(Vector3 direction)
+    {
+        animator.SetTrigger("GotHit");
     }
     #endregion
 

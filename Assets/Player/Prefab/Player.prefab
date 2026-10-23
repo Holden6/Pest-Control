@@ -358,6 +358,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   velocity: {x: 0, y: 0, z: 0}
+  hurtbox: {fileID: 7427716374649891136}
   isGrounded: 0
   isOnCeiling: 0
 --- !u!114 &7213515215303703055
