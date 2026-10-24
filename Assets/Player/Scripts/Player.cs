@@ -42,6 +42,8 @@ public class Player : MonoBehaviour
 
     public Vector3 velocity;
     public Hurtbox hurtbox;
+    public GameObject parachute;
+    public Health health;
 
     public enum AnimationTriggerType
     {
@@ -88,6 +90,7 @@ public class Player : MonoBehaviour
         BounceState = new PlayerBounceState(this, StateMachine);
 
         hurtbox.hitFromDirection.AddListener(OnHitFromDirection);
+        health.healthEmptied.AddListener(OnDead);
     }
 
     void Start()
@@ -184,6 +187,11 @@ public class Player : MonoBehaviour
     private void OnHitFromDirection(Vector3 direction)
     {
         animator.SetTrigger("GotHit");
+    }
+
+    void OnDead()
+    {
+        WinLoseScreen.instance.Die();
     }
     #endregion
 

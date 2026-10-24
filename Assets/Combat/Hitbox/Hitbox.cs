@@ -22,7 +22,7 @@ public class Hitbox : CombatBox
         }
     }
 
-    public void HitOverlapping()
+    public bool HitOverlapping()
     {
         RemoveNull();
         for (int i = 0; i < overlappingColliders.Count; i++)
@@ -33,8 +33,10 @@ public class Hitbox : CombatBox
             
             Vector3 knockbackDirection = transform.forward;
             hurtbox.Damage(damage, knockbackDirection);
+            return true;
             
         }
+        return false;
         
     }
 

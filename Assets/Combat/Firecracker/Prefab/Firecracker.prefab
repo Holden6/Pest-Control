@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 211955416035870755}
   - component: {fileID: 8730552143327147793}
   - component: {fileID: 8562300975508152694}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Firecracker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,6 +157,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Firecracker
   explosionPrefab: {fileID: 3802861308637347303, guid: be7a53b9ab4cb7a428bf83245cd7a33b, type: 3}
   fuseDuration: 3
-  hasDetonated: 0
-  countdown: 0
-  velocity: {x: 0, y: 0, z: 0}

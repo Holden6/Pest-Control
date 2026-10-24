@@ -10,6 +10,14 @@ public class PlayerMeleeCombat : MonoBehaviour
     public bool meleeActive = false;
     bool mirrored;
 
+    private void Start()
+    {
+        if (this.GetComponent<PlayerRangedCombat>().rangedActive)
+        {
+            this.GetComponent<PlayerRangedCombat>().rangedActive = false;
+        }
+        meleeActive = !meleeActive;
+    }
     void Update()
     {
         if(meleeToggleInputAction.action.triggered)

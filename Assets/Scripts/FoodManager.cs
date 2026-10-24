@@ -66,8 +66,16 @@ public class FoodManager : MonoBehaviour
     public void EndDay()
     {
         bool quotaMet = Cheese >= dailyQuota;
-        if (quotaMet) Cheese -= dailyQuota;
-        else Debug.Log("Quota missed!"); // later: game over or penalty
+        if (quotaMet) 
+        { 
+            Cheese -= dailyQuota;
+            WinLoseScreen.instance.Win();
+        }
+        else 
+        {
+            Debug.Log("Quota missed!"); // later: game over or penalty
+            WinLoseScreen.instance.Lose();
+        }
 
         OnDayEnded?.Invoke(quotaMet);
         CurrentDay++;
