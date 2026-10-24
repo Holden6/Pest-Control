@@ -343,7 +343,7 @@ MonoBehaviour:
   airMoveSpeed: 4
   groundAcceleration: 20
   airAcceleration: 5
-  jumpHeight: 2.1
+  jumpHeight: 4.1
   gravity: -30
   glideModifier: 0.1
   bounceModifier: 0.35
