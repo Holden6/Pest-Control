@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class WinLoseScreen : MonoBehaviour
 {
+    public string SceneToTransferTo = "Start_Menu_UI";
     public static WinLoseScreen instance;
     public GameObject WinPanel;
     public GameObject LosePanel;
@@ -29,7 +30,7 @@ public class WinLoseScreen : MonoBehaviour
             timeSinceOver += Time.deltaTime;
             if (timeSinceOver > 3f)
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                SceneManager.LoadScene(SceneToTransferTo);
                 isOver = false;
                 return;
             }
