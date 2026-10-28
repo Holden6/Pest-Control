@@ -3660,6 +3660,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ControlsHUD
       objectReference: {fileID: 0}
+    - target: {fileID: 9137352673974405069, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
