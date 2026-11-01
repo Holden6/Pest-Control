@@ -14,6 +14,7 @@ public class PlayerLook : MonoBehaviour
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        mouseSensitivity *= PlayerPrefs.GetFloat("MouseSensitivity", 1f);
     }
 
     void Update()
