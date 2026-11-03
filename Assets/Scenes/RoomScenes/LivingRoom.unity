@@ -6425,6 +6425,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2336673674344594392, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2816594352432073831, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3361716392334761718, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3461322897601694458, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -6518,6 +6550,58 @@ PrefabInstance:
       value: WinLoseScreen
       objectReference: {fileID: 0}
     - target: {fileID: 5178078441532616056, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5714786729869321434, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6596124845789961220, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6797639006104374944, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
