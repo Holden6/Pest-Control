@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     public static Player instance;
     [Header("Components")]
+    public Transform pivot;
     public Animator animator;
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
@@ -40,6 +41,9 @@ public class Player : MonoBehaviour
     public LayerMask groundMask;
 
     public Vector3 velocity;
+    public Hurtbox hurtbox;
+    public GameObject parachute;
+    public Health health;
 
     public enum AnimationTriggerType
     {
@@ -69,6 +73,7 @@ public class Player : MonoBehaviour
     public bool isOnCeiling;
     private float targetSpeed;
     private Vector2 smoothedInputDirection;
+    private Vector3 smoothedMoveDirection;
 
     private void Awake()
     {
@@ -83,6 +88,9 @@ public class Player : MonoBehaviour
         FallState = new PlayerFallState(this, StateMachine);
         GlideState = new PlayerGlideState(this, StateMachine);
         BounceState = new PlayerBounceState(this, StateMachine);
+
+        hurtbox.hitFromDirection.AddListener(OnHitFromDirection);
+        health.healthEmptied.AddListener(OnDead);
     }
 
     void Start()
@@ -94,8 +102,12 @@ public class Player : MonoBehaviour
     void Update()
     {
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        animator.SetBool("Falling", !isGrounded);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
         StateMachine.CurrentState.Update();
+
+        Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
+        animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
     }
 
     private void FixedUpdate()
@@ -147,10 +159,16 @@ public class Player : MonoBehaviour
         velocity = Vector3.Lerp(velocity, targetVelocity, acceleration * Time.deltaTime);
 
         // Animate Avatar
-        Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
-        animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
-        animator.SetFloat("X", smoothedInputDirection.x);
-        animator.SetFloat("Y", smoothedInputDirection.y);
+        
+        if (moveInputDirection.magnitude > 0.1f)
+        {
+            smoothedMoveDirection = Vector3.Lerp(smoothedMoveDirection, moveDirection, acceleration * Time.deltaTime);
+            
+            pivot.LookAt(pivot.position + smoothedMoveDirection, Vector3.up);
+        }
+        
+        //animator.SetFloat("X", smoothedInputDirection.x);
+        //animator.SetFloat("Y", smoothedInputDirection.y);
     }
 
     public void SetTargetSpeed(float newSpeed)
@@ -164,6 +182,16 @@ public class Player : MonoBehaviour
         {
             bounceToggle = !bounceToggle;
         }
+    }
+
+    private void OnHitFromDirection(Vector3 direction)
+    {
+        animator.SetTrigger("GotHit");
+    }
+
+    void OnDead()
+    {
+        WinLoseScreen.instance.Die();
     }
     #endregion
 

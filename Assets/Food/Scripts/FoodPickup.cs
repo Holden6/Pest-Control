@@ -15,6 +15,7 @@ public class FoodPickup : MonoBehaviour
             OnCollected?.Invoke(this);
             Destroy(gameObject);
         }
+
     }
 
 }

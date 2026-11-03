@@ -3,15 +3,11 @@ using UnityEngine;
 public class Pellet : MonoBehaviour
 {
     public float damage = 15f;
-
-    void Start()
+    public Hitbox hitbox;
+    /*
+    private void OnTriggerEnter(Collider other)
     {
-        Destroy(gameObject, 5f);
-    }
-
-    void OnCollisionEnter(Collision collision)
-    {
-        Hurtbox hurtbox = collision.collider.GetComponentInChildren<Hurtbox>();
+        Hurtbox hurtbox = other.GetComponent<Hurtbox>();
 
         if (hurtbox != null)
         {
@@ -19,5 +15,17 @@ public class Pellet : MonoBehaviour
         }
 
         Destroy(gameObject);
+    }
+    */
+    void Start()
+    {
+        Destroy(gameObject, 5f);
+    }
+    private void Update()
+    {
+        if (hitbox.HitOverlapping())
+        {
+            Destroy(gameObject);
+        }
     }
 }

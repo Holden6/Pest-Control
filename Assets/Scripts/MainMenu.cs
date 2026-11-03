@@ -4,7 +4,10 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     public string gameSceneName = "GameScene";
-
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+    }
     public void NewGame()
     {
         SceneManager.LoadScene(gameSceneName);
