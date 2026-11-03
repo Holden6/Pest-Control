@@ -35,7 +35,7 @@ public class EnemyIdle : EnemyState
         RaycastHit hit;
         Physics.Raycast(enemy.viewTransform.position, directionToPlayer, out hit, enemy.viewDistance);
 
-        if (hit.transform.root.gameObject == Player.instance.gameObject)
+        if (hit.transform != null && hit.transform.root.gameObject == Player.instance.gameObject)
         {
             enemy.StateMachine.ChangeState(enemy.ChaseState);
         }
