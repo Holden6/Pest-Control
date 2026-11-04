@@ -8,17 +8,19 @@ public class PlayerLook : MonoBehaviour
     public float minXRotation = -65f;
     public float maxXRotation = 85f;
     public Transform cameraAnchor;
+    float baseSensitivity;
 
     float xRotation = 0f;
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
-        mouseSensitivity *= PlayerPrefs.GetFloat("MouseSensitivity", 1f);
+        baseSensitivity = mouseSensitivity;
     }
 
     void Update()
     {
+        mouseSensitivity = baseSensitivity * PlayerPrefs.GetFloat("MouseSensitivity", 1f);
         Vector2 mouseInput = lookInputAction.action.ReadValue<Vector2>();
         float mouseX = mouseInput.x * mouseSensitivity;
         float mouseY = mouseInput.y * mouseSensitivity;
