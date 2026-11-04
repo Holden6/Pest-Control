@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class FoodManager : MonoBehaviour
 {
@@ -9,6 +10,8 @@ public class FoodManager : MonoBehaviour
     public int dailyQuota = 5;
     public int quotaIncreasePerDay = 1;
     public float dayLengthSeconds = 120f;
+    static bool restoreDayStart;
+    static int savedDay, savedQuota, savedCheese;
     
 
     public int CurrentDay { get; private set; } = 1;
@@ -24,6 +27,15 @@ public class FoodManager : MonoBehaviour
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
+
+        if (restoreDayStart)
+        {
+            CurrentDay = savedDay;
+            dailyQuota = savedQuota;
+            Cheese = savedCheese;
+            restoreDayStart = false;
+        }
+        SaveDayStart();
         TimeLeft = dayLengthSeconds;
     }
 
@@ -82,5 +94,22 @@ public class FoodManager : MonoBehaviour
         dailyQuota += quotaIncreasePerDay;
         TimeLeft = dayLengthSeconds;
         OnFoodChanged?.Invoke();
+        SaveDayStart();
+
     }
+
+    void SaveDayStart()
+    {
+        savedDay = CurrentDay;
+        savedQuota = dailyQuota;
+        savedCheese = Cheese;
+    }
+
+    public void RestartDay()
+    {
+        restoreDayStart = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+    
 }
