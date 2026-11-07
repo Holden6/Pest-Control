@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class FoodManager : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class FoodManager : MonoBehaviour
     public float dayLengthSeconds = 120f;
     static bool restoreDayStart;
     static int savedDay, savedQuota, savedCheese;
+    public int CheeseCollectedToday { get; private set; }
+    public List<string> UpgradesToday { get; } = new List<string>();
+    bool dayOver;
     
 
     public int CurrentDay { get; private set; } = 1;
@@ -66,6 +70,7 @@ public class FoodManager : MonoBehaviour
 
     void Update()
     {
+        if (dayOver) return;
         TimeLeft -= Time.deltaTime;
         if (TimeLeft <= 0f) EndDay();
     }
@@ -73,7 +78,13 @@ public class FoodManager : MonoBehaviour
     public void AddCheese(int amount = 1)
     {
         Cheese += amount;
+        CheeseCollectedToday += amount;
         OnFoodChanged?.Invoke();
+    }
+
+    public void RecordUpgrade(string upgradeName)
+    {
+        UpgradesToday.Add(upgradeName);
     }
 
    public bool TrySpendCheese(int cost)
@@ -87,25 +98,37 @@ public class FoodManager : MonoBehaviour
 
     public void EndDay()
     {
+        if (dayOver) return;
+        dayOver = true;
+
         bool quotaMet = Cheese >= dailyQuota;
-        if (quotaMet) 
-        { 
-            Cheese -= dailyQuota;
-            WinLoseScreen.instance.Win();
-        }
-        else 
+        var results = new DayResults
         {
-            Debug.Log("Quota missed!"); // later: game over or penalty
-            WinLoseScreen.instance.Lose();
-        }
+            day = CurrentDay,
+            quota = dailyQuota,
+            collected = CheeseCollectedToday,
+            quotaMet = quotaMet,
+            spare = quotaMet ? Cheese - dailyQuota : 0,
+            upgrades = new List<string>(UpgradesToday)
+        };
 
         OnDayEnded?.Invoke(quotaMet);
-        CurrentDay++;
-        dailyQuota += quotaIncreasePerDay;
-        TimeLeft = dayLengthSeconds;
-        OnFoodChanged?.Invoke();
-        SaveDayStart();
 
+        if (quotaMet)
+        {
+            Cheese -= dailyQuota;
+            CurrentDay++;
+            dailyQuota += quotaIncreasePerDay;
+            TimeLeft = dayLengthSeconds;
+            CheeseCollectedToday = 0;
+            UpgradesToday.Clear();
+            SaveDayStart();
+            OnFoodChanged?.Invoke();
+            dayOver = false;
+        }
+
+    if (DayResultsScreen.Instance != null)
+        DayResultsScreen.Instance.Show(results);
     }
 
     void SaveDayStart()

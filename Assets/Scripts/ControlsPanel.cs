@@ -14,7 +14,7 @@ public class ControlsPanel : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen) return;
         if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
             Toggle();
     }
