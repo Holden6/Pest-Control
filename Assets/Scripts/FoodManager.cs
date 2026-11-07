@@ -35,8 +35,18 @@ public class FoodManager : MonoBehaviour
             Cheese = savedCheese;
             restoreDayStart = false;
         }
+        else if (SaveSystem.PendingLoad != null)
+        {
+            var d = SaveSystem.PendingLoad;
+            CurrentDay = d.day;
+            dailyQuota = d.quota;
+            Cheese = d.cheese;
+        }
+        
         SaveDayStart();
-        TimeLeft = dayLengthSeconds;
+        
+        float loadedTime = SaveSystem.PendingLoad != null ? SaveSystem.PendingLoad.timeLeft : 0f;
+        TimeLeft = loadedTime > 0f ? loadedTime : dayLengthSeconds;
     }
 
     void OnEnable()
