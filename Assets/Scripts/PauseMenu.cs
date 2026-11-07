@@ -23,6 +23,7 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (DayResultsScreen.IsOpen) return;
         bool pressed = pauseAction != null
             ? pauseAction.WasPressedThisFrame()
             : Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
