@@ -36,9 +36,13 @@ public class PlayerFirecrackerCombat : MonoBehaviour
 
         if (!onCooldown && firecrackerInputAction.action.triggered)
         {
+            bool hasFirecracker = PlayerInventory.Instance == null || PlayerInventory.Instance.TryUse("Firecracker");
+            if (hasFirecracker)
+            {
             ThrowFirecracker();
             cooldownCurrent = 0.0f;
             onCooldown = true;
+            }
         }
     }
 
