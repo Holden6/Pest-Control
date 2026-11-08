@@ -23,6 +23,10 @@ public class PlayerRangedCombat : MonoBehaviour
     private float cooldownCurrent = 0.2f;
     private bool onCooldown = false;
 
+    public bool IsCharging => isCharging;
+    public float Charge01 => isCharging ? Mathf.Clamp01(chargeTime / maxChargeTime) : 0f;
+    public bool IsRangedActive => rangedActive;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -75,8 +79,22 @@ public class PlayerRangedCombat : MonoBehaviour
     }
     void Fire(float speed)
     {
-        //Need to change so trajectory depends on camera orientation, but works for now
-        Rigidbody pellet = Instantiate(pelletPrefab, transform.position + offset, firePoint.rotation);
-        pellet.linearVelocity = firePoint.forward * speed;
-    }
+        Vector3 spawnPos = transform.position + offset;
+        Vector3 direction = firePoint.forward;
+
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            Ray centerRay = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            float skip = Vector3.Distance(cam.transform.position, spawnPos);
+            Ray ray = new Ray(centerRay.GetPoint(skip), centerRay.direction);
+            Vector3 target = Physics.Raycast(ray, out RaycastHit hit, 200f, ~0, QueryTriggerInteraction.Ignore)
+                ? hit.point
+                : ray.GetPoint(200f);
+            direction = (target - spawnPos).normalized;
+        }
+
+        Rigidbody pellet = Instantiate(pelletPrefab, spawnPos, Quaternion.LookRotation(direction));
+        pellet.linearVelocity = direction * speed;
+}
 }
