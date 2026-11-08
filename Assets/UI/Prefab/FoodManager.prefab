@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoodManager
   dailyQuota: 5
   quotaIncreasePerDay: 1
-  dayLengthSeconds: 120
+  dayLengthSeconds: 180
   OnFoodChanged:
     m_PersistentCalls:
       m_Calls: []

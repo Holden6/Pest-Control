@@ -262,9 +262,10 @@ GameObject:
   - component: {fileID: 7361952241585294130}
   - component: {fileID: 572200067323710180}
   - component: {fileID: 5651782966607070136}
+  - component: {fileID: 2084780021740959265}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -502,6 +503,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBlockCombat
   blockInputAction: {fileID: -8244769323466009238, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   isDamageable: 1
+--- !u!114 &2084780021740959265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eea519e789cd411bb08856f154794ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  startingItems:
+  - id: Firecracker
+    count: 3
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0
