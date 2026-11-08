@@ -11,6 +11,8 @@ public class Slingshot : MonoBehaviour
 
     private float chargeTime;
     private bool isCharging;
+    public bool IsCharging => isCharging;
+    public float Charge01 => isCharging ? Mathf.Clamp01(chargeTime / maxChargeTime) : 0f;
 
     void Update()
     {
@@ -41,7 +43,19 @@ public class Slingshot : MonoBehaviour
 
     void Fire(float speed)
     {
-        Rigidbody pellet = Instantiate(pelletPrefab, firePoint.position, firePoint.rotation);
-        pellet.linearVelocity = firePoint.forward * speed;
+        //Pellets aim at crosshair
+        Vector3 direction = firePoint.forward;
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            Ray centerRay = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            float skip = Vector3.Distance(cam.transform.position, firePoint.position);
+            Ray ray = new Ray(centerRay.GetPoint(skip), centerRay.direction);
+            Vector3 target = Physics.Raycast(ray, out RaycastHit hit, 200f) ? hit.point : ray.GetPoint(200f);
+            direction = (target - firePoint.position).normalized;
+        }
+
+        Rigidbody pellet = Instantiate(pelletPrefab, firePoint.position, Quaternion.LookRotation(direction));
+        pellet.linearVelocity = direction * speed;
     }
 }
