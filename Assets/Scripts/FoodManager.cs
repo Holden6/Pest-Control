@@ -144,5 +144,24 @@ public class FoodManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    public void PlayerDied()
+    {
+        if (dayOver) return;
+        dayOver = true;
+
+        var results = new DayResults
+        {
+            day = CurrentDay,
+            quota = dailyQuota,
+            collected = CheeseCollectedToday,
+            quotaMet = false,
+            died = true,
+            upgrades = new List<string>(UpgradesToday)
+        };
+
+        if (DayResultsScreen.Instance != null)
+            DayResultsScreen.Instance.Show(results);
+}
     
 }

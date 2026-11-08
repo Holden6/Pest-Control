@@ -8,6 +8,7 @@ public class DayResults
     public int day, quota, collected, spare;
     public bool quotaMet;
     public List<string> upgrades;
+    public bool died;
 }
 
 public class DayResultsScreen : MonoBehaviour
@@ -46,7 +47,8 @@ public class DayResultsScreen : MonoBehaviour
         Cursor.visible = true;
         if (playerLook != null) playerLook.enabled = false;
 
-        titleText.text = r.quotaMet ? $"Day {r.day} complete!" : $"Day {r.day} failed";
+        if (r.died) titleText.text = $"You died on day {r.day}";
+        else titleText.text = r.quotaMet ? $"Day {r.day} complete!" : $"Day {r.day} failed";
 
         statsText.text = $"Cheese collected: {r.collected}\n" +
                          $"Quota: {r.quota} ({(r.quotaMet ? "met" : "missed")})";

@@ -30,8 +30,16 @@ public class WinLoseScreen : MonoBehaviour
             timeSinceOver += Time.deltaTime;
             if (timeSinceOver > 3f)
             {
-                SceneManager.LoadScene(SceneToTransferTo);
                 isOver = false;
+                if (DeathPanel.activeSelf && FoodManager.Instance != null)
+                {
+                    DeathPanel.SetActive(false);
+                    FoodManager.Instance.PlayerDied();
+                }
+                else
+                {
+                    SceneManager.LoadScene(SceneToTransferTo);
+                }
                 return;
             }
         }
