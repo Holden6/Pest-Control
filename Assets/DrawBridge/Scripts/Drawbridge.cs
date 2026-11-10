@@ -5,6 +5,8 @@ public class Drawbridge : MonoBehaviour
     public Target target;
     public Transform pivot;
     bool dropping;
+
+    private float elapsedFallTime;
     
     void Awake()
     {
@@ -15,14 +17,17 @@ public class Drawbridge : MonoBehaviour
     {
         if (dropping)
         {
+            elapsedFallTime += Time.deltaTime;
             Vector3 currRotation = pivot.transform.eulerAngles;
             Vector3 targetRotation = new Vector3(90, 0, 0);
-            pivot.transform.eulerAngles = Vector3.MoveTowards(pivot.transform.eulerAngles, targetRotation, Time.deltaTime * 50f);
+            float weight = Mathf.Clamp01(elapsedFallTime * elapsedFallTime);
+            pivot.transform.localEulerAngles = Vector3.Lerp(Vector3.zero, targetRotation, weight);
         }
     }
 
     void LowerBridge()
     {
         dropping = true;
+        elapsedFallTime = 0.0f;
     }
 }
