@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Hitbox : CombatBox
 {
-
     List<Collider> overlappingColliders = new List<Collider>();
     public float damage = 20f;
     private void OnTriggerEnter(Collider other)

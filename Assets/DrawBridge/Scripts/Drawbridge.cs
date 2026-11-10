@@ -27,7 +27,10 @@ public class Drawbridge : MonoBehaviour
 
     void LowerBridge()
     {
-        dropping = true;
-        elapsedFallTime = 0.0f;
+        if (!dropping)
+        {
+            dropping = true;
+            elapsedFallTime = 0.0f;
+        }
     }
 }

@@ -41,7 +41,9 @@ public class Firecracker : MonoBehaviour
         if (explosionPrefab != null)
         {
             //calculate blast radius and damage
-            GameObject explosion = Instantiate(explosionPrefab, this.transform.position, this.transform.rotation);
+            GameObject explosion = Instantiate(explosionPrefab);
+            explosion.transform.position = transform.position;
+            Physics.SyncTransforms();
             hasDetonated = true;
         }
     }
