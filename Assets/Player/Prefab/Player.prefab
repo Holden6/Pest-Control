@@ -338,13 +338,13 @@ MonoBehaviour:
   glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   bounceToggleInputAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
-  walkSpeed: 6
-  runSpeed: 10
-  sneakSpeed: 3
+  walkSpeed: 7.5
+  runSpeed: 11.5
+  sneakSpeed: 3.5
   airMoveSpeed: 4
   groundAcceleration: 20
   airAcceleration: 5
-  jumpHeight: 4.1
+  jumpHeight: 5
   gravity: -30
   glideModifier: 0.1
   bounceModifier: 0.35
