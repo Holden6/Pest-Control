@@ -23,6 +23,13 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (InventoryMenu.IsOpen)
+        {
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                FindFirstObjectByType<InventoryMenu>().Close();
+            return;
+        }
+
         if (DayResultsScreen.IsOpen) return;
         bool pressed = pauseAction != null
             ? pauseAction.WasPressedThisFrame()
