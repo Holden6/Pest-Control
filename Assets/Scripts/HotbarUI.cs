@@ -6,6 +6,7 @@ public class HotbarUI : MonoBehaviour
     public HotbarSlot rangedSlot;
     public HotbarSlot bounceSlot;
     public HotbarSlot firecrackerSlot;
+    public HotbarSlot healKitSlot;
 
     PlayerMeleeCombat melee;
     PlayerRangedCombat ranged;
@@ -22,5 +23,8 @@ public class HotbarUI : MonoBehaviour
             firecrackerSlot.SetCount(PlayerInventory.Instance.GetCount("Firecracker"));
 
         // Bounce: needs the on/off variable from the bounce script (see Step 5)
+
+        if (healKitSlot != null && PlayerInventory.Instance != null)
+            healKitSlot.SetCount(PlayerInventory.Instance.GetCount("HealKit"));
     }
 }
