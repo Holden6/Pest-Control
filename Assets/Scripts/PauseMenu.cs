@@ -30,6 +30,13 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
+        if (MapMenu.IsOpen)
+        {
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                FindFirstObjectByType<MapMenu>().Close();
+            return;
+        }
+
         if (DayResultsScreen.IsOpen || DialogueBox.IsOpen) return;
         bool pressed = pauseAction != null
             ? pauseAction.WasPressedThisFrame()
