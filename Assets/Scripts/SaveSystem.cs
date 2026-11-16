@@ -14,6 +14,9 @@ public class SaveData
     public Vector3 playerPosition;
     public float playerRotationY;
     public string savedAt;
+    public int cheeseCollectedToday;
+    public int dayStartCheese;
+    public int dayStartCoins;
 }
 
 public static class SaveSystem
@@ -36,7 +39,10 @@ public static class SaveSystem
             timeLeft = fm.TimeLeft,
             playerPosition = player.position,
             playerRotationY = player.eulerAngles.y,
-            savedAt = System.DateTime.Now.ToString("g")
+            savedAt = System.DateTime.Now.ToString("g"),
+            cheeseCollectedToday = fm.CheeseCollectedToday,
+            dayStartCheese = fm.DayStartCheese,
+            dayStartCoins = fm.DayStartCoins,
         };
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
         Debug.Log("Game saved to " + SavePath);

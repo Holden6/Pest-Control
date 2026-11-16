@@ -21,6 +21,8 @@ public class FoodManager : MonoBehaviour
     public int Coins { get; private set; }
     public float TimeLeft { get; private set; }
     public int Surplus => Mathf.Max(0, Cheese - dailyQuota);
+    public int DayStartCheese => savedCheese;
+    public int DayStartCoins => savedCoins;
 
     public int CheeseCollectedToday { get; private set; }
     public List<string> UpgradesToday { get; } = new List<string>();
@@ -40,6 +42,8 @@ public class FoodManager : MonoBehaviour
         Instance = this;
         Coins = startingCoins;
 
+        SaveData loaded = null;
+
         if (restoreDayStart)
         {
             CurrentDay = savedDay;
@@ -50,14 +54,22 @@ public class FoodManager : MonoBehaviour
         }
         else if (SaveSystem.PendingLoad != null)
         {
-            var d = SaveSystem.PendingLoad;
-            CurrentDay = d.day;
-            dailyQuota = d.quota;
-            Cheese = d.cheese;
-            Coins = d.coins;
+            loaded = SaveSystem.PendingLoad;
+            CurrentDay = loaded.day;
+            dailyQuota = loaded.quota;
+            Cheese = loaded.cheese;
+            Coins = loaded.coins;
+            CheeseCollectedToday = loaded.cheeseCollectedToday;
         }
 
         SaveDayStart();
+
+       
+        if (loaded != null)
+        {
+            savedCheese = loaded.dayStartCheese;
+            savedCoins = loaded.dayStartCoins;
+        }   
 
         float loadedTime = SaveSystem.PendingLoad != null ? SaveSystem.PendingLoad.timeLeft : 0f;
         TimeLeft = loadedTime > 0f ? loadedTime : dayLengthSeconds;
