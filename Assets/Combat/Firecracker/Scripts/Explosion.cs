@@ -6,6 +6,8 @@ public class Explosion : MonoBehaviour
     public Hitbox hitbox;
     public float explosionDuration = 1.0f;
     public CombatBox.BelongingType belongingType;
+    public ParticleSystem fireParticles;
+    public ParticleSystem smokeParticles;
     private bool damaged = false;
     public float damage;
 
@@ -22,6 +24,8 @@ public class Explosion : MonoBehaviour
                 if (hurtbox.belongingType == belongingType) continue;
                 Vector3 knockbackDirection = transform.forward;
                 hurtbox.Damage(damage, knockbackDirection);
+                fireParticles.Play();
+                smokeParticles.Play();
             }
 
             damaged = true;
