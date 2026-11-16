@@ -9,6 +9,7 @@ public class SaveData
     public int day;
     public int quota;
     public int cheese;
+    public int coins;
     public float timeLeft;
     public Vector3 playerPosition;
     public float playerRotationY;
@@ -27,6 +28,7 @@ public static class SaveSystem
         var fm = FoodManager.Instance;
         var data = new SaveData
         {
+            coins = fm.Coins,
             sceneName = SceneManager.GetActiveScene().name,
             day = fm.CurrentDay,
             quota = fm.dailyQuota,

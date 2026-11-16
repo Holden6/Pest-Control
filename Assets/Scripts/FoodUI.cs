@@ -6,6 +6,7 @@ public class FoodUI : MonoBehaviour
     public TMP_Text cheeseText;
     public TMP_Text dayText;
     public TMP_Text timerText;
+    public TMP_Text coinsText;
 
     void Start()
     {
@@ -30,6 +31,7 @@ public class FoodUI : MonoBehaviour
         var fm = FoodManager.Instance;
         cheeseText.text = $"Cheese: {fm.Cheese} / {fm.dailyQuota}  (spare: {fm.Surplus})";
         dayText.text = $"Day {fm.CurrentDay}";
+        if (coinsText != null) coinsText.text = $"Coins: {fm.Coins}";
     }
 }
 
