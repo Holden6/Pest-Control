@@ -9,6 +9,8 @@ public class InventoryMenu : MonoBehaviour
     public GameObject panel;
     public TMP_Text progressText;
     public TMP_Text currencyText;
+    public TMP_Text itemsText;
+    public TMP_Text upgradesText;
 
 
     InputAction inventoryAction;
@@ -76,5 +78,32 @@ public class InventoryMenu : MonoBehaviour
         if (currencyText != null)
             currencyText.text = $"Coins: {fm.Coins}\n" +
                             $"Spare cheese: {fm.Surplus}  (sells for {fm.Surplus * fm.coinsPerCheese} coins)";
+
+        if (itemsText != null)
+        {
+            var inv = PlayerInventory.Instance;
+            int firecrackers = inv != null ? inv.GetCount("Firecracker") : 0;
+            int healKits = inv != null ? inv.GetCount("HealKit") : 0;
+
+            itemsText.text = $"Firecrackers: {firecrackers}\n" +
+                            $"Pellets: unlimited\n" +
+                            $"Heal kits: {healKits}";
+        }
+
+        if (upgradesText != null && PlayerInventory.Instance != null)
+        {
+            var list = PlayerInventory.Instance.GetUnlocked();
+            if (list.Count == 0)
+            {
+                upgradesText.text = "No upgrades yet";
+            }
+            else
+            {       
+                var sb = new System.Text.StringBuilder();
+                foreach (var u in list)
+                    sb.AppendLine($"<b>{u.displayName}</b>  <size=80%>{u.description}</size>");
+                upgradesText.text = sb.ToString();
+            }
+        }
     }
 }
