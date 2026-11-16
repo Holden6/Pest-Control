@@ -27,7 +27,7 @@ public class InventoryMenu : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || DialogueBox.IsOpen) return;
 
         bool pressed = inventoryAction != null
             ? inventoryAction.WasPressedThisFrame()
