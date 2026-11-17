@@ -151,7 +151,7 @@ public class Enemy : MonoBehaviour
                 FirePellet();
                 break;
             case EnemyType.Brute:
-
+                hitbox.HitOverlapping();
                 break;
             case EnemyType.Bomber:
 

@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70b5bc167288eb34eb5bbb08d9498493, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemyType: 0
+  enemyType: 2
   viewTransform: {fileID: 5546767063248280642}
   viewDistance: 50
   smellDistance: 10
