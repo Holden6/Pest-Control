@@ -36,7 +36,7 @@ public class EnemyAttack : EnemyState
         }
         if (swinging && timeSinceAttempt > 0.5f)
         {
-            enemy.hitbox.HitOverlapping();
+            enemy.Attack();
             swinging = false;
         }
         CheckAttack();

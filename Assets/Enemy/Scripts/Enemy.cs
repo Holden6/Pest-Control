@@ -5,6 +5,9 @@ using UnityEngine.AI;
 
 public class Enemy : MonoBehaviour
 {
+    public enum EnemyType {Basic, Ranged, Brute, Bomber}
+    public EnemyType enemyType;
+
     [Header("Vision Settings")]
     public Transform viewTransform;
     public float viewDistance = 50f;
@@ -20,6 +23,7 @@ public class Enemy : MonoBehaviour
     public float attackDamage = 20f;
     public float attackDistance = 1.5f;
     public float timeSinceAttack = 0f;
+    public Rigidbody pelletPrefab;
     [Space(10)]
     [Header("Outpost Settings")]
     public Outpost outpost;
@@ -135,5 +139,35 @@ public class Enemy : MonoBehaviour
             RoamState.SetTarget(cheese);
         }
     }
+
+    public void Attack()
+    {
+        switch (enemyType)
+        {
+            case EnemyType.Basic:
+                hitbox.HitOverlapping();
+                break;
+            case EnemyType.Ranged:
+                FirePellet();
+                break;
+            case EnemyType.Brute:
+
+                break;
+            case EnemyType.Bomber:
+
+                break;
+        }
+    }
+
+    void FirePellet()
+    {
+        Vector3 direction = (Player.instance.transform.position - transform.position).normalized;
+        direction = (direction + new Vector3(0, 0f, 0)).normalized;
+
+        Rigidbody pellet = Instantiate(pelletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.LookRotation(direction));
+        pellet.linearVelocity = direction * 60f;
+    }
+
+
 
 }
