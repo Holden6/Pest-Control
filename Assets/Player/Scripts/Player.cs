@@ -24,7 +24,7 @@ public class Player : MonoBehaviour
     public float airAcceleration = 0.05f;
     public float jumpHeight = 2.1f;
     public float gravity = -9.81f;
-    public float glideModifier = 0.1f;
+    public float glideVelocity = -5f;
     public float bounceModifier = 0.1f;
     public float fallVelocity = 0f;
 
@@ -128,7 +128,7 @@ public class Player : MonoBehaviour
     
     public void UpdateVelocityGliding()
     {
-        velocity.y += gravity * glideModifier * Time.deltaTime;
+        velocity.y = glideVelocity;
     }
     public void ForceToGround()
     {

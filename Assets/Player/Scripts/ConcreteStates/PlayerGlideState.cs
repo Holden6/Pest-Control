@@ -12,7 +12,6 @@ public class PlayerGlideState : PlayerState
     {
         base.Enter();
         player.parachute.SetActive(true);
-        player.velocity = player.characterController.velocity;
     }
 
     public override void Exit()
