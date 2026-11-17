@@ -25,10 +25,7 @@ public class PlayerFallState : PlayerState
 
         // Handle In-Air Movement
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
-        if (moveInputDirection.magnitude > 0.1f)
-        {
-            player.UpdateMovementVelocity(moveInputDirection, player.airAcceleration);
-        }
+        player.UpdateMovementVelocity(moveInputDirection, player.airAcceleration);
 
         // Apply Velocity & Gravity
         player.UpdateVelocityGravity();
