@@ -8,7 +8,10 @@ public class PlayerMeleeCombat : MonoBehaviour
     public InputActionReference meleeToggleInputAction;
     public Hitbox hitbox;
     public bool meleeActive = false;
+    public float hitCooldown = 0.5f;
     bool mirrored;
+
+    private float elapsedHit;
 
     private void Start()
     {
@@ -29,10 +32,11 @@ public class PlayerMeleeCombat : MonoBehaviour
             meleeActive = !meleeActive;
         }
 
-        if (attackInputAction.action.triggered && meleeActive)
+        if (attackInputAction.action.triggered && meleeActive && elapsedHit > hitCooldown)
         {
             Attack();
         }
+        elapsedHit += Time.deltaTime;
     }
 
     void Attack()
@@ -41,5 +45,6 @@ public class PlayerMeleeCombat : MonoBehaviour
         animator.SetBool("MirrorHit", mirrored);
         animator.SetTrigger("Hit");
         mirrored = !mirrored;
+        elapsedHit = 0f;
     }
 }
