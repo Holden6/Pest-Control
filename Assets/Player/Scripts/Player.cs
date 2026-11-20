@@ -12,7 +12,8 @@ public class Player : MonoBehaviour
     public InputActionReference runInputAction;
     public InputActionReference sneakInputAction;
     public InputActionReference glideInputAction;
-    public InputActionReference bounceToggleInputAction;
+    public InputActionReference springChargeAction;
+    public InputActionReference springToggleAction;
     public CharacterController characterController;
     
     [Header("Movement")]
@@ -25,13 +26,14 @@ public class Player : MonoBehaviour
     public float jumpHeight = 2.1f;
     public float gravity = -9.81f;
     public float glideVelocity = -5f;
-    public float bounceModifier = 0.1f;
     public float fallVelocity = 0f;
+    public float springMultiplier = 1.0f;
+    public float springMultiplierMax = 5.0f;
+    public bool springActive = false;
 
     [Header("Unlocked Abilities")]
     public bool glideUnlocked = false;
-    public bool bounceToggle = false;
-    public bool bounceEnabled = true;
+    public bool springUnlocked = false;
 
     [Header("Ground")]
     public Transform groundCheck;
@@ -53,7 +55,6 @@ public class Player : MonoBehaviour
         Sneak,
         Jump,
         Glide,
-        Bounce,
     }
 
     #region State Machine 
@@ -65,7 +66,6 @@ public class Player : MonoBehaviour
     public PlayerJumpState JumpState { get; set; }
     public PlayerFallState FallState { get; set; }
     public PlayerGlideState GlideState { get; set; }
-    public PlayerBounceState BounceState { get; set; }
 
     #endregion
 
@@ -87,7 +87,6 @@ public class Player : MonoBehaviour
         JumpState = new PlayerJumpState(this, StateMachine);
         FallState = new PlayerFallState(this, StateMachine);
         GlideState = new PlayerGlideState(this, StateMachine);
-        BounceState = new PlayerBounceState(this, StateMachine);
 
         hurtbox.hitFromDirection.AddListener(OnHitFromDirection);
         health.healthEmptied.AddListener(OnDead);
@@ -104,6 +103,12 @@ public class Player : MonoBehaviour
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
         animator.SetBool("Falling", !isGrounded);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
+
+        if (springUnlocked)
+        {
+            CheckSpringToggle();
+        }
+
         StateMachine.CurrentState.Update();
 
         Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
@@ -176,11 +181,20 @@ public class Player : MonoBehaviour
         targetSpeed = newSpeed;
     }
 
-    public void CheckBounceToggle()
+    public void CheckSpringToggle()
     {
-        if(bounceToggleInputAction.action.triggered)
+        if (springToggleAction.action.triggered)
         {
-            bounceToggle = !bounceToggle;
+            springActive = !springActive;
+        }
+    }
+
+    public void UpdateSpringCharge()
+    {
+        springMultiplier += 2 * Time.deltaTime;
+        if(springMultiplier > springMultiplierMax)
+        {
+            springMultiplier = springMultiplierMax;
         }
     }
 

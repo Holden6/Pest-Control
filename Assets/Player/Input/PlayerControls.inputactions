@@ -67,7 +67,17 @@
                     "priority": 0
                 },
                 {
-                    "name": "Bounce Toggle",
+                    "name": "Spring Charge",
+                    "type": "Button",
+                    "id": "daac331e-c2fa-46c0-a5f5-c1f946aad268",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Spring Toggle",
                     "type": "Button",
                     "id": "dd4ad64c-e746-4c57-8983-d4694a2f1813",
                     "expectedControlType": "",
@@ -374,7 +384,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Bounce Toggle",
+                    "action": "Spring Toggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0a75383f-735d-4df5-b302-90eab2f9a7d0",
+                    "path": "<Keyboard>/space",
+                    "interactions": "Hold",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Spring Charge",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

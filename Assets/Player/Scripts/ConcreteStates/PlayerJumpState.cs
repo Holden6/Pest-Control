@@ -10,7 +10,8 @@ public class PlayerJumpState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        player.velocity.y = Mathf.Sqrt(player.jumpHeight * -2f * player.gravity);
+        player.velocity.y = Mathf.Sqrt(player.jumpHeight * player.springMultiplier * -2f * player.gravity);
+        player.springMultiplier = 1.0f;
     }
 
     public override void Exit()

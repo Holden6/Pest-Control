@@ -45,8 +45,22 @@ public class PlayerWalkState : PlayerState
             return;
         }
 
+        //Check for spring charge before Jump if applicable
+        if (player.springUnlocked && player.springActive)
+        {
+            if (player.springChargeAction.action.inProgress)
+            {
+                player.UpdateSpringCharge();
+            }
+            else if (player.springChargeAction.action.WasReleasedThisFrame())
+            {
+                playerStateMachine.ChangeState(player.JumpState);
+                return;
+            }
+        }
+
         // Switch to the Jump State if player tries to jump
-        if (player.jumpInputAction.action.triggered)
+        else if (player.jumpInputAction.action.triggered)
         {
             playerStateMachine.ChangeState(player.JumpState);
             return;

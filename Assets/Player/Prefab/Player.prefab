@@ -336,7 +336,8 @@ MonoBehaviour:
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
-  bounceToggleInputAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  springChargeAction: {fileID: -6558793583725984270, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  springToggleAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 7.5
   runSpeed: 11.5
@@ -347,11 +348,12 @@ MonoBehaviour:
   jumpHeight: 5
   gravity: -30
   glideVelocity: -5
-  bounceModifier: 0.35
   fallVelocity: 0
+  springMultiplier: 1
+  springMultiplierMax: 5
+  springActive: 0
   glideUnlocked: 1
-  bounceToggle: 0
-  bounceEnabled: 1
+  springUnlocked: 1
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -398,6 +400,7 @@ MonoBehaviour:
   meleeToggleInputAction: {fileID: -1781276545256350892, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   hitbox: {fileID: 6861915332303806457}
   meleeActive: 0
+  hitCooldown: 0.5
 --- !u!143 &8644725878671601040
 CharacterController:
   m_ObjectHideFlags: 0
