@@ -191,7 +191,7 @@ public class Player : MonoBehaviour
 
     public void UpdateSpringCharge()
     {
-        springMultiplier += 2 * Time.deltaTime;
+        springMultiplier += 3.5f * Time.deltaTime;
         if(springMultiplier > springMultiplierMax)
         {
             springMultiplier = springMultiplierMax;

@@ -12,6 +12,7 @@ public class PlayerFallState : PlayerState
     {
         base.Enter();
         player.velocity = player.characterController.velocity;
+        player.springMultiplier = 1f;
     }
  
     public override void Exit()
