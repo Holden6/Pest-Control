@@ -22,7 +22,12 @@ public class HotbarUI : MonoBehaviour
         if (firecrackerSlot != null && PlayerInventory.Instance != null)
             firecrackerSlot.SetCount(PlayerInventory.Instance.GetCount("Firecracker"));
 
-        // Bounce: needs the on/off variable from the bounce script (see Step 5)
+        var player = Player.instance;
+        if (bounceSlot != null && player != null)
+        {       
+            bounceSlot.gameObject.SetActive(player.springUnlocked); // hide until unlocked
+            bounceSlot.SetActive(player.springActive);              // frame = equipped
+        }
 
         if (healKitSlot != null && PlayerInventory.Instance != null)
             healKitSlot.SetCount(PlayerInventory.Instance.GetCount("HealKit"));
