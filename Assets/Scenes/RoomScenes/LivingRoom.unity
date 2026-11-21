@@ -2896,7 +2896,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: upgrades.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: startingItems.Array.size
@@ -2904,7 +2904,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: upgrades.Array.data[0].id
-      value: Melee
+      value: Spring
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[1].id
+      value: Glide
       objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: startingItems.Array.data[1].id
@@ -2923,8 +2927,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[0].description
+      value: Press C to equip. Hold Space to charge a big jump.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: upgrades.Array.data[0].displayName
-      value: Melee Attack
+      value: Spring
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[1].description
+      value: Hold Space in the air to float down.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[1].displayName
+      value: Glide
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[0].unlockedAtStart
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[1].unlockedAtStart
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4330295632204780818, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: m_Name
@@ -6848,72 +6872,18 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_text
-      value: '<size=150%><b>CONTROLS</b></size>
-
-
-        <b>MOVEMENT</b>
-
-        Walk:
-        W A S D
-
-        Run: hold Shift
-
-        Sneak: hold Ctrl
-
-        Jump:
-        Space
-
-        Glide: hold Space in the air
-
-        Bounce: C to toggle
-        on/off
-
-        Camera: move the mouse
-
-
-        <b>COMBAT</b>
-
-        Melee
-        mode: 1
-
-        Ranged mode: 2
-
-        Attack: Left Mouse
-
-        Block:
-        Right Mouse
-
-        Firecracker: F
-
-
-        <b>OTHER</b>
-
-        Interact:
-        E
-
-        Inventory: Tab
-
-        Pause: Esc
-
-        Heal kit: Q
-
-        Map:
-        M
-
-
-        <b>GOAL</b>
-
-        Collect cheese to meet the daily quota.
-
-        Spare
-        cheese can be spent at the shop.
-
-
-        <i>Press H to close</i>'
+      value: "<size=150%><b>CONTROLS</b></size>\n\n<b>MOVEMENT</b>\nWalk: W A S D\nRun:
+        hold Shift\nSneak: hold Ctrl\nJump: Space\nGlide: hold Space in the air (once
+        unlocked)\nSpring: C to equip, hold Space to charge and release to jump (once
+        unlocked) \nCamera: move the mouse\n\n<b>COMBAT</b>\nMelee mode: 1\nRanged
+        mode: 2\nAttack: Left Mouse\nBlock: Right Mouse\nFirecracker: F\n\n<b>OTHER</b>\nInteract:
+        E\nInventory: Tab\nPause: Esc\nHeal kit: Q\nMap: M\n\n<b>GOAL</b>\nCollect
+        cheese to meet the daily quota.\nSpare cheese is converted to coins.\n\n<i>Press
+        H to close</i>"
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 27.2
+      value: 26.25
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -7480,6 +7450,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 414264433166779678, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 414264433166779678, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
+      propertyPath: m_Color.g
+      value: 0.7490196
+      objectReference: {fileID: 0}
+    - target: {fileID: 414264433166779678, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1332938076253900282, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1332938076253900282, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4067662721629549675, guid: 080c3494b3c23493e9bfe1ff61e3dfba, type: 3}
       propertyPath: m_Name
       value: CrosshairHUD
@@ -8371,7 +8361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514918476489852379, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 57.65
       objectReference: {fileID: 0}
     - target: {fileID: 5178078441532616056, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_Name
@@ -8383,7 +8373,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7071137299001780031, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 57.65
       objectReference: {fileID: 0}
     - target: {fileID: 7244288791390570233, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize

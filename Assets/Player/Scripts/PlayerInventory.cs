@@ -45,18 +45,37 @@ public class PlayerInventory : MonoBehaviour
         return true;
     }
 
-    public bool IsUnlocked(string id) => unlocked.Contains(id);
+    // Abilities that your teammate's Player script tracks itself
+    bool PlayerFlag(string id)
+    {
+        var p = Player.instance;
+        if (p == null) return false;
+        if (id == "Spring") return p.springUnlocked;
+        if (id == "Glide") return p.glideUnlocked;
+        return false;
+    }
+
+    public bool IsUnlocked(string id) => unlocked.Contains(id) || PlayerFlag(id);
 
     public void Unlock(string id)
     {
-        if (!unlocked.Add(id)) return; // already unlocked
+        if (IsUnlocked(id)) return; // already unlocked
+        unlocked.Add(id);
+
+        var p = Player.instance;
+        if (p != null)
+        {
+            if (id == "Spring") p.springUnlocked = true;
+            if (id == "Glide") p.glideUnlocked = true;
+        }
+
         var info = upgrades.Find(u => u.id == id);
         if (FoodManager.Instance != null)
             FoodManager.Instance.RecordUpgrade(info != null ? info.displayName : id);
     }
 
     public List<UpgradeInfo> GetUnlocked()
-    {   
-        return upgrades.FindAll(u => unlocked.Contains(u.id));
+    {
+        return upgrades.FindAll(u => IsUnlocked(u.id));
     }
 }

@@ -101,7 +101,11 @@ public class InventoryMenu : MonoBehaviour
             {       
                 var sb = new System.Text.StringBuilder();
                 foreach (var u in list)
-                    sb.AppendLine($"<b>{u.displayName}</b>  <size=80%>{u.description}</size>");
+                {
+                    string status = (u.id == "Spring" && Player.instance != null && Player.instance.springActive)
+                                    ? "  <color=#FFD54A>(equipped)</color>" : "";
+                    sb.AppendLine($"<b>{u.displayName}</b>{status}  <size=80%>{u.description}</size>");
+                }
                 upgradesText.text = sb.ToString();
             }
         }
