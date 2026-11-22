@@ -533,6 +533,17 @@ MonoBehaviour:
     count: 3
   - id: HealKit
     count: 2
+  damageMultiplier:
+  - 1
+  - 1.25
+  - 1.5
+  maxHealthPerTier:
+  - 100
+  - 125
+  - 150
+  firecrackerMax: 030000000500000008000000
+  healKitMax: 020000000400000006000000
+  pelletMax: 140000002300000032000000
 --- !u!114 &4786421567763797415
 MonoBehaviour:
   m_ObjectHideFlags: 0
