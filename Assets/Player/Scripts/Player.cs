@@ -100,9 +100,9 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
         animator.SetBool("Falling", !isGrounded);
-        isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask);
+        isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
 
         if (springUnlocked)
         {
