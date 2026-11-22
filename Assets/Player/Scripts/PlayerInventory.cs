@@ -34,7 +34,7 @@ public class PlayerInventory : MonoBehaviour
 
     public void Add(string id, int amount = 1)
     {
-        counts[id] = GetCount(id) + amount;
+        counts[id] = Mathf.Min(GetCount(id) + amount, GetMax(id));
     }
 
     public bool TryUse(string id)
@@ -77,5 +77,46 @@ public class PlayerInventory : MonoBehaviour
     public List<UpgradeInfo> GetUnlocked()
     {
         return upgrades.FindAll(u => IsUnlocked(u.id));
+    }
+
+    //Tiered upgrades (every upgrade starts at tier 1)
+    readonly Dictionary<string, int> tiers = new Dictionary<string, int>();
+
+    [Header("Upgrade values for tier I, II, III")]
+    public float[] damageMultiplier = { 1f, 1.25f, 1.5f };
+    public float[] maxHealthPerTier = { 100f, 125f, 150f };
+    public int[] firecrackerMax = { 3, 5, 8 };
+    public int[] healKitMax = { 2, 4, 6 };
+    public int[] pelletMax = { 20, 35, 50 };
+
+    public int GetTier(string id) => tiers.TryGetValue(id, out int t) ? t : 1;
+
+    public void SetTier(string id, int tier)
+    {
+        tiers[id] = Mathf.Clamp(tier, 1, 3);
+        if (id == "MaxHealth") ApplyHealthTier();
+    }
+
+    public float DamageMultiplier(string upgradeId) => damageMultiplier[GetTier(upgradeId) - 1];
+
+    public int GetMax(string itemId)
+    {
+        switch (itemId)
+        {
+            case "Firecracker": return firecrackerMax[GetTier("FirecrackerCapacity") - 1];
+            case "HealKit": return healKitMax[GetTier("HealKitCapacity") - 1];
+            case "Pellet": return pelletMax[GetTier("PelletCapacity") - 1];
+            default: return int.MaxValue;
+        }
+    }
+
+    void ApplyHealthTier()
+    {
+        var health = GetComponent<Health>();
+        if (health == null) return;
+        float newMax = maxHealthPerTier[GetTier("MaxHealth") - 1];
+        float gained = newMax - health.maxHealth;
+        health.maxHealth = newMax;
+        if (gained > 0) health.Heal(gained); // the extra health is filled up right away
     }
 }

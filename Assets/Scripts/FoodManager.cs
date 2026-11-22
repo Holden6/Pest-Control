@@ -165,6 +165,13 @@ public class FoodManager : MonoBehaviour
         if (quotaMet)
         {
             Cheese -= dailyQuota;
+
+            // Sell all leftover cheese automatically
+            int earned = Cheese * coinsPerCheese;
+            Coins += earned;
+            results.coinsEarned = earned;
+            Cheese = 0;
+
             CurrentDay++;
             dailyQuota += quotaIncreasePerDay;
             TimeLeft = dayLengthSeconds;
