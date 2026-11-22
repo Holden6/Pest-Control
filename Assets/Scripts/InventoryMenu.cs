@@ -27,7 +27,7 @@ public class InventoryMenu : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || DialogueBox.IsOpen || MapMenu.IsOpen) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || DialogueBox.IsOpen || MapMenu.IsOpen || ShopMenu.IsOpen) return;
 
         bool pressed = inventoryAction != null
             ? inventoryAction.WasPressedThisFrame()
@@ -77,7 +77,7 @@ public class InventoryMenu : MonoBehaviour
 
         if (currencyText != null)
             currencyText.text = $"Coins: {fm.Coins}\n" +
-                            $"Spare cheese: {fm.Surplus}  (sells for {fm.Surplus * fm.coinsPerCheese} coins)";
+                            $"Spare cheese: {fm.Surplus}  (worth {fm.Surplus * fm.coinsPerCheese} coins at end of day)";
 
         if (itemsText != null)
         {

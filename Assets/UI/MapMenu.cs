@@ -29,7 +29,7 @@ public class MapMenu : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || DialogueBox.IsOpen || InventoryMenu.IsOpen) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || DialogueBox.IsOpen || InventoryMenu.IsOpen || ShopMenu.IsOpen) return;
 
         if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame)
         {

@@ -263,6 +263,7 @@ GameObject:
   - component: {fileID: 572200067323710180}
   - component: {fileID: 5651782966607070136}
   - component: {fileID: 2084780021740959265}
+  - component: {fileID: 4786421567763797415}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -518,10 +519,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4eea519e789cd411bb08856f154794ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  upgrades: []
+  upgrades:
+  - id: Spring
+    displayName: Spring
+    description: Press C to equip. Hold Space to charge a big jump.
+    unlockedAtStart: 1
+  - id: Glide
+    displayName: Glide
+    description: Hold Space in the air to float down.
+    unlockedAtStart: 1
   startingItems:
   - id: Firecracker
     count: 3
+  - id: HealKit
+    count: 2
+--- !u!114 &4786421567763797415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330295632204780818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3622c42f5e5004456a1d9a091e44cc3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealKitUser
+  healAmount: 30
+  health: {fileID: 0}
 --- !u!1 &4468743945504323116
 GameObject:
   m_ObjectHideFlags: 0

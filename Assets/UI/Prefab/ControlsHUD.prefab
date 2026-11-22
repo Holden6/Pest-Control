@@ -278,62 +278,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '<size=150%><b>CONTROLS</b></size>
-
-
-    <b>MOVEMENT</b>
-
-    Walk: W A
-    S D
-
-    Run: hold Shift
-
-    Sneak: hold Ctrl
-
-    Jump: Space
-
-    Glide: hold
-    Space in the air
-
-    Bounce: C to toggle on/off
-
-    Camera: move the mouse
-
-
-    <b>COMBAT</b>
-
-    Melee
-    mode: 1
-
-    Ranged mode: 2
-
-    Attack: Left Mouse
-
-    Block: Right Mouse
-
-    Firecracker:
-    F
-
-
-    <b>OTHER</b>
-
-    Interact: E
-
-    Inventory: Tab
-
-    Pause: Esc
-
-
-    <b>GOAL</b>
-
-    Collect
-    cheese to meet the daily quota.
-
-    Spare cheese can be spent at the shop.
-
-
-    <i>Press
-    H to close</i>'
+  m_text: "<size=150%><b>CONTROLS</b></size>\n\n<b>MOVEMENT</b>\nWalk: W A S D\nRun:
+    hold Shift\nSneak: hold Ctrl\nJump: Space\nGlide: hold Space in the air (once
+    unlocked)\nSpring: C to equip, hold Space to charge and release to jump (once
+    unlocked) \nCamera: move the mouse\n\n<b>COMBAT</b>\nMelee mode: 1\nRanged mode:
+    2\nAttack: Left Mouse\nBlock: Right Mouse\nFirecracker: F\n\n<b>OTHER</b>\nInteract:
+    E\nInventory: Tab\nPause: Esc\nHeal kit: Q\nMap: M\n\n<b>GOAL</b>\nCollect cheese
+    to meet the daily quota.\nSpare cheese is converted to coins at the end of the
+    day.\n\n<i>Press H to close</i>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -360,7 +312,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28.1
+  m_fontSize: 26.2
   m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 1

@@ -39,7 +39,7 @@ public class NPCDialogue : MonoBehaviour
         if (!playerInRange) return;
 
         bool busy = DialogueBox.IsOpen || PauseMenu.IsPaused
-                    || InventoryMenu.IsOpen || DayResultsScreen.IsOpen;
+                    || InventoryMenu.IsOpen || DayResultsScreen.IsOpen || ShopMenu.IsOpen;
         ShowPrompt(!busy);
         if (busy) return;
 

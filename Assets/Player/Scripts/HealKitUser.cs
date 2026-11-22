@@ -13,7 +13,7 @@ public class HealKitUser : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || InventoryMenu.IsOpen) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || InventoryMenu.IsOpen || ShopMenu.IsOpen) return;
         if (Keyboard.current == null || !Keyboard.current.qKey.wasPressedThisFrame) return;
         UseHealKit();
     }

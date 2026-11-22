@@ -3,12 +3,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
 public class DayResults
 {
     public int day, quota, collected, spare;
     public bool quotaMet;
     public List<string> upgrades;
     public bool died;
+    public int coinsEarned;
 }
 
 public class DayResultsScreen : MonoBehaviour
@@ -52,7 +54,7 @@ public class DayResultsScreen : MonoBehaviour
 
         statsText.text = $"Cheese collected: {r.collected}\n" +
                          $"Quota: {r.quota} ({(r.quotaMet ? "met" : "missed")})";
-        if (r.quotaMet) statsText.text += $"\nSpare cheese: {r.spare}";
+        if (r.quotaMet) statsText.text += $"\nSpare cheese: {r.spare}  (sold for {r.coinsEarned} coins)";
 
         upgradesText.text = r.upgrades.Count > 0
             ? "Upgrades gained:\n" + string.Join("\n", r.upgrades)
