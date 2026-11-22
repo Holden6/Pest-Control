@@ -96,5 +96,10 @@ public class PlayerRangedCombat : MonoBehaviour
 
         Rigidbody pellet = Instantiate(pelletPrefab, spawnPos, Quaternion.LookRotation(direction));
         pellet.linearVelocity = direction * speed;
-}
+        float multiplier = PlayerInventory.Instance != null
+            ? PlayerInventory.Instance.DamageMultiplier("RangedDamage")
+            : 1f;
+        foreach (var hb in pellet.GetComponentsInChildren<Hitbox>())
+            hb.damage *= multiplier;
+    }
 }

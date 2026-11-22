@@ -42,6 +42,11 @@ public class Firecracker : MonoBehaviour
         {
             //calculate blast radius and damage
             GameObject explosion = Instantiate(explosionPrefab);
+            float multiplier = PlayerInventory.Instance != null
+                ? PlayerInventory.Instance.DamageMultiplier("FirecrackerDamage")
+                : 1f;
+            var blast = explosion.GetComponent<Explosion>();
+            if (blast != null) blast.damage *= multiplier;
             explosion.transform.position = transform.position;
             Physics.SyncTransforms();
             hasDetonated = true;
