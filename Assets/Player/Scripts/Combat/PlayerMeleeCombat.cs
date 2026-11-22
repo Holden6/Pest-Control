@@ -12,6 +12,7 @@ public class PlayerMeleeCombat : MonoBehaviour
     bool mirrored;
 
     private float elapsedHit;
+    private float baseDamage = -1f;
 
     private void Start()
     {
@@ -41,6 +42,11 @@ public class PlayerMeleeCombat : MonoBehaviour
 
     void Attack()
     {
+        if (baseDamage < 0f) baseDamage = hitbox.damage;
+        float multiplier = PlayerInventory.Instance != null
+            ? PlayerInventory.Instance.DamageMultiplier("MeleeDamage")
+            : 1f;
+        hitbox.damage = baseDamage * multiplier;
         hitbox.HitOverlapping();
         animator.SetBool("MirrorHit", mirrored);
         animator.SetTrigger("Hit");
