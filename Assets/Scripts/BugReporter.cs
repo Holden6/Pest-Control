@@ -85,6 +85,8 @@ public class BugReporter : MonoBehaviour
         File.WriteAllText(Path.Combine(folder, bugId + ".txt"), BuildReport(descriptionInput.text));
         Debug.Log("Bug report saved to " + folder);
 
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Bug report " + bugId);
+
         Destroy(screenshot);
         Close();
         ShowConfirm($"Bug report {bugId} saved. Thank you!");
