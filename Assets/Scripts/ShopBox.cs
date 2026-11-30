@@ -36,7 +36,7 @@ public class ShopBox : MonoBehaviour
         if (!playerInRange) return;
 
         bool busy = ShopMenu.IsOpen || DialogueBox.IsOpen || PauseMenu.IsPaused
-                    || InventoryMenu.IsOpen || MapMenu.IsOpen || DayResultsScreen.IsOpen;
+                    || InventoryMenu.IsOpen || MapMenu.IsOpen || DayResultsScreen.IsOpen || BugReporter.IsOpen;
         ShowPrompt(!busy);
         if (busy || Time.frameCount == ShopMenu.LastClosedFrame) return;
 

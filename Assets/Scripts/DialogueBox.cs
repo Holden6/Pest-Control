@@ -43,6 +43,8 @@ public class DialogueBox : MonoBehaviour
         // Ignore the E press that opened the box
         if (!IsOpen || Time.frameCount == openedFrame) return;
 
+        if (BugReporter.IsOpen) return;
+
         bool pressed = (interact != null && interact.WasPressedThisFrame())
                        || (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame);
         if (pressed) Advance();

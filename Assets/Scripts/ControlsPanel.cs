@@ -14,7 +14,7 @@ public class ControlsPanel : MonoBehaviour
 
     void Update()
     {
-        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || InventoryMenu.IsOpen || DialogueBox.IsOpen || MapMenu.IsOpen || ShopMenu.IsOpen) return;
+        if (PauseMenu.IsPaused || DayResultsScreen.IsOpen || InventoryMenu.IsOpen || DialogueBox.IsOpen || MapMenu.IsOpen || ShopMenu.IsOpen || BugReporter.IsOpen) return;
         if (Keyboard.current != null && Keyboard.current.hKey.wasPressedThisFrame)
             Toggle();
     }
