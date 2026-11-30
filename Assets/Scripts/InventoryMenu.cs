@@ -49,6 +49,7 @@ public class InventoryMenu : MonoBehaviour
         Cursor.visible = true;
         if (playerLook != null) playerLook.enabled = false;
         Refresh();
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Opened inventory");
     }
 
     public void Close()

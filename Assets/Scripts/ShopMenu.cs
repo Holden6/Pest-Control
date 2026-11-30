@@ -62,6 +62,7 @@ public class ShopMenu : MonoBehaviour
         if (playerLook != null) playerLook.enabled = false;
         ShowMessage("");
         Refresh();
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Opened shop");
     }
 
     public void Close()
@@ -175,6 +176,7 @@ public class ShopMenu : MonoBehaviour
                 ShowMessage($"Bought {item.displayName}!");
                 break;
         }
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Shop: bought " + item.displayName);
         Refresh();
     }
 

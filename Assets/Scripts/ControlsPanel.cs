@@ -25,6 +25,7 @@ public class ControlsPanel : MonoBehaviour
         panel.SetActive(open);
         if (pauseWhenOpen) Time.timeScale = open ? 0f : 1f;
         if (hint != null) hint.SetActive(!open);
+        if (open && MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Opened controls (H)");
     }
 }
 

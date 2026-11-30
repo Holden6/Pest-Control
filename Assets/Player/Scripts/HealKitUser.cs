@@ -26,6 +26,7 @@ public class HealKitUser : MonoBehaviour
         if (!PlayerInventory.Instance.TryUse("HealKit")) return false; // none left
 
         health.Heal(healAmount);
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Count("Heal kits used");
         return true;
     }
 }

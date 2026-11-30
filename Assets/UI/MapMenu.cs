@@ -50,6 +50,7 @@ public class MapMenu : MonoBehaviour
         Cursor.visible = true;
         if (playerLook != null) playerLook.enabled = false;
         UpdateMarker();
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Opened map");
     }
 
     public void Close()
