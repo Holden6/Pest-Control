@@ -23,6 +23,8 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (BugReporter.IsOpen || Time.frameCount == BugReporter.LastClosedFrame) return;
+        
         if (InventoryMenu.IsOpen)
         {
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
