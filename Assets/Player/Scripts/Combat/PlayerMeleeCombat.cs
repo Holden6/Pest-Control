@@ -47,7 +47,8 @@ public class PlayerMeleeCombat : MonoBehaviour
             ? PlayerInventory.Instance.DamageMultiplier("MeleeDamage")
             : 1f;
         hitbox.damage = baseDamage * multiplier;
-        hitbox.HitOverlapping();
+        if (hitbox.HitOverlapping() && MetricsTracker.Instance != null)
+            MetricsTracker.Instance.Count("Melee hits");
         animator.SetBool("MirrorHit", mirrored);
         animator.SetTrigger("Hit");
         mirrored = !mirrored;

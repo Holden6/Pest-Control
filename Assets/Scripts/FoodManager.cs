@@ -215,6 +215,7 @@ public class FoodManager : MonoBehaviour
 
     public void RestartDay()
     {
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event($"Day {CurrentDay} restarted");
         restoreDayStart = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
