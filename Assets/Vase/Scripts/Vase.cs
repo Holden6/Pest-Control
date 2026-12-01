@@ -9,10 +9,11 @@ public class Vase : MonoBehaviour
 
     private void Awake()
     {
-        hurtbox.hitFromDirection.AddListener(Break);
+        //hurtbox.hitFromDirection.AddListener(Break);
+        hurtbox.hitByType.AddListener(HitByType);
     }
 
-    void Break(Vector3 dir)
+    void Break()
     {
         intactVase.SetActive(false);
         breakVase.SetActive(true);
@@ -20,5 +21,12 @@ public class Vase : MonoBehaviour
 
     }
 
-    
+    void HitByType(int type)
+    {
+        if (type == 0)
+        {
+            Break();
+        }
+    }
+
 }

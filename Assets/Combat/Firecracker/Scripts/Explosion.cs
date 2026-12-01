@@ -21,7 +21,7 @@ public class Explosion : MonoBehaviour
                 if (hurtbox == null) continue;
                 if (hurtbox.belongingType == belongingType) continue;
                 Vector3 knockbackDirection = transform.forward;
-                hurtbox.Damage(damage, knockbackDirection);
+                hurtbox.Damage(damage, knockbackDirection, 0);
             }
 
             damaged = true;
