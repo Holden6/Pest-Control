@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class Enemy : MonoBehaviour
 {
     public enum EnemyType {Basic, Ranged, Brute, Bomber}
+    public SpawnPoint spawnPoint;
     public EnemyType enemyType;
 
     [Header("Vision Settings")]
@@ -130,6 +131,10 @@ public class Enemy : MonoBehaviour
     private void OnHealthEmptied()
     {
         StateMachine.ChangeState(DeadState);
+        if (spawnPoint != null)
+        {
+            spawnPoint.DecWeight();
+        }
     }
    
     private void OnCheeseFound(Transform cheese)

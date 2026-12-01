@@ -4,6 +4,7 @@ using System;
 public class FoodPickup : MonoBehaviour
 {
     public static event Action<FoodPickup> OnCollected;
+    public SpawnPoint spawnPoint;
 
     public int value = 1;
 
@@ -13,6 +14,10 @@ public class FoodPickup : MonoBehaviour
         {
             Debug.Log("Yummy cheese");
             OnCollected?.Invoke(this);
+            if (spawnPoint != null)
+            {
+                spawnPoint.DecWeight();
+            }
             Destroy(gameObject);
         }
 

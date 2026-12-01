@@ -20,6 +20,16 @@ public class Spawner : MonoBehaviour
         for (int i = 0; i < actualNumItems; i++)
         {
             Instantiate(item, spotParent.GetChild(ranIndexArray[i]).transform.position, item.transform.rotation);
+            Enemy enemy = item.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.spawnPoint = spotParent.GetChild(ranIndexArray[i]).GetComponent<SpawnPoint>();
+            }
+            FoodPickup food = item.GetComponent<FoodPickup>();
+            if (food != null)
+            {
+                food.spawnPoint = spotParent.GetChild(ranIndexArray[i]).GetComponent<SpawnPoint>();
+            }
         }
     }
 
