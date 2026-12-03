@@ -17,6 +17,8 @@ public class SaveData
     public int cheeseCollectedToday;
     public int dayStartCheese;
     public int dayStartCoins;
+    public float[] spawnWeights;
+    
 }
 
 public static class SaveSystem
@@ -43,6 +45,7 @@ public static class SaveSystem
             cheeseCollectedToday = fm.CheeseCollectedToday,
             dayStartCheese = fm.DayStartCheese,
             dayStartCoins = fm.DayStartCoins,
+            spawnWeights = SpawnPoint.GetSaveData()
         };
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
         Debug.Log("Game saved to " + SavePath);
@@ -62,6 +65,7 @@ public static class SaveSystem
         Time.timeScale = 1f;
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.LoadScene(data.sceneName);
+        SpawnPoint.LoadWeights(data.spawnWeights);
     }
 
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
