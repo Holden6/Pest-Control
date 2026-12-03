@@ -17,6 +17,8 @@ public class SaveData
     public int cheeseCollectedToday;
     public int dayStartCheese;
     public int dayStartCoins;
+    public float[] spawnWeights;
+    
 }
 
 public static class SaveSystem
@@ -43,6 +45,7 @@ public static class SaveSystem
             cheeseCollectedToday = fm.CheeseCollectedToday,
             dayStartCheese = fm.DayStartCheese,
             dayStartCoins = fm.DayStartCoins,
+            spawnWeights = SpawnPoint.GetSaveData()
         };
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
         Debug.Log("Game saved to " + SavePath);
@@ -77,6 +80,8 @@ public static class SaveSystem
                 Quaternion.Euler(0f, PendingLoad.playerRotationY, 0f));
             if (cc != null) cc.enabled = true;
         }
+        SpawnPoint.LoadWeights(PendingLoad.spawnWeights);
+
         PendingLoad = null;
     }
 
