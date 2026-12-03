@@ -73,7 +73,6 @@ GameObject:
   m_Component:
   - component: {fileID: 524109895812125624}
   - component: {fileID: 4281687991249943166}
-  - component: {fileID: 2244602992369530658}
   m_Layer: 0
   m_Name: Vase
   m_TagString: Untagged
@@ -116,29 +115,7 @@ MonoBehaviour:
   breakVase: {fileID: 871015624986410861}
   breakAnimator: {fileID: 5718950527469592899}
   hurtbox: {fileID: 1764033788949958538}
---- !u!136 &2244602992369530658
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4945962570030753287}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 2.2395902
-  m_Height: 8.892863
-  m_Direction: 1
-  m_Center: {x: -0.03773737, y: 3.9464316, z: 0}
+  collision: {fileID: 2892231762161212528}
 --- !u!1 &6515050051969120423
 GameObject:
   m_ObjectHideFlags: 0

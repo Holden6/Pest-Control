@@ -7,6 +7,7 @@ public class Vase : MonoBehaviour
     public Animator breakAnimator;
     public Hurtbox hurtbox;
 
+    public GameObject collision;
     private void Awake()
     {
         //hurtbox.hitFromDirection.AddListener(Break);
@@ -18,7 +19,7 @@ public class Vase : MonoBehaviour
         intactVase.SetActive(false);
         breakVase.SetActive(true);
         breakAnimator.SetTrigger("Break");
-
+        Destroy(collision);
     }
 
     void HitByType(int type)
