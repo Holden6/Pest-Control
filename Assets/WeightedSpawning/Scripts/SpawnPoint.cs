@@ -46,6 +46,7 @@ public class SpawnPoint : MonoBehaviour
         for (int i = 0; i < weights.Length;i++)
         {
             allSpawnPoints[i].weight = weights[i];
+            allSpawnPoints[i].IncWeight();
         }
     }
 
