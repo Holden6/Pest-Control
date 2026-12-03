@@ -65,7 +65,6 @@ public static class SaveSystem
         Time.timeScale = 1f;
         SceneManager.sceneLoaded += OnSceneLoaded;
         SceneManager.LoadScene(data.sceneName);
-        SpawnPoint.LoadWeights(data.spawnWeights);
     }
 
     static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -81,6 +80,8 @@ public static class SaveSystem
                 Quaternion.Euler(0f, PendingLoad.playerRotationY, 0f));
             if (cc != null) cc.enabled = true;
         }
+        SpawnPoint.LoadWeights(PendingLoad.spawnWeights);
+
         PendingLoad = null;
     }
 

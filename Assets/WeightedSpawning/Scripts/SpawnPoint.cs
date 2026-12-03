@@ -7,7 +7,7 @@ public class SpawnPoint : MonoBehaviour
 {
     static List<SpawnPoint> allSpawnPoints;
     public float weight = 1f;
-    private void Start()
+    private void Awake()
     {
         if (allSpawnPoints == null)
         {
@@ -40,6 +40,9 @@ public class SpawnPoint : MonoBehaviour
 
     public static void LoadWeights(float[] weights)
     {
+        allSpawnPoints.Sort(SortPoints);
+        print("weights " + weights.Length);
+        print("points " + allSpawnPoints.Count);
         for (int i = 0; i < weights.Length;i++)
         {
             allSpawnPoints[i].weight = weights[i];
