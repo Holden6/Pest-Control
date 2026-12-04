@@ -60,6 +60,7 @@ public class WeightedSpawner : MonoBehaviour
         {
             enemy.spawnPoint = point;
             enemy.outpost = outpost;
+            enemy.navAgent.Warp(point.transform.position);
         }
         FoodPickup food = newItem.GetComponent<FoodPickup>();
         if (food != null)
