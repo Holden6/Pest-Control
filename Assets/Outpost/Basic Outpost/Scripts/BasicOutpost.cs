@@ -4,6 +4,7 @@ public class BasicOutpost : MonoBehaviour
 {
     public Health health;
     public ParticleSystem hitParticles;
+    public GameObject outpostStructure;
     private void Awake()
     {
         health.healthEmptied.AddListener(Defeated);
@@ -21,6 +22,6 @@ public class BasicOutpost : MonoBehaviour
 
     void Defeated()
     {
-        Destroy(gameObject);
+        Destroy(outpostStructure);
     }
 }

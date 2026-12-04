@@ -27,7 +27,7 @@ public class Enemy : MonoBehaviour
     public Rigidbody pelletPrefab;
     [Space(10)]
     [Header("Outpost Settings")]
-    public Outpost outpost;
+    public BasicOutpost outpost;
     public GameObject cheese;
     [Space(10)]
     public CheeseFinder cheeseFinder;
@@ -82,7 +82,6 @@ public class Enemy : MonoBehaviour
     private void Start()
     {
         StateMachine.Initialize(RoamState);
-        outpost = Outpost.instance;
     }
 
     private void Update()

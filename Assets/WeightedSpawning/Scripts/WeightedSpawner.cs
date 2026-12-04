@@ -6,6 +6,7 @@ using static UnityEditor.Progress;
 public class WeightedSpawner : MonoBehaviour
 {
     public GameObject spawnItem;
+    public BasicOutpost outpost;
     public int numToSpawn;
     List<SpawnPoint> spawnPoints;
     void Start()
@@ -58,6 +59,7 @@ public class WeightedSpawner : MonoBehaviour
         if (enemy != null)
         {
             enemy.spawnPoint = point;
+            enemy.outpost = outpost;
         }
         FoodPickup food = newItem.GetComponent<FoodPickup>();
         if (food != null)
