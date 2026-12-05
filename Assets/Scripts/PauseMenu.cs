@@ -87,8 +87,9 @@ public class PauseMenu : MonoBehaviour
     public void EndDay()
     {
         Resume();
+        FoodManager.Instance.TeleportHome();
         FoodManager.Instance.EndDay();
-    }
+    }   
 
     public void QuitToMainMenu()
     {
