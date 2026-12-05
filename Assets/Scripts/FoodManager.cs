@@ -11,6 +11,8 @@ public class FoodManager : MonoBehaviour
     public int dailyQuota = 5;
     public int quotaIncreasePerDay = 1;
     public float dayLengthSeconds = 120f;
+    public bool TimerRunning { get; private set; } = true;
+    public string CurrentRoom { get; private set; } = "";
 
     [Header("Shop")]
     public int coinsPerCheese = 5;
@@ -93,8 +95,29 @@ public class FoodManager : MonoBehaviour
     void Update()
     {
         if (dayOver) return;
+
+        UpdateRoom();
+        if (!TimerRunning) return;
+
         TimeLeft -= Time.deltaTime;
         if (TimeLeft <= 0f) EndDay();
+    }
+
+    void UpdateRoom()
+    {
+        var player = Player.instance;
+        if (player == null) { TimerRunning = true; return; }
+
+        var zone = RoomZone.At(player.transform.position);
+        TimerRunning = zone == null || zone.dayTimerRuns; // outside every zone, the timer runs
+        string room = zone != null ? zone.roomName : "";
+
+        if (room != CurrentRoom)
+        {
+            CurrentRoom = room;
+            if (room != "" && MetricsTracker.Instance != null)
+                MetricsTracker.Instance.Event("Entered " + room);
+        }
     }
 
     //Cheese

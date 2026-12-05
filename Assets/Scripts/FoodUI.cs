@@ -23,7 +23,9 @@ public class FoodUI : MonoBehaviour
     void Update()
     {
         int t = Mathf.CeilToInt(Mathf.Max(0, FoodManager.Instance.TimeLeft));
-        timerText.text = $"{t / 60}:{t % 60:00}";
+        var fm = FoodManager.Instance;
+        string time = $"{t / 60}:{t % 60:00}";
+        timerText.text = fm.TimerRunning ? time : $"{time} (paused)";
     }
 
     void Refresh()
