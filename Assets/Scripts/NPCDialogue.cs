@@ -63,8 +63,10 @@ public class NPCDialogue : MonoBehaviour
     string[] CurrentLines()
     {
         bool hasAlt = unlockedUpgradeId != "" && linesWhenUnlocked != null && linesWhenUnlocked.Length > 0;
-        if (hasAlt && PlayerInventory.Instance != null && PlayerInventory.Instance.IsUnlocked(unlockedUpgradeId))
-            return linesWhenUnlocked;
-        return lines;
-    }
+        if (!hasAlt) return lines;
+
+        bool unlocked = WorldFlags.Has(unlockedUpgradeId)
+            || (PlayerInventory.Instance != null && PlayerInventory.Instance.IsUnlocked(unlockedUpgradeId));
+        return unlocked ? linesWhenUnlocked : lines;
+    }   
 }

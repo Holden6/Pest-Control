@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
     }
     public void NewGame()
     {
+        WorldFlags.ClearAll();
         SceneManager.LoadScene(gameSceneName);
     }
 
