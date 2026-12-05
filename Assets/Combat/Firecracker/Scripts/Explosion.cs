@@ -3,13 +3,17 @@ using static CombatBox;
 
 public class Explosion : MonoBehaviour
 {
+    public ParticleSystem particles;
     public Hitbox hitbox;
     public float explosionDuration = 1.0f;
     public CombatBox.BelongingType belongingType;
     private bool damaged = false;
     public float damage;
 
-
+    private void Start()
+    {
+        particles.Play();
+    }
     void Update()
     {
         if(!damaged)
