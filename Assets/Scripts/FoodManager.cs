@@ -36,6 +36,9 @@ public class FoodManager : MonoBehaviour
 
     bool dayOver;
 
+    [Header("Home")]
+    public Transform homeSpawn;
+
     // Values from the start of the day, used by Restart Day
     static bool restoreDayStart;
     static int savedDay, savedQuota, savedCheese, savedCoins;
@@ -232,6 +235,22 @@ public class FoodManager : MonoBehaviour
 
         if (DayResultsScreen.Instance != null)
             DayResultsScreen.Instance.Show(results);
+    }
+
+    public void TeleportHome()
+    {
+        var player = Player.instance;
+        if (player == null || homeSpawn == null) return;
+
+        // The CharacterController would snap the player back, so switch it off while moving
+        var cc = player.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        player.transform.SetPositionAndRotation(homeSpawn.position + Vector3.up * 1f, homeSpawn.rotation);
+        if (cc != null) cc.enabled = true;
+        Physics.SyncTransforms();
+
+        InHome = true;
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Teleported home (End Day)");
     }
 
     public void PlayerDied()
