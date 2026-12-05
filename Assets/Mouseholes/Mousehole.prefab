@@ -157,6 +157,7 @@ GameObject:
   - component: {fileID: 1019654517801376030}
   - component: {fileID: 510004212410380716}
   - component: {fileID: 3486779084355853473}
+  - component: {fileID: 1203798770208344122}
   m_Layer: 0
   m_Name: Teleport Collider
   m_TagString: Untagged
@@ -207,10 +208,25 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7545787668812559690}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce2c734422454cc4b81d9b2677180b43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mousehole
-  isTP: 0
-  dest_offset: {x: 0, y: 0, z: 0}
+  isTP: 1
+  destination: {fileID: 0}
+--- !u!114 &1203798770208344122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7545787668812559690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832f11d48889e4fd5add6824949d5e83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MouseholeTeleport
+  destination: {fileID: 0}
+  roomNameOverride: 
+  heightOffset: 1
