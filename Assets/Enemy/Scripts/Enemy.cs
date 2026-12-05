@@ -86,6 +86,19 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
+        float distance = (Player.instance.transform.position - transform.position).magnitude;
+        if (StateMachine.CurrentState != DeadState)
+        {
+            if (distance > 100f)
+            {
+                StateMachine.ChangeState(IdleState);
+            }
+            else if (StateMachine.CurrentState == IdleState)
+            {
+                StateMachine.ChangeState(RoamState);
+            }
+        }
+
         if (StateMachine.CurrentState != DeadState)
         {
             avatar.transform.localRotation = Quaternion.identity;

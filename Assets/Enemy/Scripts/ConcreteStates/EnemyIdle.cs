@@ -12,6 +12,7 @@ public class EnemyIdle : EnemyState
     public override void Enter()
     {
         base.Enter();
+        enemy.navAgent.SetDestination(enemy.transform.position);
     }
 
     public override void Exit()
