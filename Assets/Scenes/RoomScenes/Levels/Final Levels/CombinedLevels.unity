@@ -6719,6 +6719,53 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 75, y: 150, z: 1}
   m_Center: {x: -37.5, y: 75, z: 0}
+--- !u!1 &172122980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 172122981}
+  - component: {fileID: 172122982}
+  m_Layer: 0
+  m_Name: Zone_Attic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &172122981
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172122980}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 462267313}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &172122982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172122980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eea1c662c4f6404eb723a241d161c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomZone
+  roomName: Attic
+  dayTimerRuns: 0
+  size: {x: 400, y: 270, z: 390}
 --- !u!1001 &173920650
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8559,6 +8606,53 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6.9999995, y: 0.9999999, z: 10}
   m_Center: {x: 0, y: 0.5000004, z: -0.000000044703484}
+--- !u!1 &229790219
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 229790220}
+  - component: {fileID: 229790221}
+  m_Layer: 0
+  m_Name: Zone_LivingRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &229790220
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229790219}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -15, y: 0, z: -16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 655381207}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &229790221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229790219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eea1c662c4f6404eb723a241d161c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomZone
+  roomName: Living Room
+  dayTimerRuns: 1
+  size: {x: 270, y: 270, z: 350}
 --- !u!1001 &235587936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18726,6 +18820,7 @@ Transform:
   - {fileID: 1685033926}
   - {fileID: 453194076}
   - {fileID: 1456255825}
+  - {fileID: 172122981}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &463182543
@@ -23675,6 +23770,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3849841503974933474, guid: 18a5ba4808c783541b2b7876359b5830, type: 3}
   m_PrefabInstance: {fileID: 589709353}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &590138475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 590138476}
+  - component: {fileID: 590138477}
+  m_Layer: 0
+  m_Name: Zone_Basement
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &590138476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590138475}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1386645599}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &590138477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590138475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eea1c662c4f6404eb723a241d161c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomZone
+  roomName: Basement
+  dayTimerRuns: 1
+  size: {x: 700, y: 270, z: 650}
 --- !u!1001 &590443716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24534,7 +24676,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 26.25
+      value: 26.2
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -26696,6 +26838,7 @@ Transform:
   - {fileID: 446534173}
   - {fileID: 812984806}
   - {fileID: 2036838851}
+  - {fileID: 1581646002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &655381206
@@ -26740,6 +26883,7 @@ Transform:
   - {fileID: 1260084853}
   - {fileID: 343356302}
   - {fileID: 962519349}
+  - {fileID: 229790220}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &655647127
@@ -33920,9 +34064,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1119390145}
     m_Modifications:
+    - target: {fileID: 2358026587374001636, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
+      propertyPath: npcName
+      value: Emmie
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358026587374001636, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
+      propertyPath: lines.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358026587374001636, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
+      propertyPath: 'lines.Array.data[0]'
+      value: "\u201CHey, Mozz! I have some upgrades in stock that might help you
+        rescue your brother!\u201D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2358026587374001636, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
+      propertyPath: 'lines.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3203233789704271134, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 3203233789704271134, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
       propertyPath: m_LocalPosition.y
@@ -33962,7 +34123,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8368303347090636037, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
       propertyPath: m_Name
-      value: AtticMouse
+      value: Emmie
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54712,6 +54873,7 @@ Transform:
   - {fileID: 1781248579}
   - {fileID: 1176422781}
   - {fileID: 1676743328}
+  - {fileID: 590138476}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1391537702
@@ -61505,6 +61667,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8217989510813675612, guid: c4309f3e41364e8489aaead199b5f310, type: 3}
   m_PrefabInstance: {fileID: 1580571543}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1581646001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1581646002}
+  - component: {fileID: 1581646003}
+  m_Layer: 0
+  m_Name: Zone_Kitchen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1581646002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581646001}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -84}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 652555699}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1581646003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581646001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eea1c662c4f6404eb723a241d161c65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomZone
+  roomName: Kitchen
+  dayTimerRuns: 1
+  size: {x: 270, y: 270, z: 390}
 --- !u!1 &1585692552
 GameObject:
   m_ObjectHideFlags: 0
@@ -70723,7 +70932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514918476489852379, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 71.95
       objectReference: {fileID: 0}
     - target: {fileID: 5178078441532616056, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_Name
