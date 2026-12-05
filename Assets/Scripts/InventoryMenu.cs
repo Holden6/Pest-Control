@@ -73,8 +73,11 @@ public class InventoryMenu : MonoBehaviour
             : $"{fm.dailyQuota - fm.Cheese} more to go";
 
         if (progressText != null)
-            progressText.text = $"Day {fm.CurrentDay}  -  Time left: {t / 60}:{t % 60:00}\n" +
-                            $"Cheese: {fm.Cheese} / {fm.dailyQuota}  ({quotaStatus})";
+        {
+            string timeInfo = fm.DayActive ? $"Time left: {t / 60}:{t % 60:00}" : "At home";
+            progressText.text = $"Day {fm.CurrentDay}  -  {timeInfo}\n" +
+                                $"Cheese: {fm.Cheese} / {fm.dailyQuota}  ({quotaStatus})";
+        }
 
         if (currencyText != null)
             currencyText.text = $"Coins: {fm.Coins}\n" +

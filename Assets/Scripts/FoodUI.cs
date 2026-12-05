@@ -22,10 +22,15 @@ public class FoodUI : MonoBehaviour
 
     void Update()
     {
-        int t = Mathf.CeilToInt(Mathf.Max(0, FoodManager.Instance.TimeLeft));
         var fm = FoodManager.Instance;
-        string time = $"{t / 60}:{t % 60:00}";
-        timerText.text = fm.TimerRunning ? time : $"{time} (paused)";
+        int t = Mathf.CeilToInt(Mathf.Max(0, fm.TimeLeft));
+
+        if (fm.DayActive)
+            timerText.text = $"{t / 60}:{t % 60:00}";
+        else if (fm.InHome)
+            timerText.text = "";                  // timer gone at home
+        else
+            timerText.text = "Return to the attic";
     }
 
     void Refresh()
