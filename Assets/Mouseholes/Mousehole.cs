@@ -7,6 +7,7 @@ public class Mousehole : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!enabled) return;
         if (other.CompareTag("Player"))
         {
             if (isTP)
