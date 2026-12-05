@@ -97,6 +97,12 @@ public class Enemy : MonoBehaviour
             {
                 StateMachine.ChangeState(RoamState);
             }
+
+            if (distance < 10f && StateMachine.CurrentState == RoamState)
+            {
+                StateMachine.ChangeState(ChaseState);
+            }
+            
         }
 
         if (StateMachine.CurrentState != DeadState)
