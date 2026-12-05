@@ -651,7 +651,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4614f3bddab34f71b6b53f05b2c2c81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: LivingRoom
+  gameSceneName: CombinedLevels
 --- !u!4 &1001169355
 Transform:
   m_ObjectHideFlags: 0
