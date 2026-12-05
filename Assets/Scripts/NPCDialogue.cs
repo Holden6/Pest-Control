@@ -7,6 +7,10 @@ public class NPCDialogue : MonoBehaviour
     public string npcName = "Old Mouse";
     [TextArea(2, 4)] public string[] lines;
 
+    [Header("Optional: different lines once an upgrade is unlocked")]
+    public string unlockedUpgradeId = "";
+    [TextArea(2, 4)] public string[] linesWhenUnlocked;
+
     public GameObject promptUI;
     public TMP_Text promptText;
 
@@ -47,12 +51,20 @@ public class NPCDialogue : MonoBehaviour
         if (Time.frameCount == DialogueBox.LastClosedFrame) return;
 
         if (interact != null && interact.WasPressedThisFrame() && DialogueBox.Instance != null)
-            DialogueBox.Instance.Show(npcName, lines);
+            DialogueBox.Instance.Show(npcName, CurrentLines());
     }
 
     void ShowPrompt(bool on)
     {
         if (promptUI != null && promptUI.activeSelf != on) promptUI.SetActive(on);
         if (on && promptText != null) promptText.text = $"Press E to talk to {npcName}";
+    }
+
+    string[] CurrentLines()
+    {
+        bool hasAlt = unlockedUpgradeId != "" && linesWhenUnlocked != null && linesWhenUnlocked.Length > 0;
+        if (hasAlt && PlayerInventory.Instance != null && PlayerInventory.Instance.IsUnlocked(unlockedUpgradeId))
+            return linesWhenUnlocked;
+        return lines;
     }
 }
