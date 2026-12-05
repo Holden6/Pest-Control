@@ -11,8 +11,10 @@ public class FoodManager : MonoBehaviour
     public int dailyQuota = 5;
     public int quotaIncreasePerDay = 1;
     public float dayLengthSeconds = 120f;
-    public bool TimerRunning { get; private set; } = true;
+    public bool DayActive { get; private set; }
+    public bool InHome { get; private set; }
     public string CurrentRoom { get; private set; } = "";
+    bool readyForNewDay = true;
 
     [Header("Shop")]
     public int coinsPerCheese = 5;
@@ -96,30 +98,52 @@ public class FoodManager : MonoBehaviour
     {
         if (dayOver) return;
 
-        UpdateRoom();
-        if (!TimerRunning) return;
+        var zone = UpdateRoom();
+        bool inDayRoom = zone != null && zone.dayTimerRuns;
+
+        if (!DayActive)
+        {
+            if (InHome) readyForNewDay = true;
+            if (inDayRoom && readyForNewDay) StartDay();
+            return;
+        }
+
+        if (InHome)            // came back home: the day is over
+        {
+            EndDay();
+            return;
+        }
 
         TimeLeft -= Time.deltaTime;
         if (TimeLeft <= 0f) EndDay();
     }
 
-    void UpdateRoom()
-    {
+    RoomZone UpdateRoom()
+    {   
         var player = Player.instance;
-        if (player == null) { TimerRunning = true; return; }
+        if (player == null) return null;
 
         var zone = RoomZone.At(player.transform.position);
-        TimerRunning = zone == null || zone.dayTimerRuns; // outside every zone, the timer runs
-        string room = zone != null ? zone.roomName : "";
+        if (zone != null) InHome = !zone.dayTimerRuns;   // between zones: keep the last state
 
+        string room = zone != null ? zone.roomName : CurrentRoom;
         if (room != CurrentRoom)
         {
             CurrentRoom = room;
-            if (room != "" && MetricsTracker.Instance != null)
-                MetricsTracker.Instance.Event("Entered " + room);
-        }
-    }
+            if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Entered " + room);
+        }   
+        return zone;
+    }   
 
+    void StartDay()
+    {
+        DayActive = true;
+        readyForNewDay = false;
+        TimeLeft = dayLengthSeconds;
+        SaveDayStart();                 // "Try Again" restores the cheese and coins from this moment
+        OnFoodChanged?.Invoke();
+        if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event($"Day {CurrentDay} started");
+    }
     //Cheese
 
     public void AddCheese(int amount = 1)
@@ -169,8 +193,9 @@ public class FoodManager : MonoBehaviour
 
     public void EndDay()
     {
-        if (dayOver) return;
+        if (dayOver || !DayActive) return;
         dayOver = true;
+        DayActive = false;
 
         bool quotaMet = Cheese >= dailyQuota;
         var results = new DayResults
@@ -213,6 +238,7 @@ public class FoodManager : MonoBehaviour
     {
         if (dayOver) return;
         dayOver = true;
+        DayActive = false;
 
         var results = new DayResults
         {
