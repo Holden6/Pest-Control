@@ -12,5 +12,11 @@ public static class WorldFlags
             MetricsTracker.Instance.Event("World: " + id + " unlocked");
     }
 
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetOnPlay()
+    {
+        flags.Clear();
+    }
+
     public static void ClearAll() => flags.Clear();
 }

@@ -7,6 +7,7 @@ public class MouseholeTeleport : MonoBehaviour
     public string roomNameOverride = "";   // leave empty to use the RoomZone's name
     public float heightOffset = 1f;
     public string requiredFlag = "";        // e.g. "Kitchen": hole works only after this
+    public string blockedMessage = "Something is blocking the way...";
 
     static int lastTeleportFrame = -1;
     InputAction interact;
@@ -51,7 +52,7 @@ public class MouseholeTeleport : MonoBehaviour
 
         if (requiredFlag != "" && !WorldFlags.Has(requiredFlag))
         {
-            if (InteractPrompt.Instance != null) InteractPrompt.Instance.Show(this, "Something is blocking the way...");
+            if (InteractPrompt.Instance != null) InteractPrompt.Instance.Show(this, blockedMessage);
             return;
         }
 
