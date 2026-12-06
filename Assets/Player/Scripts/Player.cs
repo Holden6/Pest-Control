@@ -74,7 +74,11 @@ public class Player : MonoBehaviour
     private Vector2 smoothedInputDirection;
     private Vector3 smoothedMoveDirection;
     public bool blocking;
-
+    public float blockDuration = 0.5f;
+    private float elapsedBlock = 0f;
+    public float blockCooldown = 1f;
+    private bool blockCooling;
+    private float elapsedBlockCool = 0f;
     private void Awake()
     {
         instance = this;
@@ -99,7 +103,8 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        blocking = blockInputAction.action.IsPressed();
+        HandleBLocking();
+
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
         animator.SetBool("Falling", !isGrounded);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
@@ -113,6 +118,52 @@ public class Player : MonoBehaviour
 
         Vector2 horVolocity = new Vector2(velocity.x, velocity.z);
         animator.SetFloat("Speed", horVolocity.magnitude / targetSpeed);
+    }
+
+    private void HandleBLocking()
+    {
+        elapsedBlock += Time.deltaTime;
+        if (blockInputAction.action.WasPressedThisFrame())
+        {
+            if (!blockCooling)
+            {
+                blocking = true;
+                elapsedBlock = 0f;
+            }
+        }
+        else if (blockInputAction.action.WasReleasedThisFrame())
+        {
+            if (blocking)
+            {
+                blocking = false;
+                blockCooling = true;
+                elapsedBlockCool = 0f;
+            }
+        }
+        else if (blockInputAction.action.IsPressed())
+        {
+            if (blocking)
+            {
+                elapsedBlock += Time.deltaTime;
+                if (elapsedBlock > blockDuration)
+                {
+                    blocking = false;
+                    blockCooling = true;
+                    elapsedBlockCool = 0f;
+                }
+            }
+        }
+
+        if (blockCooling)
+        {
+            elapsedBlockCool += Time.deltaTime;
+            if (elapsedBlockCool > blockCooldown)
+            {
+                blockCooling = false;
+            }
+        }
+
+        health.blockDamage = blocking;
     }
 
     private void FixedUpdate()

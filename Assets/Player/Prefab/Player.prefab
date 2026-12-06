@@ -261,7 +261,6 @@ GameObject:
   - component: {fileID: 3557611956108951702}
   - component: {fileID: 7361952241585294130}
   - component: {fileID: 572200067323710180}
-  - component: {fileID: 5651782966607070136}
   - component: {fileID: 2084780021740959265}
   - component: {fileID: 4786421567763797415}
   m_Layer: 3
@@ -335,14 +334,13 @@ MonoBehaviour:
   moveInputAction: {fileID: -8575082261079950356, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   jumpInputAction: {fileID: 1007775928597424418, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   runInputAction: {fileID: 8039782039555537382, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
-  sneakInputAction: {fileID: 2389098740448826860, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   glideInputAction: {fileID: 2436798351301438968, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   springChargeAction: {fileID: -6558793583725984270, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   springToggleAction: {fileID: 3450202448567912449, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
+  blockInputAction: {fileID: -8244769323466009238, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   characterController: {fileID: 8644725878671601040}
   walkSpeed: 7.5
   runSpeed: 11.5
-  sneakSpeed: 3.5
   airMoveSpeed: 4
   groundAcceleration: 20
   airAcceleration: 5
@@ -353,6 +351,8 @@ MonoBehaviour:
   springMultiplier: 1
   springMultiplierMax: 5
   springActive: 0
+  slingshotUnlocked: 0
+  firecrackersUnlocked: 0
   glideUnlocked: 1
   springUnlocked: 1
   groundCheck: {fileID: 1820690487947414833}
@@ -367,6 +367,9 @@ MonoBehaviour:
   health: {fileID: 3557611956108951702}
   isGrounded: 0
   isOnCeiling: 0
+  blocking: 0
+  blockDuration: 1
+  blockCooldown: 1
 --- !u!114 &7213515215303703055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -453,6 +456,7 @@ MonoBehaviour:
       m_Calls: []
   maxHealth: 100
   startingHealth: 100
+  blockDamage: 0
 --- !u!114 &7361952241585294130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -493,20 +497,6 @@ MonoBehaviour:
   minSpeed: 10
   maxSpeed: 35
   maxChargeTime: 1
---- !u!114 &5651782966607070136
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4330295632204780818}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb63663890b06c2499ec574eb80c2c7f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBlockCombat
-  blockInputAction: {fileID: -8244769323466009238, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
-  isDamageable: 1
 --- !u!114 &2084780021740959265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,6 +664,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
   belongingType: 1
   hitFromDirection:
+    m_PersistentCalls:
+      m_Calls: []
+  hitByType:
     m_PersistentCalls:
       m_Calls: []
   health: {fileID: 3557611956108951702}

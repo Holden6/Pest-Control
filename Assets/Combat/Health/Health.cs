@@ -12,6 +12,7 @@ public class Health : MonoBehaviour
     private float currentHealth;
     public float CurrentHealth => currentHealth;
     public float HealthPercent => currentHealth/maxHealth;
+    public bool blockDamage;
 
     void Start()
     {
@@ -20,6 +21,8 @@ public class Health : MonoBehaviour
 
     public void Damage(float amount)
     {
+        if (blockDamage) return;
+
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
