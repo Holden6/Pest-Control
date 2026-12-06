@@ -15,6 +15,7 @@ public class DialogueBox : MonoBehaviour
     public GameObject continueHint;
     public float charsPerSecond = 40f;
     public bool pauseGame = true;
+    string[] speakers;
 
     string[] lines;
     int index;
@@ -50,7 +51,7 @@ public class DialogueBox : MonoBehaviour
         if (pressed) Advance();
     }
 
-    public void Show(string speaker, string[] dialogueLines)
+    void Open(string speaker, string[] dialogueLines)
     {
         if (dialogueLines == null || dialogueLines.Length == 0) return;
 
@@ -67,8 +68,22 @@ public class DialogueBox : MonoBehaviour
         ShowLine();
     }
 
+    public void Show(string speaker, string[] dialogueLines)
+    {
+        speakers = null;                 // one NPC talking, as before
+        Open(speaker, dialogueLines);
+    }
+
+    public void ShowConversation(string[] speakerNames, string[] dialogueLines)
+    {
+        speakers = speakerNames;         // a different name per line
+        Open(speakerNames.Length > 0 ? speakerNames[0] : "", dialogueLines);
+    }
+
     void ShowLine()
     {
+        if (speakers != null && index < speakers.Length && nameText != null)
+        nameText.text = speakers[index];
         if (typeRoutine != null) StopCoroutine(typeRoutine);
         typeRoutine = StartCoroutine(TypeLine(lines[index]));
     }
