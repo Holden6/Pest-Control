@@ -11,6 +11,7 @@ public class MainMenu : MonoBehaviour
     public void NewGame()
     {
         WorldFlags.ClearAll();
+        IntroCutscene.PlayOnNextLoad = true;
         SceneManager.LoadScene(gameSceneName);
     }
 
