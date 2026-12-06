@@ -32,6 +32,8 @@ public class Player : MonoBehaviour
     public bool springActive = false;
 
     [Header("Unlocked Abilities")]
+    public bool slingshotUnlocked = false;
+    public bool firecrackersUnlocked = false;
     public bool glideUnlocked = false;
     public bool springUnlocked = false;
 

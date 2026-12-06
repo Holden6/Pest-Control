@@ -36,6 +36,11 @@ public class PlayerRangedCombat : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!this.GetComponent<Player>().slingshotUnlocked)
+        {
+            return;
+        }
+
         if (rangedToggleInputAction.action.triggered)
         {
             if (this.GetComponent<PlayerMeleeCombat>().meleeActive)

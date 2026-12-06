@@ -83455,6 +83455,14 @@ PrefabInstance:
       propertyPath: springUnlocked
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: slingshotUnlocked
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: firecrackersUnlocked
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: upgrades.Array.data[0].unlockedAtStart
       value: 0

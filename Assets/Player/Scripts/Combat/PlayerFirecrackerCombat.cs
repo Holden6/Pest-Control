@@ -25,7 +25,12 @@ public class PlayerFirecrackerCombat : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(onCooldown)
+        if (!this.GetComponent<Player>().firecrackersUnlocked)
+        {
+            return;
+        }
+
+        if (onCooldown)
         {
             cooldownCurrent += Time.deltaTime;
             if(cooldownCurrent >= cooldownTotal)
