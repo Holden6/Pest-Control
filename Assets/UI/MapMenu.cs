@@ -63,6 +63,8 @@ public class MapMenu : MonoBehaviour
 
     public void Close()
     {
+        foreach (var m in holeMarkers) Destroy(m);
+        holeMarkers.Clear();
         IsOpen = false;
         panel.SetActive(false);
         if (mapCamera != null) mapCamera.enabled = false;
