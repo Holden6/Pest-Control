@@ -10,7 +10,6 @@ public class Player : MonoBehaviour
     public InputActionReference moveInputAction;
     public InputActionReference jumpInputAction;
     public InputActionReference runInputAction;
-    public InputActionReference sneakInputAction;
     public InputActionReference glideInputAction;
     public InputActionReference springChargeAction;
     public InputActionReference springToggleAction;
@@ -19,7 +18,6 @@ public class Player : MonoBehaviour
     [Header("Movement")]
     public float walkSpeed = 8f;
     public float runSpeed = 12f;
-    public float sneakSpeed = 4f;
     public float airMoveSpeed = 3f;
     public float groundAcceleration = 0.1f;
     public float airAcceleration = 0.05f;
@@ -54,7 +52,6 @@ public class Player : MonoBehaviour
         Idle,
         Walk,
         Run,
-        Sneak,
         Jump,
         Glide,
     }
@@ -64,7 +61,6 @@ public class Player : MonoBehaviour
     public PlayerIdleState IdleState { get; set; }
     public PlayerWalkState WalkState { get; set; }
     public PlayerRunState RunState { get; set; }
-    public PlayerSneakState SneakState { get; set; }
     public PlayerJumpState JumpState { get; set; }
     public PlayerFallState FallState { get; set; }
     public PlayerGlideState GlideState { get; set; }
@@ -85,7 +81,6 @@ public class Player : MonoBehaviour
         IdleState = new PlayerIdleState(this, StateMachine);
         WalkState = new PlayerWalkState(this, StateMachine);
         RunState = new PlayerRunState(this, StateMachine);
-        SneakState = new PlayerSneakState(this, StateMachine);
         JumpState = new PlayerJumpState(this, StateMachine);
         FallState = new PlayerFallState(this, StateMachine);
         GlideState = new PlayerGlideState(this, StateMachine);

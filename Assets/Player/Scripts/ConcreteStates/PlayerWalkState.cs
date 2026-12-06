@@ -73,13 +73,6 @@ public class PlayerWalkState : PlayerState
             return;
         }
 
-        // Switch to the Sneak State if player tries to sneak
-        if (player.sneakInputAction.action.IsPressed())
-        {
-            playerStateMachine.ChangeState(player.SneakState);
-            return;
-        }
-
         // Switch to the Idle State if player stops trying to move
         Vector2 moveInputDirection = player.moveInputAction.action.ReadValue<Vector2>();
         if (moveInputDirection.magnitude < 0.1f)
