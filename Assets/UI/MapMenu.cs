@@ -115,7 +115,7 @@ public class MapMenu : MonoBehaviour
 
         foreach (var hole in FindObjectsByType<MouseholeTeleport>(FindObjectsSortMode.None))
         {
-            if (room != null && RoomZone.At(hole.transform.position) != room) continue; // only this room
+            //if (room != null && RoomZone.At(hole.transform.position) != room) continue; // only this room
 
             Vector3 vp = mapCamera.WorldToViewportPoint(hole.transform.position);
             if (vp.z < 0f || vp.x < 0f || vp.x > 1f || vp.y < 0f || vp.y > 1f) continue;
