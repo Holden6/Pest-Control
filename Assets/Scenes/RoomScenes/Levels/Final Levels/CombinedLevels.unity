@@ -19097,7 +19097,6 @@ Transform:
   - {fileID: 1931519245}
   - {fileID: 1140038632}
   - {fileID: 1377829526}
-  - {fileID: 1774208715}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &463182543
@@ -25246,7 +25245,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 27.95
+      value: 26.2
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -33538,11 +33537,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 462267313}
+    m_TransformParent: {fileID: 1410580190}
     m_Modifications:
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 20
+      value: -3.28
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -33550,23 +33549,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -28.8
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -36393,6 +36392,10 @@ PrefabInstance:
     - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: requiredFlag
       value: Kitchen
+      objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: blockedMessage
+      value: The path is blocked from the other side.
       objectReference: {fileID: 0}
     - target: {fileID: 3486779084355853473, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: destination
@@ -57043,6 +57046,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: To Attic Mousehole
       objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: requiredFlag
+      value: Kitchen
+      objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: blockedMessage
+      value: A vase is blocking the way...
+      objectReference: {fileID: 0}
     - target: {fileID: 3486779084355853473, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: isTP
       value: 1
@@ -57093,7 +57104,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4265297716417683010, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1774208715}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
 --- !u!4 &1410580190 stripped
@@ -72664,7 +72678,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3514918476489852379, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 47.95
       objectReference: {fileID: 0}
     - target: {fileID: 5178078441532616056, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_Name
@@ -72676,7 +72690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7071137299001780031, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 48.1
       objectReference: {fileID: 0}
     - target: {fileID: 7244288791390570233, guid: 04f1b3faa5b72974d8eb2898aae3a247, type: 3}
       propertyPath: m_fontSize
