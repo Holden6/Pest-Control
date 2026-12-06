@@ -93,4 +93,13 @@ public class MouseholeTeleport : MonoBehaviour
         if (InteractPrompt.Instance != null) InteractPrompt.Instance.Hide(this);
         if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event("Mousehole to " + destination.name);
     }
+
+    public string DestinationRoomName()
+    {   
+        if (roomNameOverride != "") return roomNameOverride;
+        var zone = destination != null ? RoomZone.At(destination.position) : null;
+        return zone != null ? zone.roomName : "?";
+    }
+
+    public bool IsBlocked => requiredFlag != "" && !WorldFlags.Has(requiredFlag);
 }

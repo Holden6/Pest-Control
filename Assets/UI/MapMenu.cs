@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class MapMenu : MonoBehaviour
 {
@@ -12,6 +13,11 @@ public class MapMenu : MonoBehaviour
     public RectTransform playerMarker;
     public TMP_Text titleText;
     public string roomName = "Living Room";
+    public RectTransform holeMarkerTemplate;
+    public Color holeColor = new Color(1f, 0.6f, 0.2f);
+    public Color blockedColor = new Color(0.5f, 0.5f, 0.5f);
+
+    readonly List<GameObject> holeMarkers = new List<GameObject>();
 
     Transform player;
     PlayerLook playerLook;
@@ -45,6 +51,7 @@ public class MapMenu : MonoBehaviour
         IsOpen = true;
         panel.SetActive(true);
         FocusOnCurrentRoom();
+        ShowHoleMarkers();
         if (mapCamera != null) mapCamera.enabled = true;
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
@@ -95,5 +102,39 @@ public class MapMenu : MonoBehaviour
         mapCamera.farClipPlane = zone.size.y + 20f;
 
         if (titleText != null) titleText.text = zone.roomName;
+    }
+
+    void ShowHoleMarkers()
+    {
+        foreach (var m in holeMarkers) Destroy(m);
+        holeMarkers.Clear();
+        if (holeMarkerTemplate == null || mapCamera == null || Player.instance == null) return;
+
+        var room = RoomZone.At(Player.instance.transform.position);
+        Rect r = mapImage.rect;
+
+        foreach (var hole in FindObjectsByType<MouseholeTeleport>(FindObjectsSortMode.None))
+        {
+            if (room != null && RoomZone.At(hole.transform.position) != room) continue; // only this room
+
+            Vector3 vp = mapCamera.WorldToViewportPoint(hole.transform.position);
+            if (vp.z < 0f || vp.x < 0f || vp.x > 1f || vp.y < 0f || vp.y > 1f) continue;
+
+            var marker = Instantiate(holeMarkerTemplate, holeMarkerTemplate.parent);
+            marker.gameObject.SetActive(true);
+            marker.anchoredPosition = new Vector2((vp.x - 0.5f) * r.width, (vp.y - 0.5f) * r.height);
+
+            bool blocked = hole.IsBlocked;
+            var img = marker.GetComponent<UnityEngine.UI.Image>();
+            if (img != null) img.color = blocked ? blockedColor : holeColor;
+
+            var label = marker.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+                label.text = blocked ? hole.DestinationRoomName() + " (blocked)" : hole.DestinationRoomName();
+
+            holeMarkers.Add(marker.gameObject);
+        }
+
+        playerMarker.SetAsLastSibling();   // keep the player dot on top
     }
 }
