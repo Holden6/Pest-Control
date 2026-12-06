@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     public InputActionReference glideInputAction;
     public InputActionReference springChargeAction;
     public InputActionReference springToggleAction;
+    public InputActionReference blockInputAction;
     public CharacterController characterController;
     
     [Header("Movement")]
@@ -72,6 +73,7 @@ public class Player : MonoBehaviour
     private float targetSpeed;
     private Vector2 smoothedInputDirection;
     private Vector3 smoothedMoveDirection;
+    public bool blocking;
 
     private void Awake()
     {
@@ -97,6 +99,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        blocking = blockInputAction.action.IsPressed();
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
         animator.SetBool("Falling", !isGrounded);
         isOnCeiling = Physics.CheckSphere(ceilingCheck.position, groundDistance, groundMask, QueryTriggerInteraction.Ignore);
