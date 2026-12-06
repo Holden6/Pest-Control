@@ -25144,7 +25144,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 23.35
+      value: 27.95
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -77248,6 +77248,83 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1891728199}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1891952980
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 295030982572338292, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_Volume
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3066854149433529662, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4068567479336094613, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5048995585673207205, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_Volume
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6380121240160876764, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: m_Name
+      value: Music Manager
+      objectReference: {fileID: 0}
+    - target: {fileID: 8898165342918313431, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1996570759}
+    - target: {fileID: 8898165342918313431, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
+      propertyPath: currentZone
+      value: 
+      objectReference: {fileID: 172122982}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0d0067d4544a81a44a23af498cc9defe, type: 3}
 --- !u!1001 &1892474913
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82210,6 +82287,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+--- !u!4 &1996570759 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5209323958731879185, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+  m_PrefabInstance: {fileID: 1996570758}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1997995182
 GameObject:
   m_ObjectHideFlags: 0
@@ -88733,3 +88815,4 @@ SceneRoots:
   - {fileID: 253536221}
   - {fileID: 3512496323984951071}
   - {fileID: 1274167302}
+  - {fileID: 1891952980}
