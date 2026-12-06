@@ -44,6 +44,7 @@ public class MapMenu : MonoBehaviour
     {
         IsOpen = true;
         panel.SetActive(true);
+        FocusOnCurrentRoom();
         if (mapCamera != null) mapCamera.enabled = true;
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
@@ -75,5 +76,24 @@ public class MapMenu : MonoBehaviour
 
         // Point the arrow the way the player faces
         playerMarker.localEulerAngles = new Vector3(0f, 0f, -player.eulerAngles.y);
+    }
+
+    void FocusOnCurrentRoom()
+    {
+        var player = Player.instance;
+        if (player == null || mapCamera == null) return;
+
+        var zone = RoomZone.At(player.transform.position);
+        if (zone == null) return;
+
+        Vector3 c = zone.transform.position;
+        float top = c.y + zone.size.y / 2f;
+
+        mapCamera.transform.position = new Vector3(c.x, top + 5f, c.z);
+        mapCamera.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        mapCamera.orthographicSize = Mathf.Max(zone.size.x, zone.size.z) / 2f * 1.05f;
+        mapCamera.farClipPlane = zone.size.y + 20f;
+
+        if (titleText != null) titleText.text = zone.roomName;
     }
 }
