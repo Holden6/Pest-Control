@@ -89,9 +89,12 @@ public class InventoryMenu : MonoBehaviour
             int firecrackers = inv != null ? inv.GetCount("Firecracker") : 0;
             int healKits = inv != null ? inv.GetCount("HealKit") : 0;
 
-            itemsText.text = $"Firecrackers: {firecrackers}\n" +
-                            $"Pellets: unlimited\n" +
-                            $"Heal kits: {healKits}";
+            bool fcUnlocked = Player.instance != null && Player.instance.firecrackersUnlocked;
+            string fcLine = fcUnlocked ? $"Firecrackers: {firecrackers}\n" : "";
+
+            itemsText.text = fcLine +
+                                $"Pellets: unlimited\n" +
+                                $"Heal kits: {healKits}";
         }
 
         if (upgradesText != null && PlayerInventory.Instance != null)
