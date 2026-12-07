@@ -1057,6 +1057,104 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1832969384}
   m_SourcePrefab: {fileID: 100100000, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
+--- !u!1001 &18335760
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1749940066}
+    m_Modifications:
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1764033788949958538, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 18335763}
+    - target: {fileID: 4945962570030753287, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+      propertyPath: m_Name
+      value: Vase_LivingKitchen
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+--- !u!1 &18335761 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 562110391241244860, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+  m_PrefabInstance: {fileID: 18335760}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &18335762 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+  m_PrefabInstance: {fileID: 18335760}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &18335763 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5733982271764648719, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+  m_PrefabInstance: {fileID: 18335760}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ed99ed99093eff45ab2c5f02f96295f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1001 &21962396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7100,6 +7198,10 @@ PrefabInstance:
     - target: {fileID: 63957363581023415, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: m_Name
       value: Mousehole
+      objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: blockedMessage
+      value: Something is blocking the way from the other side
       objectReference: {fileID: 0}
     - target: {fileID: 3486779084355853473, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: isTP
@@ -28202,7 +28304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 26.85
+      value: 26.25
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -37487,7 +37589,7 @@ PrefabInstance:
     - target: {fileID: 1764033788949958538, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: health
       value: 
-      objectReference: {fileID: 1774208717}
+      objectReference: {fileID: 1774208718}
     - target: {fileID: 4945962570030753287, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
       propertyPath: m_Name
       value: Vase
@@ -37495,10 +37597,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4945962570030753287, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1774208717}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
 --- !u!1 &826725964
 GameObject:
@@ -64474,6 +64573,52 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7, y: 0.99999994, z: 10}
   m_Center: {x: -0.0000038146973, y: 0.4999995, z: -0.0000038146973}
+--- !u!1 &1418041185
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1418041187}
+  - component: {fileID: 1418041186}
+  m_Layer: 0
+  m_Name: LivingKitchenBlockerFlag
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1418041186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418041185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73eee3c7400fe458daaa3c620ed4267d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlockerFlag
+  blocker: {fileID: 18335761}
+  flagId: LivingKitchen
+--- !u!4 &1418041187
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1418041185}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 398.1734, y: 180.90062, z: 8.63798}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1420353005
 GameObject:
   m_ObjectHideFlags: 0
@@ -80314,6 +80459,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Mousehole
       objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: blockedMessage
+      value: A vase is blocking the way...
+      objectReference: {fileID: 0}
     - target: {fileID: 3486779084355853473, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: isTP
       value: 1
@@ -80372,7 +80521,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4265297716417683010, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 18335762}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
 --- !u!4 &1749940066 stripped
@@ -81755,43 +81907,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1773343344}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1774208714 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4945962570030753287, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
-  m_PrefabInstance: {fileID: 826632414}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1774208715 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 524109895812125624, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
   m_PrefabInstance: {fileID: 826632414}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1774208717
+--- !u!114 &1774208718 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 5733982271764648719, guid: d81cd9dc86ca8f5428bbfd98cd6c70fa, type: 3}
+  m_PrefabInstance: {fileID: 826632414}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1774208714}
-  m_Enabled: 0
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ed99ed99093eff45ab2c5f02f96295f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  healthEmptied:
-    m_PersistentCalls:
-      m_Calls: []
-  healthReduced:
-    m_PersistentCalls:
-      m_Calls: []
-  healthIncreased:
-    m_PersistentCalls:
-      m_Calls: []
-  healthFilled:
-    m_PersistentCalls:
-      m_Calls: []
-  maxHealth: 20
-  startingHealth: 20
-  blockDamage: 0
 --- !u!1001 &1774372625
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100163,5 +100294,6 @@ SceneRoots:
   - {fileID: 253536221}
   - {fileID: 3512496323984951071}
   - {fileID: 1274167302}
+  - {fileID: 1418041187}
   - {fileID: 1891952980}
   - {fileID: 1465836454}
