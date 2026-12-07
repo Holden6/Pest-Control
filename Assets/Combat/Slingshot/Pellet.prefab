@@ -76,6 +76,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pellet
   damage: 15
   hitbox: {fileID: 2679034428787935652}
+  fireSound: {fileID: 8300000, guid: 4c3974f6aa2ea5947b0104a16a015fab, type: 3}
+  hitSound: {fileID: 8300000, guid: 6cc355a8deef30b41b3a4a3856bd988f, type: 3}
 --- !u!1 &3968643906952300113
 GameObject:
   m_ObjectHideFlags: 0
