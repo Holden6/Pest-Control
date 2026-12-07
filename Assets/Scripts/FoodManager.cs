@@ -279,6 +279,7 @@ public class FoodManager : MonoBehaviour
         savedQuota = dailyQuota;
         savedCheese = Cheese;
         savedCoins = Coins;
+        if (PlayerInventory.Instance != null) PlayerInventory.Instance.SaveDayStart();
     }
 
     public void RestartDay()
@@ -286,6 +287,7 @@ public class FoodManager : MonoBehaviour
         if (MetricsTracker.Instance != null) MetricsTracker.Instance.Event($"Day {CurrentDay} restarted");
         restoreDayStart = true;
         Time.timeScale = 1f;
+        PlayerInventory.RequestRestore();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
