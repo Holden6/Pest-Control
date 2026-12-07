@@ -84,6 +84,8 @@ GameObject:
   - component: {fileID: 488605167970191810}
   - component: {fileID: 7284350269449849000}
   - component: {fileID: 8903434194094543018}
+  - component: {fileID: 2517384580756812873}
+  - component: {fileID: 1283057944437796240}
   m_Layer: 3
   m_Name: Audio
   m_TagString: Untagged
@@ -119,6 +121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoodSounds
   pickupSound: {fileID: 8300000, guid: 50f896cc91bfd2f42a8dca92c4c0802a, type: 3}
+  coinSound: {fileID: 8300000, guid: deed296ee4cb74c459ae8e67a63f7372, type: 3}
 --- !u!114 &660417673447481335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,7 +163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fc5d087eb1fd634691d4e799c3f3702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlingshotSounds
-  attackAction: {fileID: 7216116372582686243, guid: 8684a5a3ed1f8b140afdb8de5c5c9364, type: 3}
   pullSound: {fileID: 8300000, guid: 7d53cb27e9876d940a92d0ac8ef6d9ad, type: 3}
 --- !u!114 &7284350269449849000
 MonoBehaviour:
@@ -190,6 +192,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AutoButtonSounds
   hoverSound: {fileID: 8300000, guid: 77cff584650a0314284c9843da827d60, type: 3}
   clickSound: {fileID: 8300000, guid: c48d078b69cda304cb5dfb81b6a8557b, type: 3}
+--- !u!114 &2517384580756812873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669709243524921315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 480700935e5f2b242b810b35f7ef4961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeSounds
+  attackSound: {fileID: 8300000, guid: fdca7a9823bdc5e4aa0428db18a24d67, type: 3}
+--- !u!114 &1283057944437796240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1669709243524921315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 476244781ef31f2439d7c039cbed1380, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerSounds
+  oneMinuteSound: {fileID: 8300000, guid: c74d8e0030b772446bfd0fa858501636, type: 3}
+  countdownSound: {fileID: 8300000, guid: c74d8e0030b772446bfd0fa858501636, type: 3}
+  finalSecondSound: {fileID: 8300000, guid: c74d8e0030b772446bfd0fa858501636, type: 3}
 --- !u!1 &3230430469780282260
 GameObject:
   m_ObjectHideFlags: 0
