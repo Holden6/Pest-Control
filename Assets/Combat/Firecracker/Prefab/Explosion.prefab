@@ -5051,7 +5051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundEmitter
   clips:
   - {fileID: 8300000, guid: 335c31ca04b520941869b0bef5be9735, type: 3}
-  volume: 1
+  volume: 4
   minPitch: 0.9
   maxPitch: 1.1
   playOnce: 0

@@ -199,7 +199,6 @@ MonoBehaviour:
       m_Calls: []
   maxHealth: 100
   startingHealth: 100
-  blockDamage: 0
 --- !u!95 &1028805173672336901
 Animator:
   serializedVersion: 7
@@ -6413,7 +6412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4333575305757311814, guid: 5c18246771944ab48ab4be052a3a5f89, type: 3}
       propertyPath: volume
-      value: 0.5
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4333575305757311814, guid: 5c18246771944ab48ab4be052a3a5f89, type: 3}
       propertyPath: maxPitch

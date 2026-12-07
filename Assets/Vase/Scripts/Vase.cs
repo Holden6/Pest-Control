@@ -8,6 +8,7 @@ public class Vase : MonoBehaviour
     public Hurtbox hurtbox;
 
     public GameObject collision;
+    public float destroyDelay = 6f;
 
     public GameObject coinDrop;
     public GameObject cheeseDrop;
@@ -26,6 +27,8 @@ public class Vase : MonoBehaviour
 
         coinDrop.SetActive(true);
         cheeseDrop.SetActive(true);
+
+        Destroy(breakVase, destroyDelay);
     }
 
     void HitByType(int type)

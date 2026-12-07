@@ -521,9 +521,6 @@ MonoBehaviour:
   health: {fileID: 3557611956108951702}
   isGrounded: 0
   isOnCeiling: 0
-  blocking: 0
-  blockDuration: 1
-  blockCooldown: 1
 --- !u!114 &7213515215303703055
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -622,7 +619,6 @@ MonoBehaviour:
       m_Calls: []
   maxHealth: 100
   startingHealth: 100
-  blockDamage: 0
 --- !u!114 &7361952241585294130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1341,6 +1337,10 @@ PrefabInstance:
     - target: {fileID: 1716064657185724158, guid: 5c18246771944ab48ab4be052a3a5f89, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333575305757311814, guid: 5c18246771944ab48ab4be052a3a5f89, type: 3}
+      propertyPath: volume
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5261414582433300419, guid: 5c18246771944ab48ab4be052a3a5f89, type: 3}
       propertyPath: groundCheck
