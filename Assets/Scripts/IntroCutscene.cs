@@ -15,6 +15,7 @@ public class IntroCutscene : MonoBehaviour
 
     public List<Line> lines = new List<Line>();
     public List<GameObject> introOnlyObjects = new List<GameObject>();
+    public GameObject realCheddley;
     public float startDelay = 0.5f;
 
     IEnumerator Start()
@@ -52,6 +53,8 @@ public class IntroCutscene : MonoBehaviour
 
     void SetIntroObjects(bool on)
     {
+        realCheddley.SetActive(!on);
+
         foreach (var obj in introOnlyObjects)
             if (obj != null) obj.SetActive(on);
     }

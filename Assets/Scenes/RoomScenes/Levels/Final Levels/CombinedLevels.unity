@@ -28730,7 +28730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 27.2
+      value: 27.75
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -39835,8 +39835,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1456255825}
     - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
+      propertyPath: dailyQuota
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
       propertyPath: coinsPerCheese
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
       propertyPath: dayLengthSeconds
@@ -39844,7 +39848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
       propertyPath: quotaIncreasePerDay
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66954,6 +66958,7 @@ MonoBehaviour:
   introOnlyObjects:
   - {fileID: 100417788}
   - {fileID: 30399045}
+  realCheddley: {fileID: 1830223558}
   startDelay: 0.5
 --- !u!4 &1465836454
 Transform:
@@ -85155,6 +85160,11 @@ PrefabInstance:
 --- !u!4 &1830223557 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3203233789704271134, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
+  m_PrefabInstance: {fileID: 1830223556}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1830223558 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368303347090636037, guid: aaf7d3d356de4496d97b0b65b792cd29, type: 3}
   m_PrefabInstance: {fileID: 1830223556}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1831086850
