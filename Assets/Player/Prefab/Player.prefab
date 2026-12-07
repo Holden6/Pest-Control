@@ -708,7 +708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3622c42f5e5004456a1d9a091e44cc3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealKitUser
-  healAmount: 30
+  healAmount: 80
   health: {fileID: 0}
 --- !u!114 &3673135418692531580
 MonoBehaviour:

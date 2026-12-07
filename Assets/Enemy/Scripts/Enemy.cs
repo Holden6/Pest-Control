@@ -33,6 +33,10 @@ public class Enemy : MonoBehaviour
     public CheeseFinder cheeseFinder;
     public GameObject cheesePrefab;
 
+    [Header("Drop Settings")]
+    public GameObject drop1;
+    public GameObject drop2;
+
     public Animator animator;
     public Collider rbCollider;
     public GameObject avatar;

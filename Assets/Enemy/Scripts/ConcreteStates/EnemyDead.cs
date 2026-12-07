@@ -14,6 +14,14 @@ public class EnemyDead : EnemyState
         enemy.animator.SetBool("Dead", true);
         enemy.healthUI.SetActive(false);
 
+        enemy.drop1.SetActive(true);
+        enemy.drop1.transform.SetParent(null);
+        if(enemy.drop2 != null)
+        {
+            enemy.drop2.SetActive(true);
+            enemy.drop2.transform.SetParent(null);
+        }
+
         MonoBehaviour.Destroy(enemy.gameObject, 5f);
     }
 
