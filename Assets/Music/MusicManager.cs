@@ -23,7 +23,7 @@ public class MusicManager : MonoBehaviour
         RoomZone newZone = RoomZone.At(player.position);
 
         //if room change, change music
-        if (newZone != currentZone)
+        if (newZone != null && newZone != currentZone)
         {
             if (newZone.roomName == "Attic")
             {
