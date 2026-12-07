@@ -10932,7 +10932,6 @@ Transform:
   - {fileID: 269400206}
   - {fileID: 221888066}
   - {fileID: 642570524}
-  - {fileID: 336119906}
   - {fileID: 124530785}
   - {fileID: 499129671}
   - {fileID: 288841023}
@@ -15191,27 +15190,27 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 252175708}
+    m_TransformParent: {fileID: 655381207}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalScale.x
-      value: 3.35
+      value: 3.3500001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalScale.y
-      value: 3.35
+      value: 3.3500001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalScale.z
-      value: 3.35
+      value: 3.3499994
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -144.55
+      value: -144.54999
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 16.68
+      value: 16.679998
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_LocalPosition.z
@@ -15255,11 +15254,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 05b69710061378847b17fad75a60cca2, type: 2}
     - target: {fileID: 919132149155446097, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_Name
-      value: Books (12)
+      value: Day 1 Book
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8a62dda5ea66d254c867c2c6542bb604, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30991,6 +30994,7 @@ Transform:
   - {fileID: 962519349}
   - {fileID: 229790220}
   - {fileID: 866596526}
+  - {fileID: 336119906}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &655647127
@@ -39822,6 +39826,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FoodManager
       objectReference: {fileID: 0}
+    - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
+      propertyPath: day1Book
+      value: 
+      objectReference: {fileID: 336119907}
     - target: {fileID: 8020772189547565309, guid: 09dfed61a7bea48b38e22f4c4d4a1bf0, type: 3}
       propertyPath: homeSpawn
       value: 

@@ -38,6 +38,7 @@ public class FoodManager : MonoBehaviour
 
     [Header("Home")]
     public Transform homeSpawn;
+    public GameObject day1Book;
 
     // Values from the start of the day, used by Restart Day
     static bool restoreDayStart;
@@ -71,6 +72,10 @@ public class FoodManager : MonoBehaviour
 
         SaveDayStart();
 
+        if(CurrentDay == 1)
+        {
+            day1Book.SetActive(true);
+        }
        
         if (loaded != null)
         {
@@ -199,6 +204,11 @@ public class FoodManager : MonoBehaviour
         if (dayOver || !DayActive) return;
         dayOver = true;
         DayActive = false;
+
+        if (day1Book.activeSelf)
+        {
+            day1Book.SetActive(false);
+        }
 
         bool quotaMet = Cheese >= dailyQuota;
         var results = new DayResults
