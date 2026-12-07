@@ -1607,25 +1607,17 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - +25% melee damage
     - +50% melee damage
-  - id: Spring
-    displayName: Spring
-    type: 0
-    description: Press C to equip. Hold Space to charge a big jump.
-    price: 30
-    amount: 1
-    tierPrices: 
-    tierDescriptions: []
   - id: RangedDamage
     displayName: Ranged Damage
     type: 1
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - +25% slingshot damage
     - +50% slingshot damage
@@ -1635,7 +1627,7 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - +25% blast damage
     - +50% blast damage
@@ -1645,7 +1637,7 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - Carry 35 pellets
     - Carry 50 pellets
@@ -1655,7 +1647,7 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - Carry 5 firecrackers
     - Carry 8 firecrackers
@@ -1665,7 +1657,7 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - Carry 4 heal kits
     - Carry 6 heal kits
@@ -1675,18 +1667,10 @@ MonoBehaviour:
     description: 
     price: 0
     amount: 0
-    tierPrices: 0500000019000000
+    tierPrices: 1900000032000000
     tierDescriptions:
     - Max health 125
     - Max health 150
-  - id: Glide
-    displayName: Parachute
-    type: 0
-    description: Hold Space in the air to float down.
-    price: 5
-    amount: 1
-    tierPrices: 
-    tierDescriptions: []
   - id: Firecracker
     displayName: Firecrackers
     type: 2
