@@ -506,9 +506,9 @@ MonoBehaviour:
   springMultiplierMax: 5
   springActive: 0
   slingshotUnlocked: 0
-  firecrackersUnlocked: 0
-  glideUnlocked: 1
-  springUnlocked: 1
+  firecrackersUnlocked: 1
+  glideUnlocked: 0
+  springUnlocked: 0
   groundCheck: {fileID: 1820690487947414833}
   ceilingCheck: {fileID: 15712003883394185}
   groundDistance: 0.2
@@ -675,14 +675,18 @@ MonoBehaviour:
   - id: Spring
     displayName: Spring
     description: Press C to equip. Hold Space to charge a big jump.
-    unlockedAtStart: 1
+    unlockedAtStart: 0
   - id: Glide
     displayName: Glide
     description: Hold Space in the air to float down.
-    unlockedAtStart: 1
+    unlockedAtStart: 0
+  - id: SlingshotAbility
+    displayName: Slingshot
+    description: Switch with 2, hold left mouse to charge.
+    unlockedAtStart: 0
   startingItems:
   - id: Firecracker
-    count: 3
+    count: 4
   - id: HealKit
     count: 2
   damageMultiplier:
@@ -693,7 +697,7 @@ MonoBehaviour:
   - 100
   - 125
   - 150
-  firecrackerMax: 030000000500000008000000
+  firecrackerMax: 04000000080000000c000000
   healKitMax: 020000000400000006000000
   pelletMax: 140000002300000032000000
 --- !u!114 &4786421567763797415
@@ -1110,7 +1114,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -1676,6 +1680,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2313877837151514810, guid: 63967c3b0ac903d48bf0ea22514d3dcf, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1f91e72e22fee45c8abd90ce9bb45ad1, type: 2}
     - target: {fileID: 2563264569880130367, guid: 63967c3b0ac903d48bf0ea22514d3dcf, type: 3}
       propertyPath: m_Layer
       value: 0

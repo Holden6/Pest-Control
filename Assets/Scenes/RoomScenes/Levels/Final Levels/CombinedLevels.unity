@@ -22014,6 +22014,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3581226553752299945, guid: 410932794c3164c3faef09dcd9d9536f, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3896335141629703772, guid: 410932794c3164c3faef09dcd9d9536f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -22117,10 +22121,6 @@ PrefabInstance:
     - target: {fileID: 7982037407611266728, guid: 410932794c3164c3faef09dcd9d9536f, type: 3}
       propertyPath: m_Name
       value: ShopHUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 7982037407611266728, guid: 410932794c3164c3faef09dcd9d9536f, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28730,7 +28730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 27.75
+      value: 27.2
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -94288,50 +94288,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 822402663892829637, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 1f91e72e22fee45c8abd90ce9bb45ad1, type: 2}
-    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: glideUnlocked
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: springUnlocked
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: slingshotUnlocked
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: firecrackersUnlocked
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.data[2].id
-      value: SlingshotAbility
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.data[2].description
-      value: Switch with 2, hold left mouse to charge.
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.data[2].displayName
-      value: Slingshot
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.data[0].unlockedAtStart
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: upgrades.Array.data[1].unlockedAtStart
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4330295632204780818, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: m_Name
       value: Player
@@ -94375,10 +94331,6 @@ PrefabInstance:
     - target: {fileID: 5209323958731879185, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7806046727633857366, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
-      propertyPath: m_RenderPostProcessing
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
