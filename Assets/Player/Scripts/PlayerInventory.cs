@@ -119,4 +119,54 @@ public class PlayerInventory : MonoBehaviour
         health.maxHealth = newMax;
         if (gained > 0) health.Heal(gained); // the extra health is filled up right away
     }
+
+    // ---------- Remember the inventory for Restart Day ----------
+    class Snapshot
+    {
+        public Dictionary<string, int> counts;
+        public Dictionary<string, int> tiers;
+        public HashSet<string> unlocked;
+        public bool spring, glide;
+    }
+
+    static Snapshot dayStartSnapshot;
+    static bool restoreOnLoad;
+
+    public static void RequestRestore()
+    {
+        restoreOnLoad = dayStartSnapshot != null;
+    }
+
+    public void SaveDayStart()
+    {
+        if (restoreOnLoad) return;   // don't overwrite while a restore is waiting
+        var p = Player.instance;
+        dayStartSnapshot = new Snapshot
+        {
+            counts = new Dictionary<string, int>(counts),
+            tiers = new Dictionary<string, int>(tiers),
+            unlocked = new HashSet<string>(unlocked),
+            spring = p != null && p.springUnlocked,
+            glide = p != null && p.glideUnlocked
+        };
+    }
+
+    void Start()
+    {
+        if (restoreOnLoad && dayStartSnapshot != null)
+        {
+            var s = dayStartSnapshot;
+            counts.Clear();
+            foreach (var kv in s.counts) counts[kv.Key] = kv.Value;
+            tiers.Clear();
+            foreach (var kv in s.tiers) tiers[kv.Key] = kv.Value;
+            unlocked.Clear();
+            unlocked.UnionWith(s.unlocked);
+
+            var p = Player.instance;
+            if (p != null) { p.springUnlocked = s.spring; p.glideUnlocked = s.glide; }
+            ApplyHealthTier();
+        }
+        restoreOnLoad = false;
+    }
 }
