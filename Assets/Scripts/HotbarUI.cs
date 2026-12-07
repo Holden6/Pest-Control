@@ -16,20 +16,29 @@ public class HotbarUI : MonoBehaviour
         if (melee == null) melee = FindFirstObjectByType<PlayerMeleeCombat>();
         if (ranged == null) ranged = FindFirstObjectByType<PlayerRangedCombat>();
 
+        var player = Player.instance;
+        var inv = PlayerInventory.Instance;
+
         if (meleeSlot != null && melee != null) meleeSlot.SetActive(melee.meleeActive);
         if (rangedSlot != null && ranged != null) rangedSlot.SetActive(ranged.rangedActive);
 
-        if (firecrackerSlot != null && PlayerInventory.Instance != null)
-            firecrackerSlot.SetCount(PlayerInventory.Instance.GetCount("Firecracker"));
-
-        var player = Player.instance;
+        // Spring: hidden until unlocked, frame = equipped
         if (bounceSlot != null && player != null)
-        {       
-            bounceSlot.gameObject.SetActive(player.springUnlocked); // hide until unlocked
-            bounceSlot.SetActive(player.springActive);              // frame = equipped
+        {
+            bounceSlot.gameObject.SetActive(player.springUnlocked);
+            bounceSlot.SetActive(player.springActive);
         }
 
-        if (healKitSlot != null && PlayerInventory.Instance != null)
-            healKitSlot.SetCount(PlayerInventory.Instance.GetCount("HealKit"));
+        // Firecrackers: hidden until unlocked, shows the count
+        if (firecrackerSlot != null)
+        {
+            bool unlocked = player != null && player.firecrackersUnlocked;
+            firecrackerSlot.gameObject.SetActive(unlocked);
+            if (unlocked && inv != null) firecrackerSlot.SetCount(inv.GetCount("Firecracker"));
+        }
+
+        // Heal kits
+        if (healKitSlot != null && inv != null)
+            healKitSlot.SetCount(inv.GetCount("HealKit"));
     }
 }

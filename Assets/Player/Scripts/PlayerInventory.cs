@@ -52,6 +52,7 @@ public class PlayerInventory : MonoBehaviour
         if (p == null) return false;
         if (id == "Spring") return p.springUnlocked;
         if (id == "Glide") return p.glideUnlocked;
+        if (id == "FirecrackerAbility") return p.firecrackersUnlocked;
         return false;
     }
 
@@ -67,6 +68,7 @@ public class PlayerInventory : MonoBehaviour
         {
             if (id == "Spring") p.springUnlocked = true;
             if (id == "Glide") p.glideUnlocked = true;
+            if (id == "FirecrackerAbility") p.firecrackersUnlocked = true;
         }
 
         var info = upgrades.Find(u => u.id == id);
@@ -126,7 +128,7 @@ public class PlayerInventory : MonoBehaviour
         public Dictionary<string, int> counts;
         public Dictionary<string, int> tiers;
         public HashSet<string> unlocked;
-        public bool spring, glide;
+        public bool spring, glide, firecracker;
     }
 
     static Snapshot dayStartSnapshot;
@@ -147,7 +149,8 @@ public class PlayerInventory : MonoBehaviour
             tiers = new Dictionary<string, int>(tiers),
             unlocked = new HashSet<string>(unlocked),
             spring = p != null && p.springUnlocked,
-            glide = p != null && p.glideUnlocked
+            glide = p != null && p.glideUnlocked,
+            firecracker = p != null && p.firecrackersUnlocked
         };
     }
 
@@ -162,9 +165,11 @@ public class PlayerInventory : MonoBehaviour
             foreach (var kv in s.tiers) tiers[kv.Key] = kv.Value;
             unlocked.Clear();
             unlocked.UnionWith(s.unlocked);
+            
 
             var p = Player.instance;
-            if (p != null) { p.springUnlocked = s.spring; p.glideUnlocked = s.glide; }
+            if (p != null) { p.springUnlocked = s.spring; p.glideUnlocked = s.glide;p.firecrackersUnlocked = s.firecracker;}
+            
             ApplyHealthTier();
         }
         restoreOnLoad = false;

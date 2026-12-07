@@ -97,6 +97,8 @@ public class ShopMenu : MonoBehaviour
 
         foreach (var item in items)
         {
+            bool needsFirecracker = item.id == "Firecracker" || item.id == "FirecrackerDamage" || item.id == "FirecrackerCapacity";
+            if (needsFirecracker && !(Player.instance != null && Player.instance.firecrackersUnlocked)) continue;
             switch (item.type)
             {
                 case ShopItemType.Ability:
