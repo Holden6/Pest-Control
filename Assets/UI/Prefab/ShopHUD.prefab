@@ -1641,7 +1641,7 @@ MonoBehaviour:
     tierDescriptions:
     - Carry 35 pellets
     - Carry 50 pellets
-  - id: Firecracker Capacity
+  - id: FirecrackerCapacity
     displayName: Firecracker Bag
     type: 1
     description: 
@@ -1649,8 +1649,8 @@ MonoBehaviour:
     amount: 0
     tierPrices: 1900000032000000
     tierDescriptions:
-    - Carry 5 firecrackers
     - Carry 8 firecrackers
+    - 12
   - id: HealKitCapacity
     displayName: Medkit Pouch
     type: 1
