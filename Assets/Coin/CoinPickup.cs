@@ -3,7 +3,7 @@ using System;
 
 public class CoinPickup : MonoBehaviour
 {
-    //public static event Action<CoinPickup> OnCollected;
+    public static event Action<CoinPickup> OnCollected;
 
     public int value = 1;
 
@@ -11,9 +11,8 @@ public class CoinPickup : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            //OnCollected?.Invoke(this);
-
-
+            Debug.Log("Not so yummy coin?");
+            OnCollected?.Invoke(this);
             Destroy(gameObject);
         }
 
