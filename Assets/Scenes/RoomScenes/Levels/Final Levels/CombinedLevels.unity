@@ -28312,7 +28312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 23.35
+      value: 26.25
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -80498,6 +80498,10 @@ PrefabInstance:
     - target: {fileID: 63957363581023415, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: m_Name
       value: Mousehole
+      objectReference: {fileID: 0}
+    - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
+      propertyPath: requiredFlag
+      value: LivingKitchen
       objectReference: {fileID: 0}
     - target: {fileID: 1203798770208344122, guid: 45d30480878bdf04687c1030d8c08260, type: 3}
       propertyPath: blockedMessage
