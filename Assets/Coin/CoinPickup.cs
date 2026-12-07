@@ -13,6 +13,10 @@ public class CoinPickup : MonoBehaviour
         {
             Debug.Log("Not so yummy coin?");
             OnCollected?.Invoke(this);
+
+            var fm = FoodManager.Instance;
+            fm.AddCoins(value);
+
             Destroy(gameObject);
         }
 
