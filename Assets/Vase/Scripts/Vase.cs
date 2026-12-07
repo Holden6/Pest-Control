@@ -8,6 +8,9 @@ public class Vase : MonoBehaviour
     public Hurtbox hurtbox;
 
     public GameObject collision;
+
+    public GameObject coinDrop;
+    public GameObject cheeseDrop;
     private void Awake()
     {
         //hurtbox.hitFromDirection.AddListener(Break);
@@ -20,6 +23,9 @@ public class Vase : MonoBehaviour
         breakVase.SetActive(true);
         breakAnimator.SetTrigger("Break");
         Destroy(collision);
+
+        coinDrop.SetActive(true);
+        cheeseDrop.SetActive(true);
     }
 
     void HitByType(int type)
