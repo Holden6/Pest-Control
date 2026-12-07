@@ -74,6 +74,7 @@ GameObject:
   - component: {fileID: 524109895812125624}
   - component: {fileID: 4281687991249943166}
   - component: {fileID: 5733982271764648719}
+  - component: {fileID: 3482314782465209868}
   m_Layer: 0
   m_Name: Vase
   m_TagString: Untagged
@@ -135,7 +136,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   healthEmptied:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3482314782465209868}
+        m_TargetAssemblyTypeName: SoundEmitter, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   healthReduced:
     m_PersistentCalls:
       m_Calls: []
@@ -148,6 +161,24 @@ MonoBehaviour:
   maxHealth: 20
   startingHealth: 20
   blockDamage: 0
+--- !u!114 &3482314782465209868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4945962570030753287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964424f8650a7e64e880ff3e0c25f2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEmitter
+  clips:
+  - {fileID: 8300000, guid: a5a7e5114c450124687abf32bb588397, type: 3}
+  volume: 0.9
+  minPitch: 1
+  maxPitch: 1
+  playOnce: 1
 --- !u!1 &6515050051969120423
 GameObject:
   m_ObjectHideFlags: 0
