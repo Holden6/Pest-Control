@@ -28719,15 +28719,15 @@ PrefabInstance:
       value: "<size=150%><b>CONTROLS</b></size>\n\n<b>MOVEMENT</b>\nWalk: W A S D\nRun:
         hold Shift\nJump: Space\nGlide: hold Space in the air (once unlocked)\nSpring
         Jump: C to equip, hold Space to charge and release to jump (once unlocked)
-        \nCamera: move Mouse\n\n<b>COMBAT</b>\nMelee equip: 1\nRanged equip: 2 (once
-        unlocked)\nAttack: Left Mouse Click\nBlock: Right Mouse Click\nFirecracker:
-        F (once unlocked)\nHeal kit: Q\n\n<b>OTHER</b>\nInteract: E\nMap: M\nControls:
-        H\nInventory: Tab\nPause: Esc\n\n<b>GOAL</b>\nCollect cheese to meet the
-        daily food quota.\nFind and rescue Rell.\n\n<i>Press H to close</i>"
+        \nCamera: move Mouse\n\n<b>COMBAT</b>\nMelee equip: 1\nSlingshot equip: 2
+        (once unlocked)\nAttack: Left Mouse Click\nFirecracker: F (once unlocked)\nHeal
+        kit: Q\n\n<b>OTHER</b>\nInteract: E\nMap: M\nControls: H\nInventory: Tab\nPause:
+        Esc\n\n<b>GOAL</b>\nCollect cheese to meet the daily food quota.\nFind and
+        rescue Rell.\n\n<i>Press H to close</i>"
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 26.25
+      value: 27.75
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -36163,6 +36163,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1f91e72e22fee45c8abd90ce9bb45ad1, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 63967c3b0ac903d48bf0ea22514d3dcf, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ce372f9c8d0e0504388784edd2cc8a12, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -71142,6 +71146,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 994dde38ad19f4c37a8352e4d4a9c1d0, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 63967c3b0ac903d48bf0ea22514d3dcf, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ce372f9c8d0e0504388784edd2cc8a12, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
