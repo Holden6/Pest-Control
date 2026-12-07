@@ -28720,14 +28720,14 @@ PrefabInstance:
         hold Shift\nJump: Space\nGlide: hold Space in the air (once unlocked)\nSpring
         Jump: C to equip, hold Space to charge and release to jump (once unlocked)
         \nCamera: move Mouse\n\n<b>COMBAT</b>\nMelee equip: 1\nRanged equip: 2 (once
-        unlocked)\nAttack: Left Mouse Click\nBlock: Right Mouse Click\nFirecracker:
-        F (once unlocked)\nHeal kit: Q\n\n<b>OTHER</b>\nInteract: E\nMap: M\nControls:
-        H\nInventory: Tab\nPause: Esc\n\n<b>GOAL</b>\nCollect cheese to meet the
-        daily food quota.\nFind and rescue Rell.\n\n<i>Press H to close</i>"
+        unlocked)\nAttack: Left Mouse Click\nFirecracker: F (once unlocked)\nHeal
+        kit: Q\n\n<b>OTHER</b>\nInteract: E\nMap: M\nControls: H\nInventory: Tab\nPause:
+        Esc\n\n<b>GOAL</b>\nCollect cheese to meet the daily food quota.\nFind and
+        rescue Rell.\n\n<i>Press H to close</i>"
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 26.25
+      value: 27.15
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
