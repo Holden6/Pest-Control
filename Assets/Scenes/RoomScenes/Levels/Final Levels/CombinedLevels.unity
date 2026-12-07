@@ -28719,15 +28719,15 @@ PrefabInstance:
       value: "<size=150%><b>CONTROLS</b></size>\n\n<b>MOVEMENT</b>\nWalk: W A S D\nRun:
         hold Shift\nJump: Space\nGlide: hold Space in the air (once unlocked)\nSpring
         Jump: C to equip, hold Space to charge and release to jump (once unlocked)
-        \nCamera: move Mouse\n\n<b>COMBAT</b>\nMelee equip: 1\nRanged equip: 2\nAttack:
-        Left Mouse Click\nBlock: Right Mouse Click\nFirecracker: F\nHeal kit: Q\n\n<b>OTHER</b>\nInteract:
-        E\nMap: M\nControls: H\nInventory: Tab\nPause: Esc\n\n<b>GOAL</b>\nCollect
-        cheese to meet the daily food quota.\nFind and rescue Rell.\n\n<i>Press H
-        to close</i>"
+        \nCamera: move Mouse\n\n<b>COMBAT</b>\nMelee equip: 1\nRanged equip: 2 (once
+        unlocked)\nAttack: Left Mouse Click\nBlock: Right Mouse Click\nFirecracker:
+        F (once unlocked)\nHeal kit: Q\n\n<b>OTHER</b>\nInteract: E\nMap: M\nControls:
+        H\nInventory: Tab\nPause: Esc\n\n<b>GOAL</b>\nCollect cheese to meet the
+        daily food quota.\nFind and rescue Rell.\n\n<i>Press H to close</i>"
       objectReference: {fileID: 0}
     - target: {fileID: 2082016689531192134, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_fontSize
-      value: 23.35
+      value: 26.25
       objectReference: {fileID: 0}
     - target: {fileID: 4498656190557204307, guid: b124e6b99036348d0a0abce1290a198f, type: 3}
       propertyPath: m_Pivot.x
@@ -94291,6 +94291,22 @@ PrefabInstance:
     - target: {fileID: 1180141568139763750, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: firecrackersUnlocked
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[2].id
+      value: SlingshotAbility
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[2].description
+      value: Switch with 2, hold left mouse to charge.
+      objectReference: {fileID: 0}
+    - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
+      propertyPath: upgrades.Array.data[2].displayName
+      value: Slingshot
       objectReference: {fileID: 0}
     - target: {fileID: 2084780021740959265, guid: 3a2ffe5d7b26430418ddcd366b4c0541, type: 3}
       propertyPath: upgrades.Array.data[0].unlockedAtStart

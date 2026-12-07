@@ -14,8 +14,12 @@ public class CrosshairUI : MonoBehaviour
     {
         if (ranged == null) ranged = FindFirstObjectByType<PlayerRangedCombat>();
 
-        bool show = ranged != null && ranged.IsRangedActive
-                    && !PauseMenu.IsPaused && !DayResultsScreen.IsOpen;
+        bool slingUnlocked = Player.instance != null && Player.instance.slingshotUnlocked;
+
+        bool show = ranged != null && ranged.IsRangedActive && slingUnlocked
+                    && !PauseMenu.IsPaused && !DayResultsScreen.IsOpen
+                    && !InventoryMenu.IsOpen && !MapMenu.IsOpen
+                    && !DialogueBox.IsOpen && !ShopMenu.IsOpen;
         float charge = ranged != null ? ranged.Charge01 : 0f;
 
         crosshair.gameObject.SetActive(show);

@@ -99,6 +99,10 @@ public class ShopMenu : MonoBehaviour
         {
             bool needsFirecracker = item.id == "Firecracker" || item.id == "FirecrackerDamage" || item.id == "FirecrackerCapacity";
             if (needsFirecracker && !(Player.instance != null && Player.instance.firecrackersUnlocked)) continue;
+
+            bool needsSlingshot = item.id == "RangedDamage" || item.id == "PelletCapacity";
+            if (needsSlingshot && !(Player.instance != null && Player.instance.slingshotUnlocked)) continue;
+            
             switch (item.type)
             {
                 case ShopItemType.Ability:
