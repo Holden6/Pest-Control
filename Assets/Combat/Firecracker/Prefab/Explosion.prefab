@@ -4994,6 +4994,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1154503972923595030}
   - component: {fileID: 1906015873210243386}
+  - component: {fileID: 3081681656552443151}
+  - component: {fileID: 5855093530685051440}
   m_Layer: 0
   m_Name: Explosion
   m_TagString: Untagged
@@ -5035,6 +5037,36 @@ MonoBehaviour:
   explosionDuration: 1
   belongingType: 1
   damage: 100
+--- !u!114 &3081681656552443151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802861308637347303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964424f8650a7e64e880ff3e0c25f2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEmitter
+  clips:
+  - {fileID: 8300000, guid: 335c31ca04b520941869b0bef5be9735, type: 3}
+  volume: 1
+  minPitch: 0.9
+  maxPitch: 1.1
+  playOnce: 0
+--- !u!114 &5855093530685051440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802861308637347303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f0a1fdc57a7c14a88a7ba40d6d39ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundOnStart
 --- !u!1 &7690333057660629330
 GameObject:
   m_ObjectHideFlags: 0

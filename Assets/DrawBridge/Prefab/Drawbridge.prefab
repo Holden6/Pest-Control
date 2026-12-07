@@ -122,6 +122,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5803238188006022218}
   - component: {fileID: 3828312085596178611}
+  - component: {fileID: 7882293410673423480}
+  - component: {fileID: 2441902539342163306}
   m_Layer: 0
   m_Name: Drawbridge
   m_TagString: Untagged
@@ -159,6 +161,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Drawbridge
   target: {fileID: 4055647402145516788}
   pivot: {fileID: 7445407806141658298}
+--- !u!114 &7882293410673423480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133159489586283203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 964424f8650a7e64e880ff3e0c25f2dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEmitter
+  clips:
+  - {fileID: 8300000, guid: 6cc355a8deef30b41b3a4a3856bd988f, type: 3}
+  volume: 1
+  minPitch: 0.9
+  maxPitch: 1.1
+  playOnce: 1
+--- !u!114 &2441902539342163306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5133159489586283203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69fc0794b6b2f0d418a5bf83d0fdfb7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallSound
+  pivot: {fileID: 7445407806141658298}
+  fallenAngle: 80
 --- !u!1 &7236773606881208789
 GameObject:
   m_ObjectHideFlags: 0
