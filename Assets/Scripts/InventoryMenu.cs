@@ -92,9 +92,10 @@ public class InventoryMenu : MonoBehaviour
             bool fcUnlocked = Player.instance != null && Player.instance.firecrackersUnlocked;
             string fcLine = fcUnlocked ? $"Firecrackers: {firecrackers}\n" : "";
 
-            itemsText.text = fcLine +
-                                $"Pellets: unlimited\n" +
-                                $"Heal kits: {healKits}";
+            bool slingUnlocked = Player.instance != null && Player.instance.slingshotUnlocked;
+            string pelletLine = slingUnlocked ? "Pellets: unlimited\n" : "";
+
+            itemsText.text = fcLine + pelletLine + $"Heal kits: {healKits}";
         }
 
         if (upgradesText != null && PlayerInventory.Instance != null)

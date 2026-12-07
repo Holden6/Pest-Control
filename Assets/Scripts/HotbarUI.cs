@@ -20,7 +20,12 @@ public class HotbarUI : MonoBehaviour
         var inv = PlayerInventory.Instance;
 
         if (meleeSlot != null && melee != null) meleeSlot.SetActive(melee.meleeActive);
-        if (rangedSlot != null && ranged != null) rangedSlot.SetActive(ranged.rangedActive);
+        if (rangedSlot != null)
+        {
+            bool slingUnlocked = player != null && player.slingshotUnlocked;
+            rangedSlot.gameObject.SetActive(slingUnlocked);
+            if (slingUnlocked && ranged != null) rangedSlot.SetActive(ranged.rangedActive);
+        }
 
         // Spring: hidden until unlocked, frame = equipped
         if (bounceSlot != null && player != null)
