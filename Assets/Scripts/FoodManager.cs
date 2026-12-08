@@ -123,7 +123,13 @@ public class FoodManager : MonoBehaviour
         }
 
         TimeLeft -= Time.deltaTime;
-        if (TimeLeft <= 0f) EndDay();
+
+        if (TimeLeft <= 0f)
+        {
+            TimeLeft = 0f;
+            TeleportHome();   // back to the attic first
+            EndDay();         // then the results screen
+        }
     }
 
     RoomZone UpdateRoom()
