@@ -30,7 +30,10 @@ public class SaveData
     public List<SavedCount> upgradeTiers = new List<SavedCount>();
     public List<string> unlockedUpgrades = new List<string>();
     public bool springUnlocked, glideUnlocked, firecrackersUnlocked, slingshotUnlocked;
-    
+    public bool[] outpostsDeafeted;
+    public bool[] vasesBroken;
+
+
 }
 
 public static class SaveSystem
@@ -57,7 +60,9 @@ public static class SaveSystem
             cheeseCollectedToday = fm.CheeseCollectedToday,
             dayStartCheese = fm.DayStartCheese,
             dayStartCoins = fm.DayStartCoins,
-            spawnWeights = SpawnPoint.GetSaveData()
+            spawnWeights = SpawnPoint.GetSaveData(),
+            outpostsDeafeted = BasicOutpost.GetSaveData(),
+            vasesBroken = Vase.GetSaveData()
         };
         if (PlayerInventory.Instance != null) PlayerInventory.Instance.WriteTo(data);
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
@@ -94,6 +99,8 @@ public static class SaveSystem
             if (cc != null) cc.enabled = true;
         }
         SpawnPoint.LoadWeights(PendingLoad.spawnWeights);
+        BasicOutpost.LoadData(PendingLoad.outpostsDeafeted);
+        Vase.LoadData(PendingLoad.vasesBroken);
 
         if (PendingLoad != null && PlayerInventory.Instance != null)
             PlayerInventory.Instance.LoadFrom(PendingLoad);

@@ -5466,6 +5466,12 @@ MonoBehaviour:
   cheeseDrop: {fileID: 2824640857198771164}
   coinDrop: {fileID: 2689169480539161523}
   abilityDrop: {fileID: 0}
+  defeated: 0
+  spawners:
+  - {fileID: 8237166231814995285}
+  - {fileID: 3303619322821621011}
+  - {fileID: 2422413472065958660}
+  - {fileID: 1021487028929556337}
 --- !u!114 &9011838239288273434
 MonoBehaviour:
   m_ObjectHideFlags: 0

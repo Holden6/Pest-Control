@@ -76,4 +76,9 @@ public class SpawnPoint : MonoBehaviour
             }
         }
     }
+
+    private void OnDestroy()
+    {
+        allSpawnPoints.Remove(this);
+    }
 }

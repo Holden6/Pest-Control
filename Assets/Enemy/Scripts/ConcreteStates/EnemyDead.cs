@@ -3,6 +3,7 @@ using static UnityEngine.ParticleSystem;
 
 public class EnemyDead : EnemyState
 {
+    bool dead;
     public EnemyDead(Enemy enemy, EnemyStateMachine enemyStateMachine) : base(enemy, enemyStateMachine)
     {
         
@@ -10,6 +11,8 @@ public class EnemyDead : EnemyState
     public override void Enter()
     {
         base.Enter();
+        if (dead) return;
+        dead = true;
         enemy.particles.Play();
         enemy.animator.SetBool("Dead", true);
         enemy.healthUI.SetActive(false);
