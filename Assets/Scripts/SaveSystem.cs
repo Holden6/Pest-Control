@@ -1,6 +1,14 @@
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+
+[System.Serializable]
+public class SavedCount
+{
+    public string id;
+    public int value;
+}
 
 [System.Serializable]
 public class SaveData
@@ -18,6 +26,10 @@ public class SaveData
     public int dayStartCheese;
     public int dayStartCoins;
     public float[] spawnWeights;
+    public List<SavedCount> itemCounts = new List<SavedCount>();
+    public List<SavedCount> upgradeTiers = new List<SavedCount>();
+    public List<string> unlockedUpgrades = new List<string>();
+    public bool springUnlocked, glideUnlocked, firecrackersUnlocked, slingshotUnlocked;
     
 }
 
@@ -47,6 +59,7 @@ public static class SaveSystem
             dayStartCoins = fm.DayStartCoins,
             spawnWeights = SpawnPoint.GetSaveData()
         };
+        if (PlayerInventory.Instance != null) PlayerInventory.Instance.WriteTo(data);
         File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
         Debug.Log("Game saved to " + SavePath);
     }
@@ -82,6 +95,9 @@ public static class SaveSystem
         }
         SpawnPoint.LoadWeights(PendingLoad.spawnWeights);
 
+        if (PendingLoad != null && PlayerInventory.Instance != null)
+            PlayerInventory.Instance.LoadFrom(PendingLoad);
+            
         PendingLoad = null;
     }
 
