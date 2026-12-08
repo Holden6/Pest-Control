@@ -5170,6 +5170,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9068544644820282346, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6768,6 +6772,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8760917771946630656, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9068544644820282346, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -19716,6 +19724,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8760917771946630656, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9068544644820282346, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -33809,6 +33821,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 524388986693075018, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 1716735351449271845, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_Name
       value: Mouse House (3)
@@ -41138,6 +41154,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9068544644820282346, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -44040,6 +44060,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9068544644820282346, guid: 2d47f058fad249b49985fb087d4a8959, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -44190,6 +44214,10 @@ PrefabInstance:
     - target: {fileID: 307307415655582673, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524388986693075018, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1716735351449271845, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_Name
@@ -56757,6 +56785,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 524388986693075018, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 1716735351449271845, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_Name
       value: Shop Mouse House (2)
@@ -66813,6 +66845,10 @@ PrefabInstance:
     - target: {fileID: 307307415655582673, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524388986693075018, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1716735351449271845, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_Name
@@ -84860,6 +84896,10 @@ PrefabInstance:
     - target: {fileID: 307307415655582673, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 524388986693075018, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.25
       objectReference: {fileID: 0}
     - target: {fileID: 1716735351449271845, guid: a19c639fa68702947aeb977d2562eea0, type: 3}
       propertyPath: m_Name
