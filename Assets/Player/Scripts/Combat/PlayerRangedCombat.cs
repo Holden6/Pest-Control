@@ -26,6 +26,7 @@ public class PlayerRangedCombat : MonoBehaviour
     public bool IsCharging => isCharging;
     public float Charge01 => isCharging ? Mathf.Clamp01(chargeTime / maxChargeTime) : 0f;
     public bool IsRangedActive => rangedActive;
+    public Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -106,5 +107,8 @@ public class PlayerRangedCombat : MonoBehaviour
             : 1f;
         foreach (var hb in pellet.GetComponentsInChildren<Hitbox>())
             hb.damage *= multiplier;
+
+
+        animator.SetTrigger("RangeFire");
     }
 }
