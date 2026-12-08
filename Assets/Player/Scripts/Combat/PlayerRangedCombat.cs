@@ -27,7 +27,7 @@ public class PlayerRangedCombat : MonoBehaviour
     public float Charge01 => isCharging ? Mathf.Clamp01(chargeTime / maxChargeTime) : 0f;
     public bool IsRangedActive => rangedActive;
     public Animator animator;
-
+    public GameObject slingModel;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,7 +49,10 @@ public class PlayerRangedCombat : MonoBehaviour
                 this.GetComponent<PlayerMeleeCombat>().meleeActive = false;
             }
             rangedActive = !rangedActive;
+            
         }
+
+        slingModel.SetActive(rangedActive);
 
         if (onCooldown)
         {

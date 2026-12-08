@@ -660,6 +660,7 @@ MonoBehaviour:
   maxSpeed: 35
   maxChargeTime: 1
   animator: {fileID: 8799995009684916462}
+  slingModel: {fileID: 8670552590608205374}
 --- !u!114 &2084780021740959265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1908,6 +1909,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SlingShot
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 62c0e63055d1e704ead4dfba21e0c044, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1916,5 +1921,10 @@ PrefabInstance:
 --- !u!4 &8293428226642664580 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 62c0e63055d1e704ead4dfba21e0c044, type: 3}
+  m_PrefabInstance: {fileID: 8399939486934809455}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8670552590608205374 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 62c0e63055d1e704ead4dfba21e0c044, type: 3}
   m_PrefabInstance: {fileID: 8399939486934809455}
   m_PrefabAsset: {fileID: 0}
