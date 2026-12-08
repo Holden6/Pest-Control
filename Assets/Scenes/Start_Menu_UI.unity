@@ -2239,15 +2239,20 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>PEST CONTROL</b>\nBy Team 10\n\n<b>TEAM</b>\nHolden Conner\nAidan Salter\nFriederike
-    Hoffmann\nLogan Ruch\nThomas McDaniel\n\n<b>ASSETS</b>\nOi by Kostas Bartsokas
-    (SIL Open Font License 1.1)\nLilita One by Juan Montoreano (SIL Open Font License
-    1.1)\nCrosshairs by OccaSoftware (Unity Asset Store)\nKenney (kenney.nl) \u2013
-    CC0: footsteps, punch_impact, UI sounds, cardFall, coin sounds\nqubodup / OpenGameArt
-    \"Squeaky rat\" \u2013 CC0: squeak_dmg, squeakNormal\nFreesound \u2013 K27K_Mike/
-    \u2013 CC0: slingshotPull, slingshotFire\nFreesound \u2013 ScouseMouseJB \u2013
-    CC0: lightFuse\nFreesound \u2013 dobroide \u2013 CC0: explode\nFreesound \u2013
-    jc.sg \u2013 CC0: breakVase"
+  m_text: "<b>PEST CONTROL</b>\nBy Team 10\n\n<b>TEAM 10</b>\nHolden Conner\nAidan
+    Salter\nFriederike Hoffmann\nLogan Ruch\nThomas McDaniel\n\n<b>ASSETS</b>\nOi
+    by Kostas Bartsokas (SIL Open Font License 1.1)\nLilita One by Juan Montoreano
+    (SIL Open Font License 1.1)\nCrosshairs by OccaSoftware (Unity Asset Store)\nKenney
+    (kenney.nl) \u2013 CC0: footsteps, punch_impact, UI sounds, cardFall, coin sounds\nqubodup
+    / OpenGameArt \"Squeaky rat\" \u2013 CC0: squeak_dmg, squeakNormal\nFreesound
+    \u2013 K27K_Mike/ \u2013 CC0: slingshotPull, slingshotFire\nFreesound \u2013
+    ScouseMouseJB \u2013 CC0: lightFuse\nFreesound \u2013 dobroide \u2013 CC0: explode\nFreesound
+    \u2013 jc.sg \u2013 CC0: breakVase\nMixamo Animations\nRob Tuytel, \u201CDecrepit
+    Wallpaper,\" Poly Haven (CC0)\r\nDimitrios Savva & Rico Cilliers, \u201CWood
+    Table Worn,\u201D Poly Haven (CC0)\r\nDimitrios Savva, \u201COak Wood Planks,\u201D
+    Poly Haven (CC0)\r\nDimitrios Savva & Rico Cilliers, \u201CBeige Wall 001,\u201D
+    Poly Haven (CC0)\r\nRob Tuytel, \u201CBrown Leather,\u201D Poly Haven (CC0)\r\nJenelle
+    van Heerden, \u201CFlamed Black Veneer,\u201D Poly Haven (CC0)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2274,7 +2279,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 32
+  m_fontSize: 23.85
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2313,7 +2318,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 30.813873}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
