@@ -177,4 +177,60 @@ public class PlayerInventory : MonoBehaviour
         }
         restoreOnLoad = false;
     }
+
+
+        // ---------- Save / Load ----------
+    public void WriteTo(SaveData d)
+    {
+        d.itemCounts.Clear();
+        foreach (var kv in counts) d.itemCounts.Add(new SavedCount { id = kv.Key, value = kv.Value });
+
+        d.upgradeTiers.Clear();
+        foreach (var kv in tiers) d.upgradeTiers.Add(new SavedCount { id = kv.Key, value = kv.Value });
+
+        d.unlockedUpgrades = new List<string>(unlocked);
+
+        var p = Player.instance;
+        if (p != null)
+        {
+            d.springUnlocked = p.springUnlocked;
+            d.glideUnlocked = p.glideUnlocked;
+            d.firecrackersUnlocked = p.firecrackersUnlocked;
+            d.slingshotUnlocked = p.slingshotUnlocked;
+        }
+    }
+
+    public void LoadFrom(SaveData d)
+    {
+        // Old save files have no inventory data: keep the starting values then
+        if (d.itemCounts != null && d.itemCounts.Count > 0)
+        {
+            counts.Clear();
+            foreach (var c in d.itemCounts) counts[c.id] = c.value;
+        }
+
+        if (d.upgradeTiers != null)
+        {
+            tiers.Clear();
+            foreach (var t in d.upgradeTiers) tiers[t.id] = t.value;
+        }
+
+        if (d.unlockedUpgrades != null)
+        {
+            unlocked.Clear();
+            unlocked.UnionWith(d.unlockedUpgrades);
+        }
+
+        var p = Player.instance;
+        if (p != null)
+        {
+            p.springUnlocked = d.springUnlocked;
+            p.glideUnlocked = d.glideUnlocked;
+            p.firecrackersUnlocked = d.firecrackersUnlocked;
+            p.slingshotUnlocked = d.slingshotUnlocked;
+        }
+
+        ApplyHealthTier();   // re-apply the Max Health upgrade
+        SaveDayStart();      // so Restart Day after loading keeps the loaded inventory
+    }
 }
